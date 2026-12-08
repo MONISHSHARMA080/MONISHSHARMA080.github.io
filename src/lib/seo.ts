@@ -6,8 +6,8 @@ export const ZIG_REPO_URL = 'https://github.com/monishsharma080/zig-concurrency'
 export const AUTHOR_NAME = 'Monish Sharma';
 export const APP_NAME = 'Repeat Alarm: Clock-It';
 export const DOWNLOAD_REDIRECT_PATH = '/download';
-export const LAST_UPDATED = '2026-11-24';
-export const LAST_UPDATED_LABEL = 'Nov 24, 2026';
+export const LAST_UPDATED = '2026-12-08';
+export const LAST_UPDATED_LABEL = 'Dec 8, 2026';
 
 export interface SeoPageMeta {
 	href: string;
@@ -38,6 +38,15 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 		utmCampaign: 'seo_repeat_alarm_alternative'
 	},
 	{
+		href: '/alternatives/sleep-as-android',
+		category: 'Comparison',
+		title: 'Sleep as Android Alternative (Simple & Ad-Free)',
+		shortTitle: 'Sleep as Android Alternative',
+		description:
+			'Compare Repeat Alarm: Clock-It vs Sleep as Android—5-second repeating interval alarms without sleep tracking bloat.',
+		utmCampaign: 'seo_sleep_as_android_alternative'
+	},
+	{
 		href: '/guides/set-multiple-alarms-android',
 		category: 'Guide',
 		title: 'How to Set Multiple Alarms Automatically on Android',
@@ -54,6 +63,24 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 		description:
 			'Use tight interval windows, random ringtones, and force-loud volume so there is no quiet gap to fall back asleep.',
 		utmCampaign: 'seo_heavy_sleeper_guide'
+	},
+	{
+		href: '/guides/android-alarm-not-ringing-fix',
+		category: 'Guide',
+		title: 'Android Alarm Not Ringing? Exact Fix by Phone Brand',
+		shortTitle: 'Alarm Not Ringing Fix',
+		description:
+			'Fix delayed or silent Android alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel with exact battery and permission settings.',
+		utmCampaign: 'seo_alarm_not_ringing_fix'
+	},
+	{
+		href: '/guides/hourly-reminder-alarm-android',
+		category: 'Guide',
+		title: 'Hourly Reminder & Interval Alarm App for Android',
+		shortTitle: 'Hourly Reminder Alarm',
+		description:
+			'Set repeating daytime alarms for water, Pomodoro study blocks, ADHD check-ins, and medication—without ringing overnight.',
+		utmCampaign: 'seo_hourly_reminder_guide'
 	},
 	{
 		href: '/tools/interval-alarm-calculator',

@@ -25,8 +25,14 @@
 		children
 	}: Props = $props();
 
-	const currentMeta = $derived(SEO_PAGES.find((page) => page.href === currentPath));
-	const relatedPages = $derived(SEO_PAGES.filter((page) => page.href !== currentPath));
+	const currentIndex = $derived(SEO_PAGES.findIndex((page) => page.href === currentPath));
+	const currentMeta = $derived(currentIndex >= 0 ? SEO_PAGES[currentIndex] : undefined);
+	const relatedPages = $derived.by(() => {
+		const others = SEO_PAGES.filter((page) => page.href !== currentPath);
+		if (others.length <= 4) return others;
+		const offset = currentIndex >= 0 ? currentIndex % others.length : 0;
+		return [...others.slice(offset), ...others.slice(0, offset)].slice(0, 4);
+	});
 </script>
 
 <div

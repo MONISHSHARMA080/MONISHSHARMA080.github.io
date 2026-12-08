@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ArticleLayout from '$lib/components/ArticleLayout.svelte';
+	import FaqAccordion from '$lib/components/FaqAccordion.svelte';
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
 	import {
 		LAST_UPDATED,
@@ -14,8 +15,6 @@
 	const TITLE = 'Repeat Alarm Alternative for Android — Clock-It Interval Alarm';
 	const DESCRIPTION =
 		'Looking for a modern Repeat Alarm alternative on Android? Repeat Alarm: Clock-It lets you set start time, end time, and repeat interval in seconds with Material 3 light & dark themes and zero ads.';
-
-	let openFaq = $state<number | null>(0);
 
 	const comparisonRows = [
 		{
@@ -385,35 +384,6 @@
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
 			Frequently asked questions
 		</h2>
-		<div class="divide-y divide-border rounded-[24px] border border-border bg-white px-6">
-			{#each faqs as item, idx}
-				<div class="py-5">
-					<button
-						type="button"
-						onclick={() => (openFaq = openFaq === idx ? null : idx)}
-						aria-expanded={openFaq === idx}
-						class="flex w-full cursor-pointer items-center justify-between gap-4 text-left"
-					>
-						<span class="text-[15px] font-semibold text-foreground sm:text-base">
-							{item.q}
-						</span>
-						<span
-							class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface text-base font-medium text-muted-foreground transition-transform duration-200 {openFaq ===
-							idx
-								? 'rotate-45 text-foreground'
-								: ''}"
-							aria-hidden="true"
-						>
-							+
-						</span>
-					</button>
-					{#if openFaq === idx}
-						<p class="mt-3 pr-8 text-[15px] leading-relaxed text-muted-foreground">
-							{item.a}
-						</p>
-					{/if}
-				</div>
-			{/each}
-		</div>
+		<FaqAccordion items={faqs} idPrefix="repeat-alarm-faq" />
 	</section>
 </ArticleLayout>

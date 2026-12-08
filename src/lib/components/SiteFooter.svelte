@@ -24,8 +24,11 @@
 			</a>
 			<a href="/guides" class="transition hover:text-foreground">Guides</a>
 			<a href="/alternatives/alarmy" class="transition hover:text-foreground">Alarmy Alternative</a>
-			<a href="/alternatives/repeat-alarm" class="transition hover:text-foreground">
-				Repeat Alarm Alternative
+			<a href="/alternatives/sleep-as-android" class="transition hover:text-foreground">
+				Sleep as Android Alternative
+			</a>
+			<a href="/guides/android-alarm-not-ringing-fix" class="transition hover:text-foreground">
+				Alarm Not Ringing Fix
 			</a>
 			<a href="/tools/interval-alarm-calculator" class="transition hover:text-foreground">
 				Interval Calculator
