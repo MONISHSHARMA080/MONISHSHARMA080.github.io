@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import { trackEvent } from '$lib/analytics';
 	import PlayStoreButton from './PlayStoreButton.svelte';
 
 	interface Props {
@@ -16,11 +18,18 @@
 	] as const;
 
 	const quickIntervals = [1, 2, 5, 10, 15, 30, 60] as const;
+	const TIME_PATTERN = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 	let startTime = $state('06:00');
 	let endTime = $state('07:00');
 	let intervalMinutes = $state(5);
+	let intervalDraft = $state('5');
 	let showAll = $state(false);
+	let copiedSchedule = $state(false);
+	let copiedLink = $state(false);
+
+	let scheduleCopyTimer: ReturnType<typeof setTimeout> | undefined;
+	let linkCopyTimer: ReturnType<typeof setTimeout> | undefined;
 
 	function parseMinutes(hhmm: string): number {
 		const [hStr, mStr] = hhmm.split(':');
@@ -50,12 +59,107 @@
 		return Math.round(value);
 	}
 
+	function setIntervalValue(mins: number) {
+		const clamped = clampInterval(mins);
+		intervalMinutes = clamped;
+		intervalDraft = String(clamped);
+		showAll = false;
+	}
+
 	function applyPreset(preset: (typeof presets)[number]) {
 		startTime = preset.start;
 		endTime = preset.end;
-		intervalMinutes = preset.interval;
-		showAll = false;
+		setIntervalValue(preset.interval);
+		trackEvent('calculator_preset', { label: preset.name, interval: preset.interval });
 	}
+
+	async function copyText(text: string): Promise<boolean> {
+		try {
+			if (navigator.clipboard?.writeText) {
+				await navigator.clipboard.writeText(text);
+				return true;
+			}
+		} catch {
+			// Fallback below
+		}
+		try {
+			const textarea = document.createElement('textarea');
+			textarea.value = text;
+			textarea.setAttribute('readonly', '');
+			textarea.style.position = 'fixed';
+			textarea.style.opacity = '0';
+			document.body.appendChild(textarea);
+			textarea.select();
+			const ok = document.execCommand('copy');
+			document.body.removeChild(textarea);
+			return ok;
+		} catch {
+			return false;
+		}
+	}
+
+	async function copySchedule() {
+		const startLabel = formatTime12h(parseMinutes(startTime)).label;
+		const endLabel = formatTime12h(
+			parseMinutes(endTime) + (schedule.wrapsOvernight ? 1440 : 0)
+		).label;
+		const countLabel = `${schedule.times.length} ${schedule.times.length === 1 ? 'alarm' : 'alarms'}`;
+		const timesList = schedule.times
+			.map((item) => (item.nextDay ? `${item.label} (+1d)` : item.label))
+			.join(', ');
+		const text = `Clock-It Schedule (${startLabel} → ${endLabel}, every ${safeInterval} min · ${countLabel}):\n${timesList}`;
+
+		if (await copyText(text)) {
+			copiedSchedule = true;
+			if (scheduleCopyTimer) clearTimeout(scheduleCopyTimer);
+			scheduleCopyTimer = setTimeout(() => {
+				copiedSchedule = false;
+			}, 2000);
+			trackEvent('calculator_copy', { action: 'schedule', count: schedule.times.length });
+		}
+	}
+
+	async function copyShareLink() {
+		const url = new URL(window.location.href);
+		url.searchParams.set('start', startTime);
+		url.searchParams.set('end', endTime);
+		url.searchParams.set('interval', String(safeInterval));
+
+		if (await copyText(url.toString())) {
+			copiedLink = true;
+			if (linkCopyTimer) clearTimeout(linkCopyTimer);
+			linkCopyTimer = setTimeout(() => {
+				copiedLink = false;
+			}, 2000);
+			trackEvent('calculator_copy', { action: 'share_link', interval: safeInterval });
+		}
+	}
+
+	onMount(() => {
+		const params = new URLSearchParams(window.location.search);
+		const startParam = params.get('start')?.trim();
+		const endParam = params.get('end')?.trim();
+		const intervalParam = params.get('interval')?.trim();
+
+		if (startParam && TIME_PATTERN.test(startParam)) {
+			startTime = startParam;
+		}
+		if (endParam && TIME_PATTERN.test(endParam)) {
+			endTime = endParam;
+		}
+		if (intervalParam) {
+			const parsed = Number.parseInt(intervalParam, 10);
+			if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 240) {
+				intervalMinutes = parsed;
+				intervalDraft = String(parsed);
+			}
+		}
+
+		return () => {
+			if (scheduleCopyTimer) clearTimeout(scheduleCopyTimer);
+			if (linkCopyTimer) clearTimeout(linkCopyTimer);
+		};
+	});
 
 	const safeInterval = $derived(clampInterval(intervalMinutes));
 
@@ -80,6 +184,7 @@
 		};
 	});
 
+	const isSameStartEnd = $derived(startTime === endTime);
 	const visibleTimes = $derived(showAll ? schedule.times : schedule.times.slice(0, 18));
 	const hiddenCount = $derived(Math.max(0, schedule.times.length - visibleTimes.length));
 
@@ -116,6 +221,7 @@
 					safeInterval === preset.interval}
 				<button
 					type="button"
+					aria-pressed={active}
 					onclick={() => applyPreset(preset)}
 					class="cursor-pointer rounded-full px-3 py-1.5 text-xs font-medium transition {active
 						? 'bg-foreground text-white'
@@ -128,7 +234,7 @@
 	</div>
 
 	<!-- Controls -->
-	<div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+	<div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
 		<label class="flex min-w-0 flex-col gap-1.5 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.06] sm:p-4">
 			<span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground sm:text-xs">
 				Start time
@@ -156,7 +262,7 @@
 			/>
 		</label>
 
-		<div class="col-span-2 flex min-w-0 flex-col justify-between gap-2 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.06] sm:col-span-1 sm:p-4">
+		<div class="flex min-w-0 flex-col justify-between gap-2 rounded-2xl bg-white p-3.5 ring-1 ring-black/[0.06] sm:p-4">
 			<span class="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground sm:text-xs">
 				Repeat every
 			</span>
@@ -164,38 +270,43 @@
 				<button
 					type="button"
 					aria-label="Decrease interval by 1 minute"
-					onclick={() => {
-						intervalMinutes = clampInterval(safeInterval - 1);
-						showAll = false;
-					}}
+					onclick={() => setIntervalValue(safeInterval - 1)}
 					class="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-base font-semibold transition hover:bg-white/60 active:scale-95"
 				>
 					−
 				</button>
 				<div class="flex min-w-0 items-baseline justify-center gap-1">
 					<input
-						type="number"
+						type="text"
+						inputmode="numeric"
+						pattern="[0-9]*"
 						aria-label="Repeat interval in minutes"
-						min="1"
-						max="240"
-						value={intervalMinutes}
+						value={intervalDraft}
 						oninput={(e) => {
-							const parsed = Number((e.currentTarget as HTMLInputElement).value);
-							if (!Number.isNaN(parsed)) {
-								intervalMinutes = clampInterval(parsed);
+							const raw = (e.currentTarget as HTMLInputElement).value.replace(/[^0-9]/g, '');
+							intervalDraft = raw;
+							if (raw !== '') {
+								const parsed = Number.parseInt(raw, 10);
+								if (Number.isInteger(parsed) && parsed >= 1 && parsed <= 240) {
+									intervalMinutes = parsed;
+									showAll = false;
+								}
 							}
 						}}
-						class="tabular-nums w-11 bg-transparent text-center text-base font-bold text-[#1e2b5c] outline-none sm:text-lg"
+						onblur={() => {
+							const parsed = Number.parseInt(intervalDraft, 10);
+							const normalized = Number.isInteger(parsed) ? clampInterval(parsed) : safeInterval;
+							intervalMinutes = normalized;
+							intervalDraft = String(normalized);
+						}}
+						class="tabular-nums w-12 bg-transparent text-center text-base font-bold text-[#1e2b5c] outline-none sm:text-lg"
 					/>
 					<span class="text-xs font-semibold text-[#1e2b5c]/80">min</span>
 				</div>
 				<button
 					type="button"
 					aria-label="Increase interval by 1 minute"
-					onclick={() => {
-						intervalMinutes = clampInterval(safeInterval + 1);
-						showAll = false;
-					}}
+					onclick={() => setIntervalValue(safeInterval + 1)}
 					class="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-base font-semibold transition hover:bg-white/60 active:scale-95"
 				>
 					+
@@ -205,15 +316,13 @@
 	</div>
 
 	<!-- Quick Interval Pills -->
-	<div class="mt-4 flex flex-wrap items-center gap-2">
+	<div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Quick repeat intervals">
 		<span class="mr-1 text-xs font-medium text-muted-foreground">Quick interval:</span>
 		{#each quickIntervals as mins}
 			<button
 				type="button"
-				onclick={() => {
-					intervalMinutes = mins;
-					showAll = false;
-				}}
+				aria-pressed={safeInterval === mins}
+				onclick={() => setIntervalValue(mins)}
 				class="cursor-pointer rounded-full px-3 py-1 text-xs font-semibold tabular-nums transition {safeInterval ===
 				mins
 					? 'bg-primary text-primary-foreground'
@@ -239,7 +348,7 @@
 				</p>
 			</div>
 
-			<div class="flex items-center gap-2">
+			<div class="flex flex-wrap items-center gap-2">
 				<span class="rounded-full bg-surface px-3 py-1 text-xs font-medium text-muted-foreground tabular-nums">
 					{spanLabel}
 				</span>
@@ -248,6 +357,13 @@
 				</span>
 			</div>
 		</div>
+
+		{#if isSameStartEnd}
+			<p class="mt-4 rounded-xl bg-surface/80 px-3.5 py-2.5 text-xs leading-relaxed text-muted-foreground">
+				Same start &amp; end time creates 1 alarm; pick an end time later in the day or overnight
+				for a repeating sequence.
+			</p>
+		{/if}
 
 		<ul class="mt-4 flex flex-wrap gap-2" aria-label="Generated alarm times">
 			{#each visibleTimes as item}
@@ -280,6 +396,24 @@
 				Show fewer
 			</button>
 		{/if}
+
+		<!-- Utility actions: Copy schedule & Copy share link -->
+		<div class="mt-5 flex flex-wrap items-center gap-2">
+			<button
+				type="button"
+				onclick={copySchedule}
+				class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground ring-1 ring-black/[0.06] transition hover:bg-surface/80 active:scale-[0.98]"
+			>
+				{copiedSchedule ? 'Copied!' : 'Copy schedule'}
+			</button>
+			<button
+				type="button"
+				onclick={copyShareLink}
+				class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-surface px-3.5 py-1.5 text-xs font-semibold text-foreground ring-1 ring-black/[0.06] transition hover:bg-surface/80 active:scale-[0.98]"
+			>
+				{copiedLink ? 'Link copied!' : 'Copy share link'}
+			</button>
+		</div>
 
 		<!-- Honest Callout + CTA -->
 		<div class="mt-6 flex flex-col items-start justify-between gap-4 border-t border-border/70 pt-5 sm:flex-row sm:items-center">
