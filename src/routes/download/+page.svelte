@@ -1,8 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import { trackPlayStoreClick } from '$lib/analytics';
 	import { DOWNLOAD_REDIRECT_PATH, SITE_URL, playStoreUrl } from '$lib/seo';
 
 	const CANONICAL = `${SITE_URL}${DOWNLOAD_REDIRECT_PATH}`;
+	const TITLE = 'Download Repeat Alarm: Clock-It on Google Play';
+	const DESCRIPTION =
+		'Schedule repeating interval alarms in seconds on Android—with optional math, shake, push-up & Item Hunt wake-up missions.';
 	const DEFAULT_TARGET_URL = playStoreUrl('download_redirect', 'direct_download', {
 		source: 'personal_website',
 		medium: 'redirect'
@@ -13,6 +17,8 @@
 	});
 
 	let targetUrl = $state(DEFAULT_TARGET_URL);
+	let activeCampaign = $state('direct_download');
+	let activeContent = $state('download_redirect');
 
 	onMount(() => {
 		const params = new URLSearchParams(window.location.search);
@@ -21,16 +27,37 @@
 		const campaign = params.get('campaign')?.trim() || 'direct_download';
 		const content = params.get('content')?.trim() || 'download_redirect';
 
+		activeCampaign = campaign;
+		activeContent = content;
+
 		const resolved = playStoreUrl(content, campaign, { source, medium });
 		targetUrl = resolved;
+		trackPlayStoreClick(campaign, content);
 		window.location.replace(resolved);
 	});
 </script>
 
 <svelte:head>
-	<title>Download Repeat Alarm: Clock-It on Google Play</title>
+	<title>{TITLE}</title>
+	<meta name="description" content={DESCRIPTION} />
 	<meta name="robots" content="noindex, nofollow" />
 	<link rel="canonical" href={CANONICAL} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={CANONICAL} />
+	<meta property="og:site_name" content="Repeat Alarm: Clock-It" />
+	<meta property="og:title" content={TITLE} />
+	<meta property="og:description" content={DESCRIPTION} />
+	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Repeat Alarm: Clock-It Android interval and mission alarm clock"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={TITLE} />
+	<meta name="twitter:description" content={DESCRIPTION} />
+	<meta name="twitter:image" content={`${SITE_URL}/og-card.png`} />
 	<noscript>
 		<meta http-equiv="refresh" content={`0;url=${NOSCRIPT_TARGET_URL}`} />
 	</noscript>
@@ -69,6 +96,7 @@
 			<a
 				href={targetUrl}
 				rel="noopener noreferrer"
+				onclick={() => trackPlayStoreClick(activeCampaign, activeContent)}
 				class="inline-flex h-[52px] w-full items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-7 text-[15px] font-semibold text-primary-foreground shadow-[0_10px_28px_-10px_rgba(37,83,232,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_14px_32px_-10px_rgba(37,83,232,0.75)] active:translate-y-0"
 			>
 				<svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

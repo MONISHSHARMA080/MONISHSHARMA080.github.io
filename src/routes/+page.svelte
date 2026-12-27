@@ -4,6 +4,8 @@
   import SiteHeader from '$lib/components/SiteHeader.svelte';
   import SiteFooter from '$lib/components/SiteFooter.svelte';
   import FaqAccordion from '$lib/components/FaqAccordion.svelte';
+  import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
+  import { trackPlayStoreClick } from '$lib/analytics';
   import {
     GITHUB_PROFILE_URL,
     PLAY_STORE_BASE_URL,
@@ -15,19 +17,28 @@
     playStoreUrl
   } from '$lib/seo';
 
-  const featuredGuides = SEO_PAGES.filter((page) =>
-    [
-      '/alternatives/alarmy',
-      '/alternatives/repeat-alarm',
-      '/guides/set-multiple-alarms-android',
-      '/tools/interval-alarm-calculator'
-    ].includes(page.href)
-  );
+  const FEATURED_HREFS = [
+    '/guides/set-multiple-alarms-android',
+    '/guides/alternate-day-and-recurring-alarm-android',
+    '/tools/interval-alarm-calculator',
+    '/tools/wake-up-sleep-cycle-calculator'
+  ] as const;
+
+  const featuredGuides = FEATURED_HREFS.map((href) =>
+    SEO_PAGES.find((page) => page.href === href)
+  ).filter((page): page is (typeof SEO_PAGES)[number] => Boolean(page));
+
+  const missions = [
+    { name: 'Math', detail: 'Solve quick equations to dismiss' },
+    { name: 'Phone Shake', detail: 'Shake awake before silence' },
+    { name: 'Item Hunt', detail: 'Snap an everyday object' },
+    { name: 'Push-ups', detail: 'Proximity-counted reps' }
+  ] as const;
 
   const routines = [
     {
       title: 'Heavy sleepers & ADHD',
-      desc: 'Alarms every 1–5 min leave zero quiet gap to drift back to sleep.'
+      desc: 'Alarms every 1–5 min plus wake-up missions leave zero quiet gap to drift back to sleep.'
     },
     {
       title: 'Pomodoro & study blocks',
@@ -35,7 +46,7 @@
     },
     {
       title: 'Medicine & hydration',
-      desc: 'Reliable repeating reminders every hour or every 4 hours, never missed.'
+      desc: 'Reliable repeating reminders every hour or every 4 hours, with weekly day-of-week repeats.'
     },
     {
       title: 'Flights & early shifts',
@@ -46,19 +57,19 @@
   const faqs = [
     {
       q: 'How do I set multiple repeating alarms on Android without creating them one by one?',
-      a: 'Open Repeat Alarm: Clock-It, choose a start time and end time (for example, 6:00 AM to 7:00 AM), and pick your interval—every 1, 2, 5, 10, 15, or 30 minutes. Clock-It schedules every alarm in that window automatically.'
+      a: 'Open Repeat Alarm: Clock-It, pick a start time and end time (for example, 6:00 AM to 7:00 AM), choose your repeat interval (every 1, 2, 5, 10, 15, or 30+ minutes), and optionally select weekly days of the week. Clock-It schedules every alarm in that window automatically.'
     },
     {
-      q: 'Is Repeat Alarm: Clock-It good for heavy sleepers and people with ADHD?',
-      a: 'Yes. A single alarm is easy to dismiss and fall back asleep to. Repeating interval alarms keep ringing every few minutes—with optional force-loud volume and random ringtones—leaving no quiet gap until you are out of bed.'
+      q: 'What wake-up missions are included for heavy sleepers and people with ADHD?',
+      a: 'Clock-It combines repeating interval alarms with optional wake-up missions—Math challenges, Phone Shake, Item Hunt camera tasks, and Push-ups—alongside force-loud volume and random ringtones so you cannot dismiss an alarm on autopilot and fall back asleep.'
     },
     {
-      q: 'Does Repeat Alarm: Clock-It have ads?',
-      a: 'No. Clock-It is ad-free and designed with clean Material 3 styling so setting up your morning or daily routine takes seconds with zero distractions.'
+      q: 'Is Repeat Alarm: Clock-It free, or does it require a subscription?',
+      a: 'Core repeating alarm sequences are free to use on Android. Optional Clock-It Premium unlocks advanced features and is available as a monthly plan, yearly plan, or a one-time lifetime unlock—so you are never forced into a recurring subscription.'
     },
     {
       q: 'Can I use it for Pomodoro study sessions, medication, or hourly water reminders?',
-      a: 'Yes. You can set a 20- or 25-minute interval for study sprints, hourly intervals from 8 AM to 8 PM for water or posture breaks, or multi-hour intervals for medication doses, with custom messages for each sequence.'
+      a: 'Yes. Set a 20- or 25-minute interval for study sprints, hourly intervals from 8 AM to 8 PM for water or posture breaks, or multi-hour intervals for medication doses, with custom labels and weekly schedules for each sequence.'
     }
   ];
 
@@ -96,32 +107,32 @@
 </script>
 
 <svelte:head>
-  <title>Repeat Alarm: Clock-It for Android — Built by Monish Sharma</title>
+  <title>Repeat Alarm: Clock-It — Android Interval &amp; Mission Alarm</title>
   <meta
     name="description"
-    content="Set a start time, end time, and interval to create multiple repeating alarms in seconds. Repeat Alarm: Clock-It is an ad-free Material 3 Android alarm clock for heavy sleepers, ADHD, study timers, and routines—built by Monish Sharma."
-  />
-  <meta
-    name="keywords"
-    content="repeat alarm android, multiple alarm clock, interval alarm app, alarm for heavy sleepers, ADHD alarm clock, Clock-It, Monish Sharma, Zig M:N scheduler"
+    content="Set start, end &amp; interval to schedule repeating Android alarms in seconds. Built for heavy sleepers &amp; ADHD with math, shake, push-up &amp; Item Hunt missions."
   />
   <link rel="canonical" href={`${SITE_URL}/`} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={`${SITE_URL}/`} />
-  <meta property="og:site_name" content="Monish Sharma" />
+  <meta property="og:site_name" content="Repeat Alarm: Clock-It" />
   <meta property="og:title" content="Repeat Alarm: Clock-It — One setup, every alarm in between" />
   <meta
     property="og:description"
-    content="Ad-free Android interval alarm clock for heavy sleepers, ADHD, and daily routines—plus systems programming in Zig by Monish Sharma."
+    content="Android interval alarm clock with wake-up missions (Math, Shake, Item Hunt, Push-ups) and weekly scheduling—built by Monish Sharma."
   />
   <meta property="og:image" content={`${SITE_URL}/og-card.png`} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta
+    property="og:image:alt"
+    content="Repeat Alarm: Clock-It Android interval alarm and wake-up mission app preview"
+  />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Repeat Alarm: Clock-It — Built by Monish Sharma" />
+  <meta name="twitter:title" content="Repeat Alarm: Clock-It — Android Interval &amp; Mission Alarm" />
   <meta
     name="twitter:description"
-    content="Pick a start time, end time, and interval. Clock-It generates every repeating alarm in seconds."
+    content="Pick a start time, end time, and interval—plus optional math, shake, push-up &amp; Item Hunt missions. Clock-It schedules every alarm in seconds."
   />
   <meta name="twitter:image" content={`${SITE_URL}/og-card.png`} />
   {@html jsonLd}
@@ -131,7 +142,7 @@
   <SiteHeader activePath="/" utmCampaign="clock_it_landing" />
 
   <main id="top">
-    <!-- Hero: Apple Mac mini minimalism + Amy Food Journal focus & clear action button -->
+    <!-- Hero: Apple Mac mini minimalism + focus & clear action button -->
     <section
       id="clock-it"
       class="relative scroll-mt-20 overflow-hidden pb-16 pt-10 sm:pb-28 sm:pt-16 lg:pt-20"
@@ -164,26 +175,19 @@
             <p
               class="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl text-pretty"
             >
-              Pick a start time, an end time, and an interval. Clock-It schedules the entire
-              repeating alarm sequence in seconds—so heavy sleepers wake up on time without setting
-              30 alarms by hand.
+              Pick a start time, an end time, and an interval—then add optional wake-up missions or
+              weekly days. Clock-It schedules the entire repeating sequence in seconds so heavy
+              sleepers wake up without setting 30 alarms by hand.
             </p>
 
             <!-- Clear Primary Action Button + Apple-style secondary text link -->
             <div class="mt-8 flex w-full flex-col items-center gap-4 sm:mt-9 sm:w-auto sm:flex-row sm:gap-6">
-              <a
-                href={playStoreUrl('hero_cta')}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group inline-flex h-[52px] w-full max-w-[280px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-7 text-[15px] font-semibold text-primary-foreground shadow-[0_10px_28px_-10px_rgba(37,83,232,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover hover:shadow-[0_14px_32px_-10px_rgba(37,83,232,0.75)] active:translate-y-0 sm:h-[54px] sm:w-auto"
-              >
-                <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path
-                    d="M3.61 1.814L13.793 12 3.61 22.186a1.83 1.83 0 0 1-.41-1.158V2.972c0-.436.153-.84.41-1.158zm11.27 11.271l2.803 2.803-11.2 6.38c-.44.25-.945.323-1.404.222l9.801-9.405zm3.947-2.25l2.313 1.318c.84.478.84 1.69 0 2.168l-2.313 1.318-2.99-2.402 2.99-2.402zM5.079 1.51c.46-.101.964-.028 1.404.222l11.2 6.38-2.803 2.803-9.801-9.405z"
-                  />
-                </svg>
-                <span>Download on Google Play</span>
-              </a>
+              <PlayStoreButton
+                campaign="clock_it_landing"
+                content="hero_cta"
+                fullWidthMobile={true}
+                className="max-w-[280px] sm:max-w-none"
+              />
 
               <a
                 href="#how-it-works"
@@ -198,15 +202,19 @@
             <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground lg:justify-start">
               <span class="inline-flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                Ad-free
+                1K+ downloads
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+                Wake-up missions
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+                Free core · Optional Premium
               </span>
               <span class="inline-flex items-center gap-1.5">
                 <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
                 Material 3 Expressive
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                Built by Monish Sharma
               </span>
             </div>
           </div>
@@ -224,7 +232,7 @@
       <div class="h-px bg-border/80"></div>
     </div>
 
-    <!-- Section 2: Amy Food Journal–inspired 3-step visual walkthrough -->
+    <!-- Section 2: Interactive 2-step visual walkthrough -->
     <section id="how-it-works" class="scroll-mt-20 py-16 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <HowItWorksShowcase />
@@ -239,10 +247,11 @@
             Designed with restraint
           </p>
           <h2 class="text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-4xl md:text-5xl">
-            Simple, loud, and zero clutter.
+            Simple, loud, and built to wake you up.
           </h2>
           <p class="mt-4 text-base text-muted-foreground sm:text-lg">
-            Everything you need to actually get up and stay on schedule—nothing you don't.
+            Repeating intervals, weekly scheduling, and optional wake-up missions—in a clean
+            Material 3 Expressive interface.
           </p>
         </div>
 
@@ -263,25 +272,27 @@
             </div>
 
             <!-- Real Pixel-framed ringing screenshots emerging cleanly from card bottom -->
-            <div class="mt-8 flex items-end justify-center gap-4 overflow-hidden pt-2 sm:gap-6">
-              <div class="w-[148px] shrink-0 sm:w-[176px]">
+            <div class="mt-8 flex items-end justify-center gap-3 overflow-hidden pt-2 sm:gap-6">
+              <div class="w-[44%] max-w-[176px]">
                 <img
                   src="/screenshots/ringing-light.webp"
                   alt="Repeat Alarm: Clock-It loud ringing screen in light mode"
                   width="760"
                   height="1606"
                   loading="lazy"
-                  class="-mb-24 w-full object-contain drop-shadow-[0_16px_30px_rgba(17,17,20,0.14)] sm:-mb-28"
+                  decoding="async"
+                  class="-mb-8 w-full object-contain drop-shadow-[0_16px_30px_rgba(17,17,20,0.14)] sm:-mb-12"
                 />
               </div>
-              <div class="w-[148px] shrink-0 sm:w-[176px]">
+              <div class="w-[44%] max-w-[176px]">
                 <img
                   src="/screenshots/ringing-dark.webp"
                   alt="Repeat Alarm: Clock-It loud ringing screen in dark mode"
                   width="760"
                   height="1606"
                   loading="lazy"
-                  class="-mb-16 w-full object-contain drop-shadow-[0_18px_34px_rgba(17,17,20,0.22)] sm:-mb-20"
+                  decoding="async"
+                  class="-mb-6 w-full object-contain drop-shadow-[0_18px_34px_rgba(17,17,20,0.22)] sm:-mb-10"
                 />
               </div>
             </div>
@@ -297,8 +308,8 @@
                 Replace 20 cluttered alarms with one interval.
               </h3>
               <p class="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
-                Toggle an entire morning sequence on or off with a single tap instead of managing a
-                wall of individual alarms.
+                Toggle an entire morning or weekly sequence on or off with a single tap instead of
+                managing a wall of individual alarms.
               </p>
             </div>
 
@@ -310,7 +321,8 @@
                   width="760"
                   height="1606"
                   loading="lazy"
-                  class="-mb-20 w-full object-contain drop-shadow-[0_16px_30px_rgba(17,17,20,0.14)] sm:-mb-24"
+                  decoding="async"
+                  class="-mb-12 w-full object-contain drop-shadow-[0_16px_30px_rgba(17,17,20,0.14)] sm:-mb-16"
                 />
               </div>
             </div>
@@ -335,11 +347,11 @@
             </div>
           </div>
 
-          <!-- Card 4: Speed & zero ads (Mac mini matte-black hardware card) -->
+          <!-- Card 4: Wake-up missions (Mac mini matte-black hardware card) -->
           <div class="apple-card flex flex-col justify-between rounded-[28px] bg-[#161619] p-6 text-white sm:p-9 md:col-span-4">
             <div class="flex items-center justify-between">
               <span class="text-xs font-semibold uppercase tracking-wider text-[#c2d2ff]">
-                Zero clutter
+                Wake-up missions
               </span>
               <img
                 src="/clock-it-icon.png"
@@ -350,25 +362,44 @@
               />
             </div>
 
-            <div class="my-8">
-              <p class="text-5xl font-bold tracking-tight tabular-nums sm:text-6xl">
-                0 <span class="text-[#c2d2ff]">ads</span>
+            <div class="my-6">
+              <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">
+                4 missions + interval backup.
+              </h3>
+              <p class="mt-2.5 text-sm leading-relaxed text-white/70">
+                Pair repeating alarms with active dismissal tasks so half-asleep swipes can't ruin
+                your morning.
               </p>
-              <p class="mt-3 text-[15px] leading-relaxed text-white/70">
-                Setting 20 alarms manually takes 10–15 minutes and clutters your phone. Clock-It does
-                it in seconds with clean Material 3 design.
-              </p>
+
+              <ul class="mt-5 grid grid-cols-2 gap-2">
+                {#each missions as mission}
+                  <li class="rounded-xl bg-white/[0.07] px-3 py-2 ring-1 ring-white/[0.08]">
+                    <p class="text-xs font-semibold text-[#c2d2ff]">{mission.name}</p>
+                    <p class="mt-0.5 text-[11px] leading-snug text-white/65">{mission.detail}</p>
+                  </li>
+                {/each}
+              </ul>
             </div>
 
-            <a
-              href={playStoreUrl('bento_zero_ads_cta')}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 text-sm font-medium text-[#c2d2ff] transition hover:text-white"
-            >
-              <span>Try Clock-It free</span>
-              <span aria-hidden="true">›</span>
-            </a>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={playStoreUrl('bento_missions_cta')}
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick={() => trackPlayStoreClick('clock_it_landing', 'bento_missions_cta')}
+                class="inline-flex items-center gap-1.5 text-sm font-medium text-[#c2d2ff] transition hover:text-white"
+              >
+                <span>Try on Android</span>
+                <span aria-hidden="true">›</span>
+              </a>
+              <a
+                href="/guides/wake-up-mission-alarm-android"
+                class="inline-flex items-center gap-1 text-xs font-medium text-white/65 transition hover:text-white"
+              >
+                <span>Mission guide</span>
+                <span aria-hidden="true">›</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -471,16 +502,16 @@
       </div>
     </section>
 
-    <!-- Section 5b: Comparisons & Guides -->
+    <!-- Section 5b: Featured Guides & Free Tools -->
     <section id="guides" class="scroll-mt-20 border-t border-border/80 bg-surface/50 py-16 sm:py-24">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="mb-10 flex flex-col justify-between gap-3 sm:mb-12 sm:flex-row sm:items-end">
           <div>
             <p class="mb-2.5 text-sm font-semibold tracking-tight text-primary">
-              Comparisons &amp; guides
+              Guides &amp; free tools
             </p>
             <h2 class="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
-              Compare alternatives &amp; plan your schedule.
+              Plan your wake-up window &amp; compare alternatives.
             </h2>
           </div>
           <a
@@ -518,7 +549,7 @@
       </div>
     </section>
 
-    <!-- Section 6: Founder / Personal Note (inspired by Amy's "Hi, I'm Chris") -->
+    <!-- Section 6: Founder / Personal Note -->
     <section id="about" class="scroll-mt-20 border-t border-border/80 py-16 sm:py-24">
       <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
         <p class="mb-3 text-sm font-semibold tracking-tight text-primary">About</p>
@@ -545,6 +576,7 @@
             href={playStoreUrl('about_cta')}
             target="_blank"
             rel="noopener noreferrer"
+            onclick={() => trackPlayStoreClick('clock_it_landing', 'about_cta')}
             class="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-white px-5 text-sm font-medium text-foreground transition hover:bg-surface"
           >
             Google Play
@@ -571,21 +603,14 @@
             Set once. Wake up on time.
           </h2>
           <p class="mt-4 max-w-md text-base text-muted-foreground sm:text-lg">
-            Download Repeat Alarm: Clock-It on Android and turn 30 alarms into a 5-second setup.
+            Download Repeat Alarm: Clock-It on Android—start free with repeating interval alarms,
+            weekly schedules, and optional wake-up missions.
           </p>
-          <a
-            href={playStoreUrl('closing_cta')}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="mt-8 inline-flex h-[52px] items-center justify-center gap-3 whitespace-nowrap rounded-full bg-primary px-7 text-[15px] font-semibold text-primary-foreground shadow-[0_10px_28px_-10px_rgba(37,83,232,0.65)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-primary-hover sm:h-[54px] sm:px-8"
-          >
-            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M3.61 1.814L13.793 12 3.61 22.186a1.83 1.83 0 0 1-.41-1.158V2.972c0-.436.153-.84.41-1.158zm11.27 11.271l2.803 2.803-11.2 6.38c-.44.25-.945.323-1.404.222l9.801-9.405zm3.947-2.25l2.313 1.318c.84.478.84 1.69 0 2.168l-2.313 1.318-2.99-2.402 2.99-2.402zM5.079 1.51c.46-.101.964-.028 1.404.222l11.2 6.38-2.803 2.803-9.801-9.405z"
-              />
-            </svg>
-            <span>Download on Google Play</span>
-          </a>
+          <PlayStoreButton
+            campaign="clock_it_landing"
+            content="closing_cta"
+            className="mt-8"
+          />
         </div>
       </div>
     </section>

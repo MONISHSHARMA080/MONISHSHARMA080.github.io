@@ -9,7 +9,7 @@
 	const UTM_CAMPAIGN = 'seo_guides_hub';
 	const TITLE = 'Guides, Comparisons & Tools — Repeat Alarm: Clock-It';
 	const DESCRIPTION =
-		'Practical Android alarm guides, honest comparisons with Alarmy and Repeat Alarm, and an interactive interval alarm calculator for Repeat Alarm: Clock-It.';
+		'Practical Android alarm guides, honest comparisons with Alarmy, Google Clock, and Sleep as Android, plus free interval and sleep-cycle calculators.';
 
 	const comparisons = SEO_PAGES.filter((p) => p.category === 'Comparison');
 	const guides = SEO_PAGES.filter((p) => p.category === 'Guide');
@@ -47,10 +47,16 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Monish Sharma" />
+	<meta property="og:site_name" content="Repeat Alarm: Clock-It" />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Repeat Alarm: Clock-It Android alarm guides, comparisons, and free calculators"
+	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
 	<meta name="twitter:description" content={DESCRIPTION} />
@@ -88,14 +94,14 @@
 					Guides, comparisons &amp; tools
 				</h1>
 				<p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-xl">
-					Honest app comparisons, practical Android interval-alarm setups for heavy sleepers, and
-					an interactive schedule calculator.
+					Honest app comparisons, practical Android interval-alarm and wake-up mission setups, and
+					free interactive wake-up calculators.
 				</p>
 			</header>
 
 			<div class="space-y-12">
-				<!-- Comparisons -->
-				<section aria-label="App comparisons">
+				<!-- Comparisons (4 items -> balanced 2x2 grid) -->
+				<section id="comparisons" class="scroll-mt-24" aria-label="App comparisons">
 					<h2 class="mb-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
 						App comparisons
 					</h2>
@@ -124,8 +130,8 @@
 					</div>
 				</section>
 
-				<!-- Android Guides -->
-				<section aria-label="Android alarm guides">
+				<!-- Android Guides (6 items -> balanced 2x3 grid) -->
+				<section id="guides" class="scroll-mt-24" aria-label="Android alarm guides">
 					<h2 class="mb-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
 						Android alarm guides
 					</h2>
@@ -154,29 +160,29 @@
 					</div>
 				</section>
 
-				<!-- Tools -->
-				<section aria-label="Interactive tools">
+				<!-- Free Tools (2 items -> balanced 2-column grid) -->
+				<section id="tools" class="scroll-mt-24" aria-label="Interactive tools">
 					<h2 class="mb-4 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-						Interactive tools
+						Free tools
 					</h2>
-					<div class="grid gap-5">
+					<div class="grid gap-5 sm:grid-cols-2">
 						{#each tools as item}
 							<a
 								href={item.href}
-								class="apple-card flex flex-col justify-between rounded-[28px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 transition sm:flex-row sm:items-center sm:p-8"
+								class="apple-card flex flex-col justify-between rounded-[28px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 transition sm:p-7"
 							>
-								<div class="max-w-xl">
+								<div>
 									<span class="text-xs font-semibold uppercase tracking-wider text-primary">
 										{item.category}
 									</span>
-									<h3 class="mt-1.5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+									<h3 class="mt-2 text-xl font-bold tracking-tight text-foreground">
 										{item.title}
 									</h3>
 									<p class="mt-2 text-[15px] leading-relaxed text-muted-foreground">
 										{item.description}
 									</p>
 								</div>
-								<span class="mt-5 inline-flex shrink-0 items-center gap-1 text-sm font-semibold text-primary sm:mt-0">
+								<span class="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary">
 									Open calculator <span aria-hidden="true">›</span>
 								</span>
 							</a>
@@ -202,7 +208,8 @@
 									Repeat Alarm: Clock-It
 								</h2>
 								<p class="mt-1 text-sm text-white/75">
-									Ad-free interval alarms for Android. One setup, every alarm in between.
+									Repeating interval alarms and optional wake-up missions (Math, Shake, Item Hunt,
+									Push-ups) for Android.
 								</p>
 							</div>
 						</div>
