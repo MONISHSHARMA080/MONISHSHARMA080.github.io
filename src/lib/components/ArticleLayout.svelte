@@ -1,6 +1,12 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { LAST_UPDATED_LABEL, SEO_PAGES } from '$lib/seo';
+	import {
+		AUTHOR_NAME,
+		LAST_UPDATED,
+		LAST_UPDATED_LABEL,
+		SEO_PAGES,
+		type SeoPageMeta
+	} from '$lib/seo';
 	import SiteHeader from './SiteHeader.svelte';
 	import SiteFooter from './SiteFooter.svelte';
 	import PlayStoreButton from './PlayStoreButton.svelte';
@@ -12,6 +18,8 @@
 		subtitle: string;
 		utmCampaign: string;
 		updatedLabel?: string;
+		updatedIso?: string;
+		relatedHrefs?: readonly string[];
 		children: Snippet;
 	}
 
@@ -22,16 +30,86 @@
 		subtitle,
 		utmCampaign,
 		updatedLabel = LAST_UPDATED_LABEL,
+		updatedIso = LAST_UPDATED,
+		relatedHrefs,
 		children
 	}: Props = $props();
 
 	const currentIndex = $derived(SEO_PAGES.findIndex((page) => page.href === currentPath));
 	const currentMeta = $derived(currentIndex >= 0 ? SEO_PAGES[currentIndex] : undefined);
+
+	const breadcrumbParent = $derived.by(() => {
+		if (currentPath.startsWith('/tools') || currentMeta?.category === 'Tool') {
+			return { label: 'Tools', href: '/guides#tools' };
+		}
+		if (currentPath.startsWith('/alternatives') || currentMeta?.category === 'Comparison') {
+			return { label: 'Comparisons', href: '/guides#comparisons' };
+		}
+		return { label: 'Guides', href: '/guides#guides' };
+	});
+
+	const secondaryCta = $derived(
+		currentPath === '/tools/interval-alarm-calculator'
+			? {
+					href: '/tools/wake-up-sleep-cycle-calculator',
+					label: 'Try Sleep Cycle Calculator'
+				}
+			: {
+					href: '/tools/interval-alarm-calculator',
+					label: 'Preview your schedule'
+				}
+	);
+
 	const relatedPages = $derived.by(() => {
 		const others = SEO_PAGES.filter((page) => page.href !== currentPath);
-		if (others.length <= 4) return others;
-		const offset = currentIndex >= 0 ? currentIndex % others.length : 0;
-		return [...others.slice(offset), ...others.slice(0, offset)].slice(0, 4);
+		const picked: SeoPageMeta[] = [];
+
+		if (relatedHrefs?.length) {
+			for (const href of relatedHrefs) {
+				if (href === currentPath) continue;
+				const match = others.find((page) => page.href === href);
+				if (match && !picked.some((p) => p.href === match.href)) {
+					picked.push(match);
+				}
+			}
+		}
+
+		if (picked.length < 4) {
+			const offset = currentIndex >= 0 ? currentIndex : 0;
+			const rotate = <T,>(items: T[], shift: number): T[] => {
+				if (items.length === 0) return [];
+				const idx = shift % items.length;
+				return [...items.slice(idx), ...items.slice(0, idx)];
+			};
+
+			const buckets = [
+				rotate(
+					others.filter((p) => p.category === 'Guide'),
+					offset
+				),
+				rotate(
+					others.filter((p) => p.category === 'Comparison'),
+					offset
+				),
+				rotate(
+					others.filter((p) => p.category === 'Tool'),
+					offset
+				)
+			];
+
+			const maxLen = Math.max(...buckets.map((b) => b.length));
+			for (let i = 0; i < maxLen && picked.length < 4; i++) {
+				for (const bucket of buckets) {
+					const candidate = bucket[i];
+					if (candidate && !picked.some((p) => p.href === candidate.href)) {
+						picked.push(candidate);
+						if (picked.length === 4) break;
+					}
+				}
+			}
+		}
+
+		return picked.slice(0, 4);
 	});
 </script>
 
@@ -49,10 +127,15 @@
 
 		<article class="mx-auto max-w-4xl px-4 sm:px-8">
 			<!-- Breadcrumb -->
-			<nav aria-label="Breadcrumb" class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground">
+			<nav
+				aria-label="Breadcrumb"
+				class="mb-6 flex flex-wrap items-center gap-2 text-xs font-medium text-muted-foreground"
+			>
 				<a href="/" class="transition hover:text-foreground">Home</a>
 				<span aria-hidden="true">›</span>
-				<a href="/guides" class="transition hover:text-foreground">Guides</a>
+				<a href={breadcrumbParent.href} class="transition hover:text-foreground">
+					{breadcrumbParent.label}
+				</a>
 				<span aria-hidden="true">›</span>
 				<span class="text-foreground">{currentMeta?.shortTitle ?? title}</span>
 			</nav>
@@ -76,11 +159,11 @@
 				</p>
 
 				<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground">
-					<span>By Monish Sharma</span>
+					<span>By {AUTHOR_NAME}</span>
 					<span class="text-black/20">·</span>
-					<span>Updated {updatedLabel}</span>
+					<time datetime={updatedIso}>Updated {updatedLabel}</time>
 					<span class="text-black/20">·</span>
-					<span>Android · Ad-free</span>
+					<span>Android · Free core + optional Premium</span>
 				</div>
 			</header>
 
@@ -104,9 +187,10 @@
 					<h2 class="text-2xl font-bold tracking-[-0.03em] text-foreground sm:text-3xl">
 						One setup. Every alarm in between.
 					</h2>
-					<p class="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
-						Try Repeat Alarm: Clock-It free on Android—ad-free, Material 3 light &amp; dark themes,
-						and one clean toggle per window.
+					<p class="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
+						Schedule repeating interval sequences in seconds on Android—with optional wake-up
+						missions (Math, Shake, Item Hunt, Push-ups) and clean Material 3 light &amp; dark
+						themes.
 					</p>
 					<div class="mt-7 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
 						<PlayStoreButton
@@ -115,10 +199,10 @@
 							fullWidthMobile={true}
 						/>
 						<a
-							href="/tools/interval-alarm-calculator"
+							href={secondaryCta.href}
 							class="inline-flex items-center gap-1 text-sm font-medium text-primary transition hover:text-primary-hover"
 						>
-							<span>Preview your schedule</span>
+							<span>{secondaryCta.label}</span>
 							<span aria-hidden="true">›</span>
 						</a>
 					</div>
