@@ -5,6 +5,7 @@
 	import {
 		LAST_UPDATED,
 		SITE_URL,
+		articleSchema,
 		clockItSoftwareSchema,
 		jsonLdScript
 	} from '$lib/seo';
@@ -12,14 +13,14 @@
 	const PATH = '/alternatives/repeat-alarm';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_repeat_alarm_alternative';
-	const TITLE = 'Repeat Alarm Alternative for Android — Clock-It Interval Alarm';
+	const TITLE = 'Repeat Alarm Alternative for Android — Clock-It';
 	const DESCRIPTION =
-		'Looking for a modern Repeat Alarm alternative on Android? Repeat Alarm: Clock-It lets you set start time, end time, and repeat interval in seconds with Material 3 light & dark themes and zero ads.';
+		'Compare Clock-It vs Repeat Alarm on Android: auto-generate start-to-end interval alarms, add wake-up missions, and enjoy clean Material 3 light & dark UI.';
 
 	const comparisonRows = [
 		{
 			feature: 'Setup model',
-			clockIt: 'One screen: start time, end time, repeat interval, date, sound & message',
+			clockIt: 'One screen: start time, end time, repeat interval, date, sound, mission & label',
 			classic: 'Recurring interval rule or reminder setup',
 			stock: 'Create every single alarm manually one by one'
 		},
@@ -36,20 +37,27 @@
 			stock: 'Must toggle 10–30 alarms individually'
 		},
 		{
+			feature: 'Wake-up missions',
+			clockIt: 'Optional Math, Phone Shake, Item Hunt (camera), and Push-ups',
+			classic: 'Rarely included—focused on simple repeat chimes',
+			stock: 'None built in'
+		},
+		{
 			feature: 'Design & themes',
 			clockIt: 'Material 3 Expressive with light & dark mode',
 			classic: 'Utilitarian / older UI styles',
 			stock: 'Standard system clock UI'
 		},
 		{
-			feature: 'Ads',
-			clockIt: 'Ad-free',
-			classic: 'Often ad-supported on free tiers',
-			stock: 'Ad-free'
+			feature: 'Pricing model',
+			clockIt:
+				'Free core repeating series (contains ads); optional monthly, yearly, or one-time lifetime Premium',
+			classic: 'Ad-supported free tiers with pro unlocks',
+			stock: 'Free pre-installed app'
 		},
 		{
 			feature: 'Sound & loudness',
-			clockIt: 'Random or specific sound + optional force-loud volume',
+			clockIt: 'Random or custom ringtones + optional force-loud volume',
 			classic: 'Custom ringtones / voice alerts',
 			stock: 'Standard alarm ringtone'
 		}
@@ -58,7 +66,7 @@
 	const routines = [
 		{
 			title: 'Heavy sleepers & ADHD mornings',
-			desc: 'Set 6:00 AM → 6:45 AM every 2 or 5 minutes with random ringtones so you never drift back to sleep between alarms.'
+			desc: 'Set 6:00 AM → 6:45 AM every 2 or 5 minutes with random ringtones and optional wake-up missions so you never drift back to sleep.'
 		},
 		{
 			title: 'Pomodoro & study blocks',
@@ -77,15 +85,15 @@
 	const faqs = [
 		{
 			q: 'How is Repeat Alarm: Clock-It different from classic Repeat Alarm apps?',
-			a: 'Clock-It focuses on bounded time windows with clean Material 3 design and zero ads. You pick a start time, an end time, and an interval—and Clock-It shows you every ring time up front and groups the entire sequence under a single home-screen toggle.'
+			a: 'Clock-It focuses on bounded start-to-end time windows with modern Material 3 Expressive light & dark themes and optional wake-up missions (Math, Phone Shake, Item Hunt, and Push-ups). You pick a start time, end time, and interval—and Clock-It shows every ring time up front under one home-screen toggle.'
 		},
 		{
 			q: 'Can I use Clock-It for hourly water, medication, or Pomodoro intervals?',
-			a: 'Yes. You can set short intervals (1, 2, 5, 10, 15, 25, or 30 minutes) or hourly intervals across any window, and add a custom message so you know what each sequence is for.'
+			a: 'Yes. You can set short intervals (1, 2, 5, 10, 15, 25, or 30 minutes) or hourly intervals across any window, and add a custom label so you immediately know what each sequence is for.'
 		},
 		{
-			q: 'How do I avoid cluttered alarm lists when setting alarms every 5 minutes?',
-			a: 'Instead of displaying 15 or 20 separate rows, Clock-It collapses the entire window (for example, 5:29 PM → 6:14 PM) into a single card with one toggle switch.'
+			q: 'Is Repeat Alarm: Clock-It free to use?',
+			a: 'Core repeating alarm series are free to create and use on Android (1K+ downloads on Google Play). Optional Clock-It Premium—available monthly, yearly, or as a one-time lifetime unlock—adds extra wake-up missions, custom alarm sounds, weekly repeat schedules, and power-user controls.'
 		},
 		{
 			q: 'Does Clock-It have social/group alarms or iOS support?',
@@ -96,25 +104,13 @@
 	const schema = jsonLdScript({
 		'@context': 'https://schema.org',
 		'@graph': [
-			{
-				'@type': 'Article',
+			articleSchema({
 				headline: TITLE,
 				description: DESCRIPTION,
-				datePublished: LAST_UPDATED,
-				dateModified: LAST_UPDATED,
-				mainEntityOfPage: CANONICAL,
-				image: `${SITE_URL}/og-card.png`,
-				author: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				},
-				publisher: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				}
-			},
+				canonical: CANONICAL,
+				datePublished: '2026-03-01',
+				dateModified: LAST_UPDATED
+			}),
 			{
 				'@type': 'BreadcrumbList',
 				itemListElement: [
@@ -154,6 +150,12 @@
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Repeat Alarm: Clock-It — modern Material 3 Repeat Alarm alternative for Android"
+	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
 	<meta name="twitter:description" content={DESCRIPTION} />
@@ -164,18 +166,32 @@
 <ArticleLayout
 	currentPath={PATH}
 	category="Comparison · Android"
-	title="A clean Repeat Alarm alternative for Android"
-	subtitle="Replace cluttered alarm lists and older utility interfaces with one Material 3 setup: pick a start time, an end time, and a repeat interval."
+	title="A modern Repeat Alarm alternative for Android"
+	subtitle="Replace cluttered alarm lists and older utility interfaces with one Material 3 setup: pick a start time, an end time, a repeat interval, and optional wake-up missions."
 	utmCampaign={UTM_CAMPAIGN}
+	updatedIso={LAST_UPDATED}
+	relatedHrefs={[
+		'/guides/set-multiple-alarms-android',
+		'/guides/hourly-reminder-alarm-android',
+		'/alternatives/google-clock-and-samsung-clock',
+		'/tools/interval-alarm-calculator'
+	]}
 >
 	<!-- TL;DR Box -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
 		<p class="text-xs font-semibold uppercase tracking-wider text-primary">TL;DR</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			If you are looking for an Android app like <strong>Repeat Alarm</strong> with a modern,
-			ad-free interface, <strong>Repeat Alarm: Clock-It</strong> lets you schedule an entire
-			sequence of interval alarms in seconds, preview every exact ring time before saving, and
-			control the whole window with a single toggle.
+			If you are looking for an Android app like <strong>Repeat Alarm</strong> with a cleaner
+			Material 3 design, <strong>Repeat Alarm: Clock-It</strong> lets you auto-generate an entire
+			start-to-end interval sequence in seconds, preview every exact ring time before saving,
+			optionally attach{' '}
+			<a
+				href="/guides/wake-up-mission-alarm-android"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				wake-up missions
+			</a>
+			, and control the whole window with a single toggle.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 			<PlayStoreButton
@@ -200,7 +216,14 @@
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
 			Here is how Repeat Alarm: Clock-It compares when you need recurring alarms across a specific
-			part of your day.
+			part of your day (or see our dedicated{' '}
+			<a
+				href="/alternatives/google-clock-and-samsung-clock"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				Google Clock &amp; Samsung Clock comparison
+			</a>
+			).
 		</p>
 
 		<!-- Mobile stacked comparison cards (zero horizontal scroll) -->
@@ -267,12 +290,19 @@
 			</h2>
 			<p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
 				Instead of tapping through a time picker 15 times—and having 15 separate cards clog your
-				alarm screen—Clock-It treats each time range as one clean unit.
+				alarm screen—Clock-It treats each time range as one clean unit. Need step-by-step Android
+				setup instructions? Check our{' '}
+				<a
+					href="/guides/set-multiple-alarms-android"
+					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+				>
+					guide to setting multiple &amp; recurring alarms
+				</a>.
 			</p>
 		</div>
 
 		<div class="grid gap-5 rounded-[28px] bg-surface/65 p-4 sm:grid-cols-2 sm:p-5 lg:grid-cols-3">
-			<div class="apple-card flex flex-col justify-between overflow-hidden rounded-[24px] bg-white px-5 pt-6 sm:px-6 sm:pt-7">
+			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:px-6 sm:pt-7">
 				<div>
 					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Clean overview</p>
 					<h3 class="mt-1 text-lg font-bold text-foreground">One toggle per sequence</h3>
@@ -280,39 +310,41 @@
 						Turn an entire 7:00 → 7:40 every-10-minutes block on or off with one tap.
 					</p>
 				</div>
-				<div class="mt-6 flex justify-center overflow-hidden">
+				<div class="mt-6 flex justify-center">
 					<img
 						src="/screenshots/onboarding-better.webp"
 						alt="Clock-It Better way screen showing a 7:00 to 7:40 every 10 minutes toggle"
 						width="760"
 						height="1606"
 						loading="lazy"
-						class="-mb-14 w-[148px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:-mb-16 sm:w-[164px]"
+						decoding="async"
+						class="w-[156px] rounded-[20px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:w-[176px]"
 					/>
 				</div>
 			</div>
 
-			<div class="apple-card flex flex-col justify-between overflow-hidden rounded-[24px] bg-white px-5 pt-6 sm:px-6 sm:pt-7">
+			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:px-6 sm:pt-7">
 				<div>
 					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Fast setup</p>
 					<h3 class="mt-1 text-lg font-bold text-foreground">Start, end, and interval</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-						Pick your start time, end time, repeat step, date, sound, and optional label message.
+						Pick your start time, end time, repeat step, date, sound, optional mission, and label.
 					</p>
 				</div>
-				<div class="mt-6 flex justify-center overflow-hidden">
+				<div class="mt-6 flex justify-center">
 					<img
 						src="/screenshots/step2-configure.webp"
-						alt="Clock-It Set alarm screen with start time, end time, and repeat interval"
+						alt="Clock-It Set alarm screen with start time, end time, repeat interval, and Set alarm button"
 						width="760"
 						height="1606"
 						loading="lazy"
-						class="-mb-14 w-[148px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:-mb-16 sm:w-[164px]"
+						decoding="async"
+						class="w-[156px] rounded-[20px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:w-[176px]"
 					/>
 				</div>
 			</div>
 
-			<div class="apple-card flex flex-col justify-between overflow-hidden rounded-[24px] bg-white px-5 pt-6 sm:col-span-2 sm:px-6 sm:pt-7 lg:col-span-1">
+			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:col-span-2 sm:px-6 sm:pt-7 lg:col-span-1">
 				<div>
 					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Full clarity</p>
 					<h3 class="mt-1 text-lg font-bold text-foreground">Preview every ring time</h3>
@@ -320,14 +352,15 @@
 						Review the exact schedule list before you finish so there are zero surprises.
 					</p>
 				</div>
-				<div class="mt-6 flex justify-center overflow-hidden">
+				<div class="mt-6 flex justify-center">
 					<img
 						src="/screenshots/step3-scheduled.webp"
 						alt="Clock-It confirmation timeline showing every scheduled alarm time"
 						width="760"
 						height="1606"
 						loading="lazy"
-						class="-mb-14 w-[148px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:-mb-16 sm:w-[164px]"
+						decoding="async"
+						class="w-[156px] rounded-[20px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:w-[176px]"
 					/>
 				</div>
 			</div>
@@ -339,6 +372,15 @@
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
 			Where interval alarms shine every day
 		</h2>
+		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+			For daytime routines like hydration, eye drops, and Pomodoro study blocks, explore our{' '}
+			<a
+				href="/guides/hourly-reminder-alarm-android"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				hourly reminder alarm templates
+			</a>.
+		</p>
 		<div class="grid gap-4 sm:grid-cols-2">
 			{#each routines as item}
 				<div class="rounded-2xl bg-surface/80 p-5">
@@ -372,8 +414,9 @@
 			<li class="flex gap-2.5">
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
-					<strong class="text-foreground">You want wake-up puzzles:</strong> Clock-It uses repeating
-					interval rings, random sounds, and force-loud volume rather than math or barcode tasks.
+					<strong class="text-foreground">You need barcode/QR scanning or sleep tracking:</strong>
+					Clock-It includes Math, Phone Shake, Item Hunt, and Push-up missions, but leaves barcode
+					scans and overnight sleep graphs to heavier suites like Alarmy or Sleep as Android.
 				</span>
 			</li>
 		</ul>
