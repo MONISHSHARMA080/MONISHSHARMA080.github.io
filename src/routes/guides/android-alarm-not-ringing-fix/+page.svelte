@@ -2,14 +2,21 @@
 	import ArticleLayout from '$lib/components/ArticleLayout.svelte';
 	import FaqAccordion from '$lib/components/FaqAccordion.svelte';
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
-	import { LAST_UPDATED, SITE_URL, jsonLdScript } from '$lib/seo';
+	import {
+		LAST_UPDATED,
+		SITE_URL,
+		articleSchema,
+		clockItSoftwareSchema,
+		howToSchema,
+		jsonLdScript
+	} from '$lib/seo';
 
 	const PATH = '/guides/android-alarm-not-ringing-fix';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_alarm_not_ringing_fix';
-	const TITLE = 'Android Alarm Not Ringing? Exact Fix for Samsung, Xiaomi, OnePlus & Pixel';
+	const TITLE = 'Android Alarm Not Ringing? Fix Samsung, Xiaomi & Pixel';
 	const DESCRIPTION =
-		'Fix Android alarms that fail to ring or fire late overnight. Step-by-step exact alarm permission, battery optimization, and Do Not Disturb fixes for Samsung, Xiaomi, OnePlus, Oppo, and Pixel.';
+		'Fix silent or delayed Android alarms overnight. Exact battery, Alarms & Reminders, and Do Not Disturb steps for Samsung, Xiaomi, OnePlus, Oppo & Pixel.';
 
 	const oemFixes = [
 		{
@@ -61,32 +68,49 @@
 		},
 		{
 			q: 'How can I test that my alarm settings work before relying on them tomorrow?',
-			a: 'Set a short test sequence 2–3 minutes ahead, lock your phone screen, and leave it untouched. Confirm that the full-screen alarm wakes the lock screen and rings loudly—and if you use Repeat Alarm: Clock-It, a repeating 2- or 5-minute window gives you automatic backup rings even if you half-asleep dismiss the first one.'
+			a: 'Set a short test sequence 2–3 minutes ahead, lock your phone screen, and leave it untouched. Confirm that the full-screen alarm wakes the lock screen and rings loudly—and if you use Repeat Alarm: Clock-It, a repeating 2- or 5-minute window plus optional wake-up missions gives you automatic backup protection even if you try to dismiss the first ring half-asleep.'
 		}
 	];
 
 	const schema = jsonLdScript({
 		'@context': 'https://schema.org',
 		'@graph': [
-			{
-				'@type': 'Article',
+			articleSchema({
 				headline: TITLE,
 				description: DESCRIPTION,
-				datePublished: LAST_UPDATED,
-				dateModified: LAST_UPDATED,
-				mainEntityOfPage: CANONICAL,
-				image: `${SITE_URL}/og-card.png`,
-				author: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				},
-				publisher: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				}
-			},
+				canonical: CANONICAL,
+				datePublished: '2026-03-01',
+				dateModified: LAST_UPDATED
+			}),
+			howToSchema({
+				name: 'How to fix an Android alarm that is not ringing or fires late',
+				description:
+					'Step-by-step exact alarm permission, battery optimization, lock-screen notification, and Do Not Disturb checklist for Android phones.',
+				totalTime: 'PT2M',
+				steps: [
+					{
+						name: 'Allow Alarms & reminders permission (Android 12+)',
+						text: 'Long-press your alarm app icon, open App info → Alarms & reminders, and switch Allow setting alarms and reminders ON.'
+					},
+					{
+						name: 'Set Battery usage to Unrestricted',
+						text: 'Open App info → Battery and select Unrestricted so overnight Doze mode and OEM battery savers never sleep the app.'
+					},
+					{
+						name: 'Allow Alarms through Do Not Disturb',
+						text: 'Open Settings → Sound & vibration → Do Not Disturb → Alarms & other interruptions and ensure Alarms is enabled.'
+					},
+					{
+						name: 'Enable full-screen & lock-screen notifications',
+						text: 'Under App info → Notifications, make sure notifications and full-screen intents are enabled so the alarm wakes a locked display.'
+					},
+					{
+						name: 'Raise the dedicated Alarm volume slider',
+						text: 'Press a volume button, expand the sliders menu, and raise the Alarm (clock icon) slider separately from Ring and Media.'
+					}
+				]
+			}),
+			clockItSoftwareSchema(),
 			{
 				'@type': 'BreadcrumbList',
 				itemListElement: [
@@ -125,6 +149,12 @@
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Android alarm not ringing fix for Samsung, Xiaomi, OnePlus, and Pixel"
+	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
 	<meta name="twitter:description" content={DESCRIPTION} />
@@ -138,6 +168,13 @@
 	title="Android alarm not ringing? Exact fix by phone brand"
 	subtitle="When an Android alarm silently skips or rings 10 minutes late, it is almost always one of five system settings. Check these first—then verify your brand's battery rules."
 	utmCampaign={UTM_CAMPAIGN}
+	updatedIso={LAST_UPDATED}
+	relatedHrefs={[
+		'/guides/set-multiple-alarms-android',
+		'/guides/alarm-for-heavy-sleepers-android',
+		'/alternatives/google-clock-and-samsung-clock',
+		'/guides/wake-up-mission-alarm-android'
+	]}
 >
 	<!-- Quick 60-Second Checklist -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
@@ -176,7 +213,14 @@
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
 			Many Android manufacturers layer custom battery killers on top of stock Android. If you use a
-			Samsung, Xiaomi, OnePlus, Oppo, or Realme device, apply your brand's extra step below:
+			Samsung, Xiaomi, OnePlus, Oppo, or Realme device, apply your brand's extra step below—and
+			compare how stock apps behave in our{' '}
+			<a
+				href="/alternatives/google-clock-and-samsung-clock"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				Google Clock &amp; Samsung Clock comparison
+			</a>:
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-2">
@@ -210,10 +254,22 @@
 				dismissed on autopilot or played at a turned-down volume.
 			</p>
 			<p class="text-[15px] leading-relaxed text-muted-foreground">
-				<strong>Repeat Alarm: Clock-It</strong> schedules an entire repeating backup sequence in one
-				5-second setup (for example, 6:00 AM → 6:45 AM every 2 or 5 minutes) with optional{' '}
-				<strong>force-loud volume</strong> and <strong>random ringtones</strong>—so neither a low
-				slider nor one groggy swipe can ruin your morning.
+				<strong>Repeat Alarm: Clock-It</strong> schedules an entire{' '}
+				<a
+					href="/guides/set-multiple-alarms-android"
+					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+				>
+					repeating backup sequence
+				</a>{' '}
+				in one setup (for example, 6:00 AM → 6:45 AM every 2 or 5 minutes) with optional{' '}
+				<strong>force-loud volume</strong>, <strong>random ringtones</strong>, and{' '}
+				<a
+					href="/guides/wake-up-mission-alarm-android"
+					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+				>
+					wake-up missions
+				</a>
+				—so neither a low slider nor one groggy swipe can ruin your morning.
 			</p>
 			<div class="flex flex-col items-start gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
 				<PlayStoreButton
@@ -231,14 +287,15 @@
 			</div>
 		</div>
 
-		<div class="flex items-end justify-center gap-3 overflow-hidden sm:gap-4 lg:col-span-5">
+		<div class="flex items-end justify-center gap-3 sm:gap-4 lg:col-span-5">
 			<img
 				src="/screenshots/ringing-dark.webp"
 				alt="Repeat Alarm: Clock-It full-screen dark mode alarm ringing screen"
 				width="760"
 				height="1606"
 				loading="lazy"
-				class="w-[46%] max-w-[160px] object-contain drop-shadow-[0_18px_32px_rgba(17,17,20,0.2)] sm:w-[168px] sm:max-w-none"
+				decoding="async"
+				class="w-[46%] max-w-[160px] rounded-[20px] object-contain drop-shadow-[0_18px_32px_rgba(17,17,20,0.2)] sm:w-[168px] sm:max-w-none"
 			/>
 			<img
 				src="/screenshots/ringing-light.webp"
@@ -246,7 +303,8 @@
 				width="760"
 				height="1606"
 				loading="lazy"
-				class="w-[46%] max-w-[160px] object-contain drop-shadow-[0_18px_32px_rgba(17,17,20,0.16)] sm:w-[168px] sm:max-w-none"
+				decoding="async"
+				class="w-[46%] max-w-[160px] rounded-[20px] object-contain drop-shadow-[0_18px_32px_rgba(17,17,20,0.16)] sm:w-[168px] sm:max-w-none"
 			/>
 		</div>
 	</section>

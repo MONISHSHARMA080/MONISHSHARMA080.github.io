@@ -2,19 +2,25 @@
 	import ArticleLayout from '$lib/components/ArticleLayout.svelte';
 	import FaqAccordion from '$lib/components/FaqAccordion.svelte';
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
-	import { LAST_UPDATED, SITE_URL, clockItSoftwareSchema, jsonLdScript } from '$lib/seo';
+	import {
+		LAST_UPDATED,
+		SITE_URL,
+		articleSchema,
+		clockItSoftwareSchema,
+		jsonLdScript
+	} from '$lib/seo';
 
 	const PATH = '/alternatives/sleep-as-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_sleep_as_android_alternative';
-	const TITLE = 'Sleep as Android Alternative (Simple & Ad-Free) — Repeat Alarm: Clock-It';
+	const TITLE = 'Simpler Sleep as Android Alternative — Clock-It';
 	const DESCRIPTION =
-		'Looking for a simpler, lighter Sleep as Android alternative? Compare Repeat Alarm: Clock-It vs Sleep as Android—5-second interval alarms and Material 3 design without sleep tracking bloat.';
+		'Want a lighter Sleep as Android alternative? Compare Clock-It vs Sleep as Android for fast interval alarms, wake-up missions & zero sleep-tracking bloat.';
 
 	const comparisonRows = [
 		{
 			feature: 'Core focus',
-			clockIt: 'Fast repeating interval alarm sequences (start time, end time & spacing)',
+			clockIt: 'Fast repeating interval alarm windows + focused wake-up missions',
 			sleep: 'Full sleep-cycle tracker, sonar/wearable monitoring, snoring & CAPTCHA alarms'
 		},
 		{
@@ -28,9 +34,15 @@
 			sleep: 'Create individual alarms or rely on snooze + CAPTCHA dismissal tasks'
 		},
 		{
-			feature: 'Ads & pricing',
-			clockIt: 'Ad-free and free to download on Google Play',
-			sleep: 'Free trial with ads / paid Unlock license for full features'
+			feature: 'Wake-up challenges',
+			clockIt: 'Math challenges, Phone Shake, Item Hunt (camera object finding), and Push-ups',
+			sleep: 'QR/NFC CAPTCHA, math, shake, sheep counting, dream diary & integrations'
+		},
+		{
+			feature: 'Pricing model',
+			clockIt:
+				'Free core repeating series (contains ads); optional monthly, yearly, or one-time lifetime Premium',
+			sleep: 'Free trial with ads / paid Unlock license or subscription for full features'
 		},
 		{
 			feature: 'Battery & overnight footprint',
@@ -44,7 +56,7 @@
 		},
 		{
 			feature: 'Best for',
-			clockIt: 'People who just want reliable, ad-free repeating alarms with zero clutter',
+			clockIt: 'People who want fast repeating alarms & wake-up missions without sleep-tracking menus',
 			sleep: 'People who want sleep-stage graphs, smart wake-up windows, and Wear OS tracking'
 		}
 	];
@@ -52,15 +64,15 @@
 	const faqs = [
 		{
 			q: 'Why switch from Sleep as Android to Repeat Alarm: Clock-It?',
-			a: 'Sleep as Android is an impressive sleep-tracking suite, but if you do not care about sleep graphs, sonar monitoring, or complex settings menus, it can feel overwhelming. Clock-It focuses purely on scheduling repeating interval alarms in seconds with zero ads and clean Material 3 design.'
+			a: 'Sleep as Android is an impressive sleep-tracking suite, but if you do not care about sleep graphs, sonar monitoring, or complex settings menus, it can feel overwhelming. Clock-It focuses purely on fast repeating interval alarms and practical wake-up missions inside a clean Material 3 UI.'
 		},
 		{
 			q: 'Does Repeat Alarm: Clock-It track sleep cycles or connect to Wear OS?',
-			a: 'No. Clock-It does not run overnight sleep tracking, snoring detection, or smartwatch sensors. That keeps it lightweight and fast—if you specifically want sleep-stage tracking or Wear OS integration, Sleep as Android is the better fit.'
+			a: 'No. Clock-It does not run overnight sleep tracking, snoring detection, or smartwatch sensors. That keeps battery usage minimal—and if you want to plan 90-minute cycles without wearing a tracker, you can use our free online Sleep Cycle Calculator.'
 		},
 		{
-			q: 'How does Clock-It wake heavy sleepers without CAPTCHA tasks?',
-			a: 'Instead of QR codes or math CAPTCHAs, Clock-It lets you set a tight repeating window (such as 6:00 AM to 6:45 AM every 2 minutes) with random ringtones and optional force-loud volume—leaving no quiet gap to fall back asleep.'
+			q: 'How does Clock-It wake heavy sleepers compared to Sleep as Android?',
+			a: 'Clock-It combines tight repeating interval windows (such as 6:00 AM to 6:45 AM every 2 minutes), random ringtones, optional force-loud volume, and wake-up missions (Math challenges, Phone Shake, Item Hunt camera finder, and Push-ups)—without configuring dozens of CAPTCHA and sensor settings.'
 		},
 		{
 			q: 'Can I turn off my whole morning alarm block at once if I wake up before the last alarm?',
@@ -71,25 +83,13 @@
 	const schema = jsonLdScript({
 		'@context': 'https://schema.org',
 		'@graph': [
-			{
-				'@type': 'Article',
+			articleSchema({
 				headline: TITLE,
 				description: DESCRIPTION,
-				datePublished: LAST_UPDATED,
-				dateModified: LAST_UPDATED,
-				mainEntityOfPage: CANONICAL,
-				image: `${SITE_URL}/og-card.png`,
-				author: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				},
-				publisher: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				}
-			},
+				canonical: CANONICAL,
+				datePublished: '2026-03-01',
+				dateModified: LAST_UPDATED
+			}),
 			{
 				'@type': 'BreadcrumbList',
 				itemListElement: [
@@ -129,6 +129,12 @@
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Repeat Alarm: Clock-It vs Sleep as Android comparison for Android"
+	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
 	<meta name="twitter:description" content={DESCRIPTION} />
@@ -139,18 +145,32 @@
 <ArticleLayout
 	currentPath={PATH}
 	category="Comparison · Android"
-	title="A simpler, ad-free Sleep as Android alternative"
-	subtitle="Sleep as Android is packed with sleep-tracking graphs, sonar, and power-user settings. If you just want reliable repeating alarms in a clean Material 3 app, here is how Clock-It compares."
+	title="A simpler Sleep as Android alternative"
+	subtitle="Sleep as Android is packed with sleep-tracking graphs, sonar, and power-user menus. If you want fast repeating alarms and wake-up missions in a lighter Material 3 app, here is how Clock-It compares."
 	utmCampaign={UTM_CAMPAIGN}
+	updatedIso={LAST_UPDATED}
+	relatedHrefs={[
+		'/tools/wake-up-sleep-cycle-calculator',
+		'/guides/wake-up-mission-alarm-android',
+		'/alternatives/alarmy',
+		'/guides/alarm-for-heavy-sleepers-android'
+	]}
 >
 	<!-- TL;DR -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
 		<p class="text-xs font-semibold uppercase tracking-wider text-primary">TL;DR</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			<strong>Sleep as Android</strong> is built for sleep-cycle tracking, wearable sync, and
-			CAPTCHA wake-up challenges. <strong>Repeat Alarm: Clock-It</strong> strips away everything
-			except fast, reliable interval alarms: pick a start time, end time, and repeat interval once—
-			completely <strong>ad-free</strong> and grouped under a single toggle.
+			<strong>Sleep as Android</strong> is built for overnight sleep-cycle tracking, wearable sync,
+			and deep CAPTCHA customization. <strong>Repeat Alarm: Clock-It</strong> strips away overnight
+			sensor bloat and focuses on fast repeating interval alarms plus{' '}
+			<a
+				href="/guides/wake-up-mission-alarm-android"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				wake-up missions
+			</a>{' '}
+			(Math, Phone Shake, Item Hunt, Push-ups)—with free core scheduling, optional monthly/yearly/one-time
+			lifetime Premium, and one toggle per window.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 			<PlayStoreButton
@@ -160,10 +180,10 @@
 				fullWidthMobile={true}
 			/>
 			<a
-				href="#comparison"
+				href="/tools/wake-up-sleep-cycle-calculator"
 				class="text-sm font-medium text-primary transition hover:text-primary-hover"
 			>
-				Jump to comparison table ›
+				Plan 90-min sleep cycles free ›
 			</a>
 		</div>
 	</section>
@@ -174,7 +194,15 @@
 			Repeat Alarm: Clock-It vs. Sleep as Android
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			Both apps help Android users wake up reliably, but they are built with opposite philosophies.
+			Both apps help Android users wake up reliably, but they are built with opposite philosophies
+			(also see our{' '}
+			<a
+				href="/alternatives/alarmy"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				Clock-It vs. Alarmy comparison
+			</a>
+			).
 		</p>
 
 		<!-- Mobile stacked comparison cards -->
@@ -225,6 +253,71 @@
 		</div>
 	</section>
 
+	<!-- Visual Preview: Fast Setup Without Sensor Bloat -->
+	<section class="space-y-6">
+		<div>
+			<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
+				What a 5-second setup looks like in Clock-It
+			</h2>
+			<p class="mt-3 text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+				Instead of digging through sleep-tracking calibration screens before bed, set your wake-up
+				window once, confirm every ring time, and let our{' '}
+				<a
+					href="/tools/wake-up-sleep-cycle-calculator"
+					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+				>
+					sleep cycle wake-up calculator
+				</a>{' '}
+				help pick your ideal bedtime or wake window.
+			</p>
+		</div>
+
+		<div class="grid gap-5 rounded-[28px] bg-surface/65 p-4 sm:grid-cols-2 sm:p-5">
+			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:px-7 sm:pt-7">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Configure once</p>
+					<h3 class="mt-1 text-lg font-bold text-foreground">Window, interval &amp; mission</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+						Choose start time, end time, repeat spacing, random sound, and an optional wake-up
+						mission on one clean Material 3 screen.
+					</p>
+				</div>
+				<div class="mt-6 flex justify-center">
+					<img
+						src="/screenshots/step2-configure.webp"
+						alt="Clock-It Set alarm screen showing start time, end time, repeat interval, and Set alarm button"
+						width="760"
+						height="1606"
+						loading="lazy"
+						decoding="async"
+						class="w-[156px] rounded-[20px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:w-[176px]"
+					/>
+				</div>
+			</div>
+
+			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:px-7 sm:pt-7">
+				<div>
+					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Full clarity</p>
+					<h3 class="mt-1 text-lg font-bold text-foreground">Every ring time confirmed</h3>
+					<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+						Verify the exact backup sequence before going to sleep—all grouped under one toggle.
+					</p>
+				</div>
+				<div class="mt-6 flex justify-center">
+					<img
+						src="/screenshots/step3-scheduled.webp"
+						alt="Clock-It confirmation timeline listing every scheduled alarm time"
+						width="760"
+						height="1606"
+						loading="lazy"
+						decoding="async"
+						class="w-[156px] rounded-[20px] object-contain drop-shadow-[0_14px_28px_rgba(17,17,20,0.14)] sm:w-[176px]"
+					/>
+				</div>
+			</div>
+		</div>
+	</section>
+
 	<!-- Honest Trade-offs -->
 	<section class="rounded-[24px] border border-border bg-white p-6 sm:p-8">
 		<h2 class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
@@ -239,7 +332,7 @@
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
 					<strong class="text-foreground">Overnight sleep tracking &amp; smart wake-up:</strong>
-					Clock-It does not record sleep stages, snoring, or REM windows.
+					Clock-It does not record sleep stages, snoring, or REM windows with sonar or phone sensors.
 				</span>
 			</li>
 			<li class="flex gap-2.5">
@@ -252,11 +345,20 @@
 			<li class="flex gap-2.5">
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
-					<strong class="text-foreground">CAPTCHA dismissal tasks:</strong> Clock-It uses repeating
-					interval rings, random sounds, and force-loud volume instead of QR codes or NFC tags.
+					<strong class="text-foreground">QR / NFC tag CAPTCHAs:</strong> Clock-It offers Math, Phone
+					Shake, Item Hunt (camera object finding), and Push-ups, but not NFC tag or QR code scans.
 				</span>
 			</li>
 		</ul>
+		<p class="mt-4 text-sm text-muted-foreground">
+			Need a complete morning blueprint for deep sleep inertia? Read our{' '}
+			<a
+				href="/guides/alarm-for-heavy-sleepers-android"
+				class="font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				Heavy Sleeper &amp; ADHD Android Alarm Guide ›
+			</a>
+		</p>
 	</section>
 
 	<!-- FAQ -->

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPlayStoreClick } from '$lib/analytics';
 	import { playStoreUrl } from '$lib/seo';
 
 	interface Props {
@@ -12,23 +13,30 @@
 	const isGuidesActive = $derived(
 		activePath.startsWith('/guides') || activePath.startsWith('/alternatives')
 	);
-	const isCalculatorActive = $derived(activePath === '/tools/interval-alarm-calculator');
+	const isToolsActive = $derived(activePath.startsWith('/tools'));
 
 	const navLinks = [
-		{ label: 'Clock-It', href: '/#clock-it', active: false },
-		{ label: 'How it works', href: '/#how-it-works', active: false },
-		{ label: 'Features', href: '/#features', active: false },
+		{ label: 'How it works', href: '/#how-it-works' },
+		{ label: 'Features', href: '/#features' },
 		{ label: 'Guides', href: '/guides', key: 'guides' },
-		{ label: 'Calculator', href: '/tools/interval-alarm-calculator', key: 'calculator' },
-		{ label: 'Projects', href: '/#projects', active: false }
+		{ label: 'Tools', href: '/tools/interval-alarm-calculator', key: 'tools' },
+		{ label: 'Projects', href: '/#projects' }
 	] as const;
 
 	function linkActive(key?: string): boolean {
 		if (key === 'guides') return isGuidesActive;
-		if (key === 'calculator') return isCalculatorActive;
+		if (key === 'tools') return isToolsActive;
 		return false;
 	}
+
+	function handleWindowKeydown(e: KeyboardEvent) {
+		if (e.key === 'Escape' && mobileMenuOpen) {
+			mobileMenuOpen = false;
+		}
+	}
 </script>
+
+<svelte:window onkeydown={handleWindowKeydown} />
 
 <header class="sticky top-0 z-50 border-b border-black/[0.06] bg-white/85 backdrop-blur-xl">
 	<nav
@@ -41,15 +49,16 @@
 		>
 			<img
 				src="/clock-it-icon.png"
-				alt="Clock-It"
+				alt=""
 				class="h-7 w-7 shrink-0 rounded-[7px] ring-1 ring-black/10"
 				width="28"
 				height="28"
 			/>
-			<span>Monish Sharma</span>
+			<span>Clock-It</span>
+			<span class="hidden text-xs font-medium text-muted-foreground sm:inline">by Monish</span>
 		</a>
 
-		<div class="hidden items-center text-[14px] font-medium text-muted-foreground md:flex md:gap-4 lg:gap-7">
+		<div class="hidden items-center text-[14px] font-medium text-muted-foreground md:flex md:gap-5 lg:gap-7">
 			{#each navLinks as link}
 				<a
 					href={link.href}
@@ -69,6 +78,7 @@
 				href={playStoreUrl('nav_cta', utmCampaign)}
 				target="_blank"
 				rel="noopener noreferrer"
+				onclick={() => trackPlayStoreClick(utmCampaign, 'nav_cta')}
 				class="inline-flex h-8 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary px-3.5 text-[12px] font-semibold text-primary-foreground transition hover:bg-primary-hover active:scale-[0.98] md:h-9 md:px-4 md:text-[13px]"
 			>
 				Get Clock-It
@@ -78,6 +88,7 @@
 				type="button"
 				onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
 				aria-expanded={mobileMenuOpen}
+				aria-controls="mobile-nav-menu"
 				aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
 				class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-foreground transition hover:bg-surface md:hidden"
 			>
@@ -89,6 +100,7 @@
 						stroke="currentColor"
 						stroke-width="1.8"
 						stroke-linecap="round"
+						aria-hidden="true"
 					>
 						<path d="M6 6l12 12M18 6 6 18" />
 					</svg>
@@ -100,6 +112,7 @@
 						stroke="currentColor"
 						stroke-width="1.8"
 						stroke-linecap="round"
+						aria-hidden="true"
 					>
 						<path d="M4 8h16M4 16h16" />
 					</svg>
@@ -109,7 +122,7 @@
 	</nav>
 
 	{#if mobileMenuOpen}
-		<div class="border-t border-black/[0.06] bg-white px-5 pb-5 pt-3 md:hidden">
+		<div id="mobile-nav-menu" class="border-t border-black/[0.06] bg-white px-5 pb-5 pt-3 md:hidden">
 			<div class="flex flex-col space-y-1 text-[15px] font-medium">
 				{#each navLinks as link}
 					<a
@@ -128,6 +141,10 @@
 					href={playStoreUrl('mobile_menu_cta', utmCampaign)}
 					target="_blank"
 					rel="noopener noreferrer"
+					onclick={() => {
+						trackPlayStoreClick(utmCampaign, 'mobile_menu_cta');
+						mobileMenuOpen = false;
+					}}
 					class="mt-2 inline-flex h-11 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground"
 				>
 					Download on Google Play

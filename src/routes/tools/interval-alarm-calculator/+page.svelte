@@ -2,14 +2,21 @@
 	import ArticleLayout from '$lib/components/ArticleLayout.svelte';
 	import FaqAccordion from '$lib/components/FaqAccordion.svelte';
 	import IntervalCalculator from '$lib/components/IntervalCalculator.svelte';
-	import { LAST_UPDATED, SITE_URL, jsonLdScript } from '$lib/seo';
+	import {
+		LAST_UPDATED,
+		SITE_URL,
+		authorSchema,
+		clockItSoftwareSchema,
+		jsonLdScript,
+		publisherSchema
+	} from '$lib/seo';
 
 	const PATH = '/tools/interval-alarm-calculator';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_interval_calculator';
-	const TITLE = 'Repeat Alarm Interval Calculator — Preview Your Alarm Schedule';
+	const TITLE = 'Repeat Alarm Interval Calculator — Preview Ring Times';
 	const DESCRIPTION =
-		'Pick a start time, end time, and repeat interval (1, 2, 5, 10, 15, 25, 30, or 60 minutes) to see every exact ring time and total alarm count instantly.';
+		'Enter a start time, end time, and repeat interval (1–60 min) to preview every exact alarm ring time, copy your schedule, or share a direct link.';
 
 	const examples = [
 		{
@@ -41,7 +48,7 @@
 	const faqs = [
 		{
 			q: 'How does the Repeat Alarm Interval Calculator work?',
-			a: 'Enter a start time, an end time, and how many minutes between rings. The calculator lists every exact alarm timestamp in that window and counts how many alarms you would have to create manually.'
+			a: 'Enter a start time, an end time, and how many minutes between rings. The calculator lists every exact alarm timestamp in that window, counts how many alarms you avoid adding manually, and lets you copy or share your schedule.'
 		},
 		{
 			q: 'Does it support overnight windows like 11:30 PM to 1:00 AM?',
@@ -49,7 +56,7 @@
 		},
 		{
 			q: 'How can I run this schedule automatically on my Android phone?',
-			a: 'Download Repeat Alarm: Clock-It on Google Play. Enter the exact same start time, end time, and repeat interval once, and Clock-It schedules the entire sequence under a single toggle.'
+			a: 'Download Repeat Alarm: Clock-It on Google Play. Enter the exact same start time, end time, and repeat interval once, and Clock-It schedules the entire sequence under a single toggle—with optional wake-up missions (Math, Phone Shake, Item Hunt, Push-ups) and force-loud volume.'
 		}
 	];
 
@@ -63,17 +70,17 @@
 				applicationCategory: 'UtilitiesApplication',
 				operatingSystem: 'Any',
 				description: DESCRIPTION,
+				datePublished: '2026-03-01',
+				dateModified: LAST_UPDATED,
 				offers: {
 					'@type': 'Offer',
 					price: '0',
 					priceCurrency: 'USD'
 				},
-				author: {
-					'@type': 'Person',
-					name: 'Monish Sharma',
-					url: SITE_URL
-				}
+				author: authorSchema(),
+				publisher: publisherSchema()
 			},
+			clockItSoftwareSchema(),
 			{
 				'@type': 'BreadcrumbList',
 				itemListElement: [
@@ -107,6 +114,12 @@
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Repeat Alarm Interval Calculator — preview every exact alarm ring time"
+	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
 	<meta name="twitter:description" content={DESCRIPTION} />
@@ -118,8 +131,15 @@
 	currentPath={PATH}
 	category="Interactive Tool"
 	title="Repeat alarm interval calculator"
-	subtitle="Pick a start time, end time, and repeat interval to preview every exact alarm time—and see how many manual alarms you avoid creating."
+	subtitle="Pick a start time, end time, and repeat interval to preview every exact alarm time—copy your list, share a direct link, or run the exact window automatically on Android."
 	utmCampaign={UTM_CAMPAIGN}
+	updatedIso={LAST_UPDATED}
+	relatedHrefs={[
+		'/guides/set-multiple-alarms-android',
+		'/guides/hourly-reminder-alarm-android',
+		'/tools/wake-up-sleep-cycle-calculator',
+		'/guides/alternate-day-and-recurring-alarm-android'
+	]}
 >
 	<IntervalCalculator utmCampaign={UTM_CAMPAIGN} />
 
@@ -128,6 +148,29 @@
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
 			Common interval schedules
 		</h2>
+		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
+			Not sure which window to pick? Start from our{' '}
+			<a
+				href="/guides/set-multiple-alarms-android"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				Android multiple &amp; recurring alarm guide
+			</a>
+			, check daytime templates in our{' '}
+			<a
+				href="/guides/hourly-reminder-alarm-android"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				hourly reminder alarm setup
+			</a>
+			, or align your wake-up window with 90-minute cycles using the{' '}
+			<a
+				href="/tools/wake-up-sleep-cycle-calculator"
+				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+			>
+				sleep cycle calculator
+			</a>.
+		</p>
 		<div class="grid gap-4 sm:grid-cols-2">
 			{#each examples as item}
 				<div class="rounded-2xl bg-surface/80 p-5">

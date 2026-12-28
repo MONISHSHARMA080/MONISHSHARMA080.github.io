@@ -17,6 +17,7 @@
       width="760"
       height="1606"
       fetchpriority="high"
+      aria-hidden={theme !== 'light'}
       class="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(17,17,20,0.18)] transition-opacity duration-300 {theme ===
       'light'
         ? 'opacity-100'
@@ -27,6 +28,9 @@
       alt="Repeat Alarm: Clock-It home screen in dark mode showing interval alarms"
       width="760"
       height="1606"
+      loading="lazy"
+      decoding="async"
+      aria-hidden={theme !== 'dark'}
       class="absolute inset-0 h-full w-full object-contain drop-shadow-[0_28px_46px_rgba(17,17,20,0.22)] transition-opacity duration-300 {theme ===
       'dark'
         ? 'opacity-100'

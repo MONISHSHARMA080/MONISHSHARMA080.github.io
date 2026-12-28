@@ -98,25 +98,28 @@
   aria-label="How Clock-It works walkthrough"
   onmouseenter={() => (isPaused = true)}
   onmouseleave={() => (isPaused = false)}
-  class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16"
+  class="grid items-center gap-10 lg:grid-cols-12 lg:gap-x-16 lg:gap-y-0"
 >
-  <!-- Mobile-first header + segmented switcher so two phones never stack back-to-back -->
-  <div class="text-center lg:hidden">
-    <p class="mb-2.5 text-sm font-semibold tracking-tight text-primary">How it works</p>
-    <h2 class="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl leading-[1.12]">
-      Repeat alarms, without setting them one by one.
+  <!-- Single semantic heading shared across mobile (top) and desktop (right column top) -->
+  <div class="text-center lg:col-span-7 lg:col-start-6 lg:row-start-1 lg:self-end lg:text-left">
+    <p class="mb-2.5 text-sm font-semibold tracking-tight text-primary lg:mb-3">How it works</p>
+    <h2
+      class="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl lg:mb-10 lg:text-5xl leading-[1.12]"
+    >
+      Repeat alarms, without<br class="hidden lg:inline" /> setting them one by one.
     </h2>
 
+    <!-- Mobile segmented switcher -->
     <div
-      class="mt-6 inline-flex items-center gap-1 rounded-full bg-surface p-1 ring-1 ring-black/[0.06]"
-      role="tablist"
+      class="mt-6 inline-flex items-center gap-1 rounded-full bg-surface p-1 ring-1 ring-black/[0.06] lg:hidden"
+      role="group"
       aria-label="How Clock-It works steps"
     >
       {#each steps as step, index}
         <button
           type="button"
-          role="tab"
-          aria-selected={activeStep === index}
+          aria-pressed={activeStep === index}
+          aria-current={activeStep === index ? 'step' : undefined}
           onclick={() => selectStep(index)}
           class="cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all {activeStep ===
           index
@@ -129,12 +132,12 @@
     </div>
   </div>
 
-  <!-- Left: Real Hardware-Framed Pixel Screenshots with smooth auto-advancing Apple transition -->
-  <div class="flex flex-col items-center lg:col-span-5">
+  <!-- Left on desktop / middle on mobile: Real Hardware-Framed Pixel Screenshots -->
+  <div class="flex flex-col items-center lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
     <div
       ontouchstart={handleTouchStart}
       ontouchend={handleTouchEnd}
-      class="relative w-[262px] sm:w-[290px] lg:w-[304px] aspect-[760/1606]"
+      class="relative w-[262px] sm:w-[290px] lg:w-[304px] aspect-[760/1606] bg-transparent"
     >
       {#each steps as step, index}
         <img
@@ -143,57 +146,56 @@
           width="760"
           height="1606"
           loading={index === 0 ? 'eager' : 'lazy'}
-          class="absolute inset-0 h-full w-full object-contain drop-shadow-[0_26px_44px_rgba(17,17,20,0.16)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] {activeStep ===
+          decoding="async"
+          aria-hidden={activeStep !== index}
+          class="absolute inset-0 h-full w-full bg-transparent object-contain drop-shadow-[0_26px_44px_rgba(17,17,20,0.16)] transition-opacity duration-300 ease-out {activeStep ===
           index
-            ? 'translate-y-0 scale-100 opacity-100'
-            : index < activeStep
-              ? '-translate-y-2 scale-[0.97] pointer-events-none opacity-0'
-              : 'translate-y-3 scale-[0.97] pointer-events-none opacity-0'}"
+            ? 'z-10 opacity-100'
+            : 'pointer-events-none z-0 opacity-0'}"
         />
       {/each}
     </div>
 
-    <!-- Subtle Apple-style animated progress dots below phone -->
-    <div class="mt-5 flex items-center gap-2" aria-hidden="true">
-      {#each steps as _, index}
+    <!-- Accessible Apple-style animated progress dots below phone -->
+    <div class="mt-4 flex items-center gap-1.5" role="group" aria-label="Walkthrough step selector">
+      {#each steps as step, index}
         <button
           type="button"
-          tabindex="-1"
+          aria-label={`Step ${index + 1}: ${step.short}`}
+          aria-current={activeStep === index ? 'step' : undefined}
           onclick={() => selectStep(index)}
-          class="relative h-1.5 cursor-pointer overflow-hidden rounded-full transition-all duration-300 {activeStep ===
-          index
-            ? 'w-8 bg-black/10'
-            : 'w-1.5 bg-black/15 hover:bg-black/30'}"
+          class="flex h-6 cursor-pointer items-center px-1"
         >
-          {#if activeStep === index}
-            {#key progressKey}
-              <span
-                class="step-progress-fill absolute inset-y-0 left-0 rounded-full bg-primary"
-                class:paused={isPaused || !isInView || prefersReducedMotion}
-                style="--step-duration: {STEP_DURATION_MS}ms;"
-              ></span>
-            {/key}
-          {/if}
+          <span
+            class="relative block h-1.5 overflow-hidden rounded-full transition-all duration-300 {activeStep ===
+            index
+              ? 'w-8 bg-black/10'
+              : 'w-1.5 bg-black/15 hover:bg-black/30'}"
+          >
+            {#if activeStep === index}
+              {#key progressKey}
+                <span
+                  class="step-progress-fill absolute inset-y-0 left-0 rounded-full bg-primary"
+                  class:paused={isPaused || !isInView || prefersReducedMotion}
+                  style="--step-duration: {STEP_DURATION_MS}ms;"
+                ></span>
+              {/key}
+            {/if}
+          </span>
         </button>
       {/each}
     </div>
   </div>
 
-  <!-- Right: Vertically Stacked Numbered Steps (Amy Food Journal layout + live progress hairline) -->
-  <div class="lg:col-span-7">
-    <div class="hidden lg:block">
-      <p class="mb-3 text-sm font-semibold tracking-tight text-primary">How it works</p>
-      <h2 class="mb-10 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl md:text-5xl leading-[1.12]">
-        Repeat alarms, without<br class="hidden sm:inline" /> setting them one by one.
-      </h2>
-    </div>
-
+  <!-- Right on desktop / bottom on mobile: Vertically Stacked Numbered Steps -->
+  <div class="lg:col-span-7 lg:col-start-6 lg:row-start-2 lg:self-start">
     <div class="divide-y divide-border">
       {#each steps as step, index}
         <button
           type="button"
+          aria-pressed={activeStep === index}
+          aria-current={activeStep === index ? 'step' : undefined}
           onclick={() => selectStep(index)}
-          onmouseenter={() => selectStep(index)}
           class="group relative block w-full cursor-pointer py-6 text-left transition-opacity first:pt-2 last:pb-2 sm:py-7"
         >
           <span

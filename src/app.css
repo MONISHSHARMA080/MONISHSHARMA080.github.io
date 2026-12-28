@@ -95,10 +95,15 @@
 @layer components {
   .apple-card {
     border: 1px solid rgba(29, 29, 31, 0.06);
+  }
+
+  a.apple-card,
+  .apple-card-interactive {
     transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
   }
 
-  .apple-card:hover {
+  a.apple-card:hover,
+  .apple-card-interactive:hover {
     transform: translateY(-2px);
     box-shadow: 0 20px 44px -24px rgba(17, 17, 20, 0.16);
   }

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { trackPlayStoreClick } from '$lib/analytics';
 	import { playStoreUrl } from '$lib/seo';
 
 	interface Props {
@@ -30,6 +31,7 @@
 	href={playStoreUrl(content, campaign)}
 	target="_blank"
 	rel="noopener noreferrer"
+	onclick={() => trackPlayStoreClick(campaign, content)}
 	class="group inline-flex items-center justify-center whitespace-nowrap rounded-full bg-primary font-semibold text-primary-foreground transition-all duration-200 hover:bg-primary-hover active:scale-[0.98] {fullWidthMobile
 		? 'w-full sm:w-auto'
 		: ''} {sizeClasses[size]} {className}"
