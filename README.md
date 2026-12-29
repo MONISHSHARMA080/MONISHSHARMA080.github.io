@@ -19,7 +19,7 @@ npm run preview
 
 ## Site & SEO Structure
 
-All 14 indexable routes are prerendered at build time and registered in [`static/sitemap.xml`](./static/sitemap.xml) and [`static/llms.txt`](./static/llms.txt):
+All 16 indexable routes are prerendered at build time and registered in [`static/sitemap.xml`](./static/sitemap.xml) and [`static/llms.txt`](./static/llms.txt):
 
 - **Core**
   - `/` — Landing page for Repeat Alarm: Clock-It
@@ -34,11 +34,13 @@ All 14 indexable routes are prerendered at build time and registered in [`static
   - `/guides/alarm-for-heavy-sleepers-android`
   - `/guides/android-alarm-not-ringing-fix`
   - `/guides/hourly-reminder-alarm-android`
+  - `/guides/pomodoro-and-study-interval-alarm-android`
 - **Comparisons**
   - `/alternatives/alarmy`
   - `/alternatives/repeat-alarm`
   - `/alternatives/sleep-as-android`
   - `/alternatives/google-clock-and-samsung-clock`
+  - `/alternatives/alarm-clock-xtreme-and-amdroid`
 
 Shared metadata, UTM-tagged Google Play campaign URLs (`playStoreUrl`), and JSON-LD builders (`articleSchema`, `howToSchema`, `clockItSoftwareSchema`) live in [`src/lib/seo.ts`](./src/lib/seo.ts). Non-indexable utility routes (`/download`, `/multipleAlarmPrivacyPolicy`) are intentionally excluded from `sitemap.xml`.
 

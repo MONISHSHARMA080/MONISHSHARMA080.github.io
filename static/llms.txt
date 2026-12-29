@@ -23,6 +23,7 @@
 - [Best Alarm Setup for Heavy Sleepers & ADHD on Android](https://monishsharma080.github.io/guides/alarm-for-heavy-sleepers-android): Combine tight 1–5 minute repeating alarm windows, wake-up missions, random ringtones, and force-loud volume so you never fall back asleep.
 - [Android Alarm Not Ringing? Exact Fix by Phone Brand](https://monishsharma080.github.io/guides/android-alarm-not-ringing-fix): Brand-specific troubleshooting checklist for silent or delayed alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel (battery optimization, exact alarms, and Do Not Disturb).
 - [Hourly Reminder & Interval Alarm Setup for Android](https://monishsharma080.github.io/guides/hourly-reminder-alarm-android): Configure daytime-only repeating alarms for hydration, Pomodoro study blocks, eye drops, posture breaks, and medication without ringing overnight.
+- [Pomodoro & Study Block Interval Alarm Setup for Android](https://monishsharma080.github.io/guides/pomodoro-and-study-interval-alarm-android): Schedule hands-free 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer every round.
 
 ## App Comparisons
 
@@ -30,3 +31,4 @@
 - [Repeat Alarm Alternative for Android](https://monishsharma080.github.io/alternatives/repeat-alarm): Compare Clock-It with traditional Repeat Alarm apps—single-setup start-to-end interval scheduling, Material 3 themes, and optional wake-up missions.
 - [Simpler Sleep as Android Alternative](https://monishsharma080.github.io/alternatives/sleep-as-android): Compare Clock-It vs Sleep as Android for users who want fast repeating interval alarms and wake-up missions without complex sleep-tracking menus.
 - [Clock-It vs Google Clock & Samsung Clock](https://monishsharma080.github.io/alternatives/google-clock-and-samsung-clock): Honest breakdown of when built-in Google Clock or Samsung Clock is enough and when repeating interval alarm sequences and wake-up missions save your mornings.
+- [Clock-It vs Alarm Clock Xtreme & AMdroid](https://monishsharma080.github.io/alternatives/alarm-clock-xtreme-and-amdroid): Side-by-side comparison of Clock-It vs AMdroid and Alarm Clock Xtreme on repeating interval windows, wake-up missions, setup speed, and pricing.
