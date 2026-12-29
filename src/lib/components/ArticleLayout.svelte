@@ -159,7 +159,7 @@
 				</p>
 
 				<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground">
-					<span>By {AUTHOR_NAME}</span>
+					<span>By <a href="/#about" rel="author" class="font-semibold text-foreground underline decoration-black/20 underline-offset-2 transition hover:text-primary">{AUTHOR_NAME}</a> (Android developer &amp; creator of Clock-It)</span>
 					<span class="text-black/20">·</span>
 					<time datetime={updatedIso}>Updated {updatedLabel}</time>
 					<span class="text-black/20">·</span>
