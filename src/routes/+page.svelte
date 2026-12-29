@@ -107,7 +107,7 @@
 </script>
 
 <svelte:head>
-  <title>Repeat Alarm: Clock-It — Android Interval &amp; Mission Alarm</title>
+  <title>Repeat Alarm Clock: Clock-It — Android Interval &amp; Mission Alarm</title>
   <meta
     name="description"
     content="Set start, end &amp; interval to schedule repeating Android alarms in seconds. Built for heavy sleepers &amp; ADHD with math, shake, push-up &amp; Item Hunt missions."

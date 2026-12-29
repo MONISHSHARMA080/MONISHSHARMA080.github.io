@@ -15,15 +15,20 @@
 	const PATH = '/guides/set-multiple-alarms-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_multiple_alarms_guide';
-	const TITLE = 'Set Multiple & Recurring Alarms on Android (3 Fast Ways)';
+	const TITLE = 'How to Set Multiple & Recurring Alarms on Android (2026)';
 	const DESCRIPTION =
-		'How to set multiple or recurring alarms on Android every 5, 10, or 15 min—plus weekly & alternate-day setups in Google Clock, Samsung Clock, and Clock-It.';
+		'Set multiple or recurring alarms on Android (every 5–20 min, 2–4 hours, or alternate days) without adding each manually. Google Clock, Samsung & Clock-It.';
 
 	const quickComparison = [
 		{
-			need: 'Every 5, 10, 15, or 30 min across a wake-up or daytime window',
+			need: 'Every 5, 10, 15, or 20 min across a morning wake-up window',
 			method: 'Repeat Alarm: Clock-It (Method 1)',
 			notes: 'Set start time, end time & interval once—auto-generates every ring time behind one toggle.'
+		},
+		{
+			need: 'Every 1, 2, 3, or 4 hours (medication, hydration, study)',
+			method: 'Repeat Alarm: Clock-It (Hourly / Interval setup)',
+			notes: 'Pick a daytime window (e.g. 8:00 AM–8:00 PM) and 60–240 min spacing—one toggle controls the full day.'
 		},
 		{
 			need: 'Weekly Mon–Fri or weekend recurring alarm',
@@ -46,6 +51,10 @@
 		{
 			q: 'How do I set a recurring alarm on Android?',
 			a: 'For weekly repeats (such as Monday–Friday), open Google Clock or Samsung Clock, tap an alarm, and highlight the days of the week you want it to repeat. For repeating alarms every 5, 10, 15, or 60 minutes across a time window—without adding 15 alarms manually—use Repeat Alarm: Clock-It to generate the entire sequence from one setup.'
+		},
+		{
+			q: 'How do I set an alarm every 20 minutes or every 2, 3, or 4 hours on Android?',
+			a: 'Stock Google Clock and Samsung Clock do not support custom minute or multi-hour intervals automatically. In Repeat Alarm: Clock-It, set your start time and end time (for example, 8:00 AM to 8:00 PM) and choose 20, 60, 120, 180, or 240 minutes as the repeat interval to auto-generate every alarm behind a single toggle.'
 		},
 		{
 			q: 'How do I set an alternate-day (every 2 days) alarm on Android?',
@@ -163,10 +172,10 @@
 	utmCampaign={UTM_CAMPAIGN}
 	updatedIso={LAST_UPDATED}
 	relatedHrefs={[
+		'/guides/hourly-reminder-alarm-android',
 		'/guides/alternate-day-and-recurring-alarm-android',
-		'/guides/wake-up-mission-alarm-android',
-		'/guides/android-alarm-not-ringing-fix',
-		'/tools/interval-alarm-calculator'
+		'/guides/pomodoro-and-study-interval-alarm-android',
+		'/guides/android-alarm-not-ringing-fix'
 	]}
 >
 	<!-- Quick Answer Box (Featured Snippet & AI Overview target) -->

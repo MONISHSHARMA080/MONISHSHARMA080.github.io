@@ -14,7 +14,7 @@
 	const PATH = '/guides/alarm-for-heavy-sleepers-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_heavy_sleeper_guide';
-	const TITLE = 'Heavy Sleeper & ADHD Alarm Setup for Android (2026 Guide)';
+	const TITLE = 'Best Alarm Setup for Heavy Sleepers & ADHD on Android (2026)';
 	const DESCRIPTION =
 		'Stop sleeping through alarms on Android. Combine 1–5 min interval windows, wake-up missions (math, shake, push-ups), random sounds, and force-loud volume.';
 
@@ -288,6 +288,13 @@
 						class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 					>
 						Clock-It vs. Alarmy breakdown
+					</a>{' '}
+					or compare{' '}
+					<a
+						href="/alternatives/alarm-clock-xtreme-and-amdroid"
+						class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
+					>
+						Alarm Clock Xtreme &amp; AMdroid alternatives
 					</a>{' '}
 					before choosing.
 				</p>
