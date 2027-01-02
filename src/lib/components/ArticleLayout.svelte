@@ -5,6 +5,7 @@
 		LAST_UPDATED,
 		LAST_UPDATED_LABEL,
 		SEO_PAGES,
+		SITE_URL,
 		type SeoPageMeta
 	} from '$lib/seo';
 	import SiteHeader from './SiteHeader.svelte';
@@ -112,6 +113,10 @@
 		return picked.slice(0, 4);
 	});
 </script>
+
+<svelte:head>
+	<link rel="alternate" type="text/markdown" href={`${SITE_URL}${currentPath}.md`} />
+</svelte:head>
 
 <div
 	class="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-[#c2d2ff] selection:text-[#182246]"
