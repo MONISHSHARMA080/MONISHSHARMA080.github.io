@@ -17,7 +17,8 @@
 		{ label: 'Wake-Up Mission Alarms', href: '/guides/wake-up-mission-alarm-android' },
 		{ label: 'Alarm Not Ringing Fix', href: '/guides/android-alarm-not-ringing-fix' },
 		{ label: 'Heavy Sleepers & ADHD Setup', href: '/guides/alarm-for-heavy-sleepers-android' },
-		{ label: 'Hourly Reminder Alarm', href: '/guides/hourly-reminder-alarm-android' }
+		{ label: 'Hourly Reminder Alarm', href: '/guides/hourly-reminder-alarm-android' },
+		{ label: 'Pomodoro & Study Alarms', href: '/guides/pomodoro-and-study-interval-alarm-android' }
 	] as const;
 
 	const comparisons = [
@@ -25,6 +26,7 @@
 		{ label: 'vs Google & Samsung Clock', href: '/alternatives/google-clock-and-samsung-clock' },
 		{ label: 'Repeat Alarm Alternative', href: '/alternatives/repeat-alarm' },
 		{ label: 'Sleep as Android Alternative', href: '/alternatives/sleep-as-android' },
+		{ label: 'vs Xtreme & AMdroid', href: '/alternatives/alarm-clock-xtreme-and-amdroid' },
 		{ label: 'All Guides & Comparisons', href: '/guides' }
 	] as const;
 
@@ -127,6 +129,7 @@
 			<p>© {new Date().getFullYear()} {AUTHOR_NAME}</p>
 			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
 				<a href="/guides" class="inline-block py-1.5 transition hover:text-foreground">Guides</a>
+				<a href="/llms.txt" class="inline-block py-1.5 transition hover:text-foreground">llms.txt</a>
 				<a
 					href="/multipleAlarmPrivacyPolicy"
 					class="inline-block py-1.5 transition hover:text-foreground"

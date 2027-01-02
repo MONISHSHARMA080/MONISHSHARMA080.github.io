@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "calculate-interval-alarms",
+      "type": "skill-md",
+      "description": "Calculate start-to-end repeating interval alarm schedules on Android and generate pre-filled Clock-It Interval Calculator links.",
+      "url": "/.well-known/agent-skills/calculate-interval-alarms/SKILL.md",
+      "digest": "sha256:29bd4a61f1899296d102884b5e04afae85903fdeb615677b1f7397a08a2ff7f5"
+    },
+    {
+      "name": "calculate-sleep-cycles",
+      "type": "skill-md",
+      "description": "Calculate 90-minute sleep cycle bedtimes or wake-up times and pair them with a 30-minute repeating backup alarm window for Android.",
+      "url": "/.well-known/agent-skills/calculate-sleep-cycles/SKILL.md",
+      "digest": "sha256:8dadb968d173e206d6a01746ba922687b5c21fe21f38309aeba4d3947e211b34"
+    },
+    {
+      "name": "android-alarm-troubleshooting",
+      "type": "skill-md",
+      "description": "Diagnose silent or delayed Android alarms by phone brand (Samsung, Xiaomi, OnePlus, Oppo, Pixel) and compare Android alarm apps.",
+      "url": "/.well-known/agent-skills/android-alarm-troubleshooting/SKILL.md",
+      "digest": "sha256:76fff34dc6a77520404db13a95413ee3c22a2a12e6cf6d7a185d474420d2856d"
+    }
+  ]
+}

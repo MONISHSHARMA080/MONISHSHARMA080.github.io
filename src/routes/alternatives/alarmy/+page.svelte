@@ -13,9 +13,9 @@
 	const PATH = '/alternatives/alarmy';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_alarmy_alternative';
-	const TITLE = 'Alarmy Alternative for Android (Intervals + Missions)';
+	const TITLE = 'Alarmy Alternative for Android: Free Core + Lifetime Option';
 	const DESCRIPTION =
-		'Compare Repeat Alarm: Clock-It vs Alarmy on Android—repeating interval windows, math/shake/push-up/Item Hunt missions, and a one-time lifetime option.';
+		'Lighter Alarmy alternative for Android: free repeating intervals, math/shake/push-up missions, and a one-time lifetime unlock—no recurring-only Pro lock-in.';
 
 	const comparisonRows = [
 		{
@@ -69,6 +69,10 @@
 	];
 
 	const faqs = [
+		{
+			q: 'Is Repeat Alarm: Clock-It free to use compared to Alarmy?',
+			a: 'Yes—core repeating interval alarms in Repeat Alarm: Clock-It are free to create and use (the free tier contains ads). If you want extra wake-up missions, custom sounds, weekly schedules, and ad-free power controls, optional Clock-It Premium is available via monthly, yearly, or a one-time lifetime unlock.'
+		},
 		{
 			q: 'What makes Repeat Alarm: Clock-It a strong Alarmy alternative on Android?',
 			a: 'Clock-It combines two heavy-sleeper defenses in one lighter Material 3 app: auto-generated repeating interval sequences (so you do not add 15 alarms manually) plus wake-up missions (Math, Phone Shake, Item Hunt, and Push-ups). Unlike Alarmy’s recurring-only Pro subscriptions, Clock-It Premium also offers a one-time lifetime unlock alongside monthly and yearly plans.'

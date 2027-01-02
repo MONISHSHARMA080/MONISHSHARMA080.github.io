@@ -107,12 +107,13 @@
 </script>
 
 <svelte:head>
-  <title>Repeat Alarm: Clock-It — Android Interval &amp; Mission Alarm</title>
+  <title>Repeat Alarm Clock: Clock-It — Android Interval &amp; Mission Alarm</title>
   <meta
     name="description"
     content="Set start, end &amp; interval to schedule repeating Android alarms in seconds. Built for heavy sleepers &amp; ADHD with math, shake, push-up &amp; Item Hunt missions."
   />
   <link rel="canonical" href={`${SITE_URL}/`} />
+  <link rel="alternate" type="text/markdown" href={`${SITE_URL}/index.md`} />
   <meta property="og:type" content="website" />
   <meta property="og:url" content={`${SITE_URL}/`} />
   <meta property="og:site_name" content="Repeat Alarm: Clock-It" />

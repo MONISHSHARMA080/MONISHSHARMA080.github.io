@@ -5,6 +5,7 @@
 		LAST_UPDATED,
 		LAST_UPDATED_LABEL,
 		SEO_PAGES,
+		SITE_URL,
 		type SeoPageMeta
 	} from '$lib/seo';
 	import SiteHeader from './SiteHeader.svelte';
@@ -113,6 +114,10 @@
 	});
 </script>
 
+<svelte:head>
+	<link rel="alternate" type="text/markdown" href={`${SITE_URL}${currentPath}.md`} />
+</svelte:head>
+
 <div
 	class="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-[#c2d2ff] selection:text-[#182246]"
 >
@@ -159,7 +164,7 @@
 				</p>
 
 				<div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-medium text-muted-foreground">
-					<span>By {AUTHOR_NAME}</span>
+					<span>By <a href="/#about" rel="author" class="font-semibold text-foreground underline decoration-black/20 underline-offset-2 transition hover:text-primary">{AUTHOR_NAME}</a> (Android developer &amp; creator of Clock-It)</span>
 					<span class="text-black/20">·</span>
 					<time datetime={updatedIso}>Updated {updatedLabel}</time>
 					<span class="text-black/20">·</span>

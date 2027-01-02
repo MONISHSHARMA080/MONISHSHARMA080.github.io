@@ -5,10 +5,10 @@ export const GITHUB_PROFILE_URL = 'https://github.com/MONISHSHARMA080';
 export const ZIG_REPO_URL = 'https://github.com/monishsharma080/zig-concurrency';
 export const AUTHOR_NAME = 'Monish Sharma';
 export const PUBLISHER_NAME = 'Clock-It by Monish Sharma';
-export const APP_NAME = 'Repeat Alarm: Clock-It';
+export const APP_NAME = 'Repeat Alarm Clock: Clock-It';
 export const DOWNLOAD_REDIRECT_PATH = '/download';
-export const LAST_UPDATED = '2026-12-27';
-export const LAST_UPDATED_LABEL = 'Dec 27, 2026';
+export const LAST_UPDATED = '2026-12-29';
+export const LAST_UPDATED_LABEL = 'Dec 29, 2026';
 
 export interface SeoPageMeta {
 	href: string;
@@ -75,6 +75,15 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 		utmCampaign: 'seo_hourly_reminder_guide'
 	},
 	{
+		href: '/guides/pomodoro-and-study-interval-alarm-android',
+		category: 'Guide',
+		title: 'Pomodoro & Study Block Interval Alarm Setup for Android',
+		shortTitle: 'Pomodoro & Study Alarms',
+		description:
+			'Set automatic 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer.',
+		utmCampaign: 'seo_pomodoro_study_alarm_guide'
+	},
+	{
 		href: '/alternatives/alarmy',
 		category: 'Comparison',
 		title: 'Alarmy Alternative for Android (Intervals + Missions)',
@@ -109,6 +118,15 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 		description:
 			'See when stock Google Clock or Samsung Clock is enough—and when repeating interval sequences and wake-up missions save your mornings.',
 		utmCampaign: 'seo_stock_clock_comparison'
+	},
+	{
+		href: '/alternatives/alarm-clock-xtreme-and-amdroid',
+		category: 'Comparison',
+		title: 'Clock-It vs Alarm Clock Xtreme & AMdroid (Android)',
+		shortTitle: 'vs Xtreme & AMdroid',
+		description:
+			'Compare Clock-It vs AMdroid and Alarm Clock Xtreme—repeating interval windows, wake-up missions, setup speed, and pricing.',
+		utmCampaign: 'seo_xtreme_amdroid_alternative'
 	},
 	{
 		href: '/tools/interval-alarm-calculator',
@@ -255,7 +273,7 @@ export function clockItSoftwareSchema(): Record<string, unknown> {
 	return {
 		'@type': 'SoftwareApplication',
 		name: APP_NAME,
-		alternateName: ['Repeat Alarm Clock: Clock-It', 'Multiple Alarm Clock'],
+		alternateName: ['Repeat Alarm: Clock-It', 'Multiple Alarm Clock'],
 		operatingSystem: 'Android',
 		applicationCategory: 'UtilitiesApplication',
 		description:
