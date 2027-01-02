@@ -1,0 +1,32 @@
+{
+  "specVersion": "0.9",
+  "host": {
+    "displayName": "Repeat Alarm Clock: Clock-It",
+    "identifier": "did:web:monishsharma080.github.io"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:monishsharma080.github.io:agent-skills:skills",
+      "displayName": "Clock-It Agent Skills Index",
+      "type": "application/json",
+      "url": "https://monishsharma080.github.io/.well-known/agent-skills/index.json",
+      "representativeQueries": [
+        "calculate repeating interval alarm times on Android",
+        "calculate 90-minute sleep cycle bedtimes and backup alarm window",
+        "fix Android alarm not ringing on Samsung or Xiaomi",
+        "compare Clock-It with Alarmy, Sleep as Android, and AMdroid"
+      ]
+    },
+    {
+      "identifier": "urn:air:monishsharma080.github.io:docs:llms",
+      "displayName": "Clock-It LLM Documentation Directory",
+      "type": "text/markdown",
+      "url": "https://monishsharma080.github.io/llms.txt",
+      "representativeQueries": [
+        "how to set multiple repeating alarms on Android",
+        "best Android alarm app for heavy sleepers and ADHD",
+        "Pomodoro and study interval alarm setup on Android"
+      ]
+    }
+  ]
+}

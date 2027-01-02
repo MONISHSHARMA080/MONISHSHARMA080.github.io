@@ -1,4 +1,76 @@
+# Cloudflare Content Signals Policy (https://contentsignals.org/)
+# As a condition of accessing this website, you agree to abide by the following
+# content signals:
+# - search: building a search index and providing search results.
+# - ai-input: inputting content into AI models for retrieval-augmented
+#   generation, grounding, and AI search answers.
+# - ai-train: training or fine-tuning AI models.
+# "yes" permits the use; "no" restricts the use.
+
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
+Content-Usage: train-ai=y, ai-use=y, search=y
+Allow: /
+
+# AI search & answer crawlers
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+# User-triggered AI fetchers
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: Amzn-User
+Allow: /
+
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: MistralAI-User
+Allow: /
+
+# AI training crawlers
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
+User-agent: Amazonbot
 Allow: /
 
 Sitemap: https://monishsharma080.github.io/sitemap.xml
+Agentmap: https://monishsharma080.github.io/.well-known/ai-catalog.json
