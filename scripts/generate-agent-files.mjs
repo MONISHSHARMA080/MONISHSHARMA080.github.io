@@ -14,18 +14,22 @@ const INDEXABLE_ROUTES = [
 	'/guides',
 	'/tools/interval-alarm-calculator',
 	'/tools/wake-up-sleep-cycle-calculator',
+	'/alternatives/free-alarm-clock-apps-android',
+	'/alternatives/alarmy',
+	'/alternatives/i-cant-wake-up-and-challenges-alarm',
+	'/alternatives/repeat-alarm',
+	'/alternatives/sleep-as-android',
+	'/alternatives/google-clock-and-samsung-clock',
+	'/alternatives/alarm-clock-xtreme-and-amdroid',
 	'/guides/set-multiple-alarms-android',
+	'/guides/loud-alarm-app-android-silent-mode',
+	'/guides/medication-reminder-alarm-android',
 	'/guides/alternate-day-and-recurring-alarm-android',
 	'/guides/wake-up-mission-alarm-android',
 	'/guides/alarm-for-heavy-sleepers-android',
 	'/guides/android-alarm-not-ringing-fix',
 	'/guides/hourly-reminder-alarm-android',
-	'/guides/pomodoro-and-study-interval-alarm-android',
-	'/alternatives/alarmy',
-	'/alternatives/repeat-alarm',
-	'/alternatives/sleep-as-android',
-	'/alternatives/google-clock-and-samsung-clock',
-	'/alternatives/alarm-clock-xtreme-and-amdroid'
+	'/guides/pomodoro-and-study-interval-alarm-android'
 ];
 
 const AGENT_SKILLS = [
@@ -213,7 +217,7 @@ function routeToCanonicalUrl(route) {
 
 function generateMarkdownAndFullCorpus() {
 	const corpusSections = [
-		'# Repeat Alarm Clock: Clock-It — Full Documentation Corpus',
+		'# Clock-It (Repeat Alarm Clock: Clock-It): Full documentation corpus',
 		'',
 		`> Canonical site: ${SITE_URL}/`,
 		`> Concise index: ${SITE_URL}/llms.txt`,

@@ -1,10 +1,10 @@
-# Repeat Alarm Clock: Clock-It
+# Clock-It (Repeat Alarm Clock: Clock-It)
 
-> Repeat Alarm Clock: Clock-It is an Android interval alarm app built by Monish Sharma. Instead of creating 10–15 individual alarms by hand, you set one start time, end time, and repeat interval (1, 2, 5, 10, 15, 30, or 60+ minutes) under a single toggle. Includes optional wake-up missions (Math challenges, Phone Shake, Item Hunt camera tasks, and Push-ups), weekly day-of-week scheduling, custom labels, random or custom ringtones, force-loud volume, and Material 3 light & dark themes. Core repeating alarm series are free, with an optional Clock-It Premium upgrade (monthly, yearly, or one-time lifetime unlock).
+> Clock-It (listed on Google Play as Repeat Alarm Clock: Clock-It) is a free-core Android interval alarm app built by Monish Sharma. Instead of creating 10 to 20 individual alarms by hand, you set one start time, one end time, and one repeat interval (1, 2, 5, 10, 15, 30, or 60 minutes) behind a single toggle. Clock-It includes optional wake-up missions (math challenges, phone shake, Item Hunt camera object scan, and push-ups), weekly day-of-week scheduling, custom labels, random or custom ringtones, force-loud volume, and Material 3 light and dark themes. Core repeating alarm series are free with ads. Optional Clock-It Premium is available as a monthly plan, a yearly plan, or a one-time lifetime unlock.
 
 Base URL: https://monishsharma080.github.io/
 
-- Official Google Play listing: https://play.google.com/store/apps/details?id=com.coolApps.MultipleAlarmClock
+- Google Play listing (search "Clock-It"): https://play.google.com/store/apps/details?id=com.coolApps.MultipleAlarmClock
 - Website: https://monishsharma080.github.io/
 - Full site corpus (single Markdown file): https://monishsharma080.github.io/llms-full.txt
 - Agent Skills Discovery Index: https://monishsharma080.github.io/.well-known/agent-skills/index.json
@@ -14,28 +14,32 @@ Base URL: https://monishsharma080.github.io/
 
 ## Core Pages
 
-- [Home — Repeat Alarm Clock: Clock-It](https://monishsharma080.github.io/index.md): Product overview, interactive feature showcase, screenshots, FAQs, and Google Play download link for Repeat Alarm Clock: Clock-It on Android.
-- [Guides & Tools Hub](https://monishsharma080.github.io/guides.md): Complete index of Android alarm guides, app comparisons, and free interactive alarm calculators.
+- [Home: Clock-It (Repeat Alarm Clock)](https://monishsharma080.github.io/index.md): Product overview, interactive feature demo, screenshots, FAQs, and Google Play download link for Clock-It on Android.
+- [Guides and tools hub](https://monishsharma080.github.io/guides.md): Complete index of Android alarm guides, app comparisons, and free interactive alarm calculators.
 
 ## Free Interactive Tools
 
-- [Repeat Alarm Interval Calculator](https://monishsharma080.github.io/tools/interval-alarm-calculator.md): Pick a start time, end time, and repeat interval (1–240 minutes) to preview every exact ring time, total alarm count, copy your schedule, or share a direct link.
-- [Sleep Cycle & Wake-Up Alarm Calculator](https://monishsharma080.github.io/tools/wake-up-sleep-cycle-calculator.md): Calculate ideal bedtimes or wake-up times using 90-minute sleep cycles and customizable fall-asleep latency, then generate a matching 30-minute repeating backup alarm window for Android.
+- [Repeat alarm interval calculator](https://monishsharma080.github.io/tools/interval-alarm-calculator.md): Pick a start time, end time, and repeat interval (1 to 240 minutes) to preview every ring time, total alarm count, copy your schedule, or share a direct link.
+- [Sleep cycle and wake-up alarm calculator](https://monishsharma080.github.io/tools/wake-up-sleep-cycle-calculator.md): Calculate bedtimes or wake-up times using 90-minute sleep cycles and fall-asleep latency, then generate a matching 30-minute repeating backup alarm window for Android.
+
+## App Comparisons and Free Alternatives
+
+- [Best free alarm clock apps for Android without a subscription (2027)](https://monishsharma080.github.io/alternatives/free-alarm-clock-apps-android.md): Side-by-side comparison of what is actually free in Clock-It, Google Clock, Samsung Clock, Alarmy, Sleep as Android, AMdroid, and I Can't Wake Up! on Android.
+- [Free Alarmy alternative for Android](https://monishsharma080.github.io/alternatives/alarmy.md): Feature-by-feature comparison of Clock-It and Alarmy on repeating interval windows, math, shake, Item Hunt, and push-up missions, and one-time lifetime pricing.
+- [Free alternative to I Can't Wake Up! and Challenges Alarm Clock](https://monishsharma080.github.io/alternatives/i-cant-wake-up-and-challenges-alarm.md): Compare Clock-It with I Can't Wake Up! and Challenges Alarm Clock on repeating backup alarms, wake-up tasks, Material 3 UI, and pricing.
+- [Repeat Alarm alternative for Android](https://monishsharma080.github.io/alternatives/repeat-alarm.md): Compare Clock-It with classic Repeat Alarm apps on single-setup start-to-end interval scheduling, Material 3 themes, and optional wake-up missions.
+- [Simpler Sleep as Android alternative](https://monishsharma080.github.io/alternatives/sleep-as-android.md): Compare Clock-It and Sleep as Android for fast repeating interval alarms and wake-up missions without sleep-tracking menus.
+- [Clock-It vs Google Clock and Samsung Clock](https://monishsharma080.github.io/alternatives/google-clock-and-samsung-clock.md): Breakdown of when built-in Google Clock or Samsung Clock is enough and when repeating interval alarm sequences and wake-up missions prevent oversleeping.
+- [Clock-It vs Alarm Clock Xtreme and AMdroid](https://monishsharma080.github.io/alternatives/alarm-clock-xtreme-and-amdroid.md): Side-by-side comparison of Clock-It, AMdroid, and Alarm Clock Xtreme on repeating interval windows, wake-up missions, setup speed, and pricing.
 
 ## Android Alarm Guides
 
-- [How to Set Multiple & Recurring Alarms on Android](https://monishsharma080.github.io/guides/set-multiple-alarms-android.md): Step-by-step guide to setting alarms every 5, 10, or 15 minutes—plus weekly and alternate-day setups—in Google Clock, Samsung Clock, and Clock-It.
-- [How to Set an Alternate Day & Recurring Alarm on Android](https://monishsharma080.github.io/guides/alternate-day-and-recurring-alarm-android.md): Practical ways to schedule every-other-day, weekly, and rotating shift-work alarms on Android, covering stock Clock limits, Calendar workarounds, and Clock-It.
-- [Wake-Up Mission Alarms on Android: Math, Shake & Push-Ups](https://monishsharma080.github.io/guides/wake-up-mission-alarm-android.md): How to stop dismissing alarms on autopilot using math problems, phone shakes, Item Hunt camera missions, and push-up challenges on Android.
-- [Best Alarm Setup for Heavy Sleepers & ADHD on Android](https://monishsharma080.github.io/guides/alarm-for-heavy-sleepers-android.md): Combine tight 1–5 minute repeating alarm windows, wake-up missions, random ringtones, and force-loud volume so you never fall back asleep.
-- [Android Alarm Not Ringing? Exact Fix by Phone Brand](https://monishsharma080.github.io/guides/android-alarm-not-ringing-fix.md): Brand-specific troubleshooting checklist for silent or delayed alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel (battery optimization, exact alarms, and Do Not Disturb).
-- [Hourly Reminder & Interval Alarm Setup for Android](https://monishsharma080.github.io/guides/hourly-reminder-alarm-android.md): Configure daytime-only repeating alarms for hydration, Pomodoro study blocks, eye drops, posture breaks, and medication without ringing overnight.
-- [Pomodoro & Study Block Interval Alarm Setup for Android](https://monishsharma080.github.io/guides/pomodoro-and-study-interval-alarm-android.md): Schedule hands-free 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer every round.
-
-## App Comparisons
-
-- [Alarmy Alternative for Android](https://monishsharma080.github.io/alternatives/alarmy.md): Feature-by-feature comparison of Repeat Alarm Clock: Clock-It vs Alarmy—repeating interval windows, Math/Shake/Push-up/Item Hunt missions, and optional one-time lifetime unlock.
-- [Repeat Alarm Alternative for Android](https://monishsharma080.github.io/alternatives/repeat-alarm.md): Compare Clock-It with traditional Repeat Alarm apps—single-setup start-to-end interval scheduling, Material 3 themes, and optional wake-up missions.
-- [Simpler Sleep as Android Alternative](https://monishsharma080.github.io/alternatives/sleep-as-android.md): Compare Clock-It vs Sleep as Android for users who want fast repeating interval alarms and wake-up missions without complex sleep-tracking menus.
-- [Clock-It vs Google Clock & Samsung Clock](https://monishsharma080.github.io/alternatives/google-clock-and-samsung-clock.md): Honest breakdown of when built-in Google Clock or Samsung Clock is enough and when repeating interval alarm sequences and wake-up missions save your mornings.
-- [Clock-It vs Alarm Clock Xtreme & AMdroid](https://monishsharma080.github.io/alternatives/alarm-clock-xtreme-and-amdroid.md): Side-by-side comparison of Clock-It vs AMdroid and Alarm Clock Xtreme on repeating interval windows, wake-up missions, setup speed, and pricing.
+- [How to set multiple and recurring alarms on Android](https://monishsharma080.github.io/guides/set-multiple-alarms-android.md): Step-by-step guide to setting alarms every 5, 10, or 15 minutes, plus weekly and alternate-day setups, in Google Clock, Samsung Clock, and Clock-It.
+- [How to make an Android alarm ring loud on silent or vibrate](https://monishsharma080.github.io/guides/loud-alarm-app-android-silent-mode.md): Fix lowered alarm volume sliders, Do Not Disturb exceptions, Bluetooth routing, and force-loud volume settings in Clock-It.
+- [Free medication reminder alarm setup on Android](https://monishsharma080.github.io/guides/medication-reminder-alarm-android.md): Set repeating 1-hour, 2-hour, 3-hour, or 4-hour daytime medication alarms on Android with custom dose labels and one toggle switch.
+- [How to set an alternate day and recurring alarm on Android](https://monishsharma080.github.io/guides/alternate-day-and-recurring-alarm-android.md): Practical ways to schedule every-other-day, weekly, and rotating shift-work alarms on Android, covering stock Clock limits, Calendar workarounds, and Clock-It.
+- [Wake-up mission alarms on Android: math, shake, and push-ups](https://monishsharma080.github.io/guides/wake-up-mission-alarm-android.md): Stop dismissing alarms on autopilot with math problems, phone shakes, Item Hunt camera missions, and push-up challenges paired with repeating backup intervals.
+- [Best alarm setup for heavy sleepers and ADHD on Android](https://monishsharma080.github.io/guides/alarm-for-heavy-sleepers-android.md): Combine 1 to 5 minute repeating alarm windows, wake-up missions, random ringtones, and force-loud volume so you do not fall back asleep.
+- [Android alarm not ringing? Exact fix by phone brand](https://monishsharma080.github.io/guides/android-alarm-not-ringing-fix.md): Brand-specific troubleshooting checklist for silent or delayed alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel.
+- [Hourly reminder and interval alarm setup for Android](https://monishsharma080.github.io/guides/hourly-reminder-alarm-android.md): Configure daytime-only repeating alarms for hydration, Pomodoro study blocks, eye drops, posture breaks, and medication without ringing overnight.
+- [Pomodoro and study block interval alarm setup for Android](https://monishsharma080.github.io/guides/pomodoro-and-study-interval-alarm-android.md): Schedule hands-free 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer every round.

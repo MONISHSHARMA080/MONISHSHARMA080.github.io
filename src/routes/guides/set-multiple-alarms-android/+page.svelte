@@ -5,6 +5,7 @@
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
 	import {
 		LAST_UPDATED,
+		SITE_NAME,
 		SITE_URL,
 		articleSchema,
 		clockItSoftwareSchema,
@@ -15,62 +16,62 @@
 	const PATH = '/guides/set-multiple-alarms-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_multiple_alarms_guide';
-	const TITLE = 'How to Set Multiple & Recurring Alarms on Android (2026)';
+	const TITLE = 'How to set multiple and recurring alarms on Android (2027)';
 	const DESCRIPTION =
-		'Set multiple or recurring alarms on Android (every 5–20 min, 2–4 hours, or alternate days) without adding each manually. Google Clock, Samsung & Clock-It.';
+		'Set multiple or recurring alarms on Android every 5 to 20 minutes, every 2 to 4 hours, or on alternate days without adding each by hand.';
 
 	const quickComparison = [
 		{
-			need: 'Every 5, 10, 15, or 20 min across a morning wake-up window',
-			method: 'Repeat Alarm: Clock-It (Method 1)',
-			notes: 'Set start time, end time & interval once—auto-generates every ring time behind one toggle.'
+			need: 'Every 5, 10, 15, or 20 minutes across a morning wake-up window',
+			method: 'Clock-It (Method 1)',
+			notes: 'Set start time, end time, and interval once to generate every ring time behind one toggle.'
 		},
 		{
 			need: 'Every 1, 2, 3, or 4 hours (medication, hydration, study)',
-			method: 'Repeat Alarm: Clock-It (Hourly / Interval setup)',
-			notes: 'Pick a daytime window (e.g. 8:00 AM–8:00 PM) and 60–240 min spacing—one toggle controls the full day.'
+			method: 'Clock-It (Daytime interval setup)',
+			notes: 'Pick a daytime window (such as 8:00 AM to 8:00 PM) and 60 to 240 minute spacing behind one toggle.'
 		},
 		{
-			need: 'Weekly Mon–Fri or weekend recurring alarm',
+			need: 'Weekly Monday to Friday or weekend recurring alarm',
 			method: 'Google Clock, Samsung Clock, or Clock-It',
-			notes: 'Pick day pills (M–F) once so the alarm repeats automatically every week.'
+			notes: 'Pick weekday pills once so the alarm repeats every week.'
 		},
 		{
 			need: 'Alternate-day (every 2 days) or rotating shift schedule',
-			method: 'Calendar recurring event or dedicated alternate-day guide',
-			notes: 'Stock Clock only repeats by day-of-week. See our dedicated alternate-day alarm walkthrough below.'
+			method: 'Calendar recurring event plus one-toggle alarm',
+			notes: 'Stock Clock only repeats by day of week. Follow our alternate-day alarm guide below.'
 		},
 		{
-			need: 'Hands-free voice setup for 3–5 quick alarms',
-			method: 'Google Assistant / Gemini (Method 2)',
-			notes: 'Ask by voice to set individual alarms fast—still creates separate entries in Google Clock.'
+			need: 'Hands-free voice setup for 3 to 5 quick alarms',
+			method: 'Google Assistant or Gemini (Method 2)',
+			notes: 'Ask by voice to set individual alarms fast. Each alarm still creates a separate entry in Google Clock.'
 		}
 	];
 
 	const faqs = [
 		{
 			q: 'How do I set a recurring alarm on Android?',
-			a: 'For weekly repeats (such as Monday–Friday), open Google Clock or Samsung Clock, tap an alarm, and highlight the days of the week you want it to repeat. For repeating alarms every 5, 10, 15, or 60 minutes across a time window—without adding 15 alarms manually—use Repeat Alarm: Clock-It to generate the entire sequence from one setup.'
+			a: 'For weekly repeats (such as Monday to Friday), open Google Clock or Samsung Clock, tap an alarm, and select the days of the week you want it to repeat. For repeating alarms every 5, 10, 15, or 60 minutes across a time window without adding 15 alarms by hand, use Clock-It to generate the entire sequence from one setup.'
 		},
 		{
 			q: 'How do I set an alarm every 20 minutes or every 2, 3, or 4 hours on Android?',
-			a: 'Stock Google Clock and Samsung Clock do not support custom minute or multi-hour intervals automatically. In Repeat Alarm: Clock-It, set your start time and end time (for example, 8:00 AM to 8:00 PM) and choose 20, 60, 120, 180, or 240 minutes as the repeat interval to auto-generate every alarm behind a single toggle.'
+			a: 'Stock Google Clock and Samsung Clock do not support custom minute or multi-hour intervals automatically. In Clock-It (Repeat Alarm Clock: Clock-It), set your start time and end time (for example, 8:00 AM to 8:00 PM) and choose 20, 60, 120, 180, or 240 minutes as the repeat interval to generate every alarm behind one toggle.'
 		},
 		{
 			q: 'How do I set an alternate-day (every 2 days) alarm on Android?',
-			a: 'Stock Google Clock and Samsung Clock only repeat by fixed days of the week, not every 2 days. You can either schedule a repeating 2-day alert in Google Calendar, use an automation rule, or follow our step-by-step alternate-day and recurring alarm guide for the cleanest Android setup.'
+			a: 'Stock Google Clock and Samsung Clock only repeat by fixed days of the week, not every 2 days. Schedule a repeating 2-day cue in Google Calendar, use an automation rule, or follow our alternate-day and recurring alarm guide.'
 		},
 		{
 			q: 'Can Google Clock automatically create alarms every 5 minutes?',
-			a: 'No. Google Clock and Samsung Clock require creating each alarm individually. You can set Snooze length to 5 minutes so an alarm repeats after you tap Snooze, but tapping Dismiss once stops the entire chain immediately.'
+			a: 'No. Google Clock and Samsung Clock require creating each alarm individually. You can set Snooze length to 5 minutes so an alarm repeats after you tap Snooze, but tapping Dismiss once stops the entire chain.'
 		},
 		{
 			q: 'Can Google Assistant or Gemini set multiple alarms at once?',
-			a: 'You can speak quick commands like “Hey Google, set an alarm for 6:00 AM” followed by “set an alarm for 6:05 AM,” or create a Google Assistant Routine with multiple alarm actions. However, each alarm is still added as a separate card that you must toggle off individually.'
+			a: 'You can speak commands like "Hey Google, set an alarm for 6:00 AM" followed by "set an alarm for 6:05 AM," or create a Google Assistant Routine with multiple alarm actions. Each alarm still appears as a separate card that you toggle off individually.'
 		},
 		{
 			q: 'Why do third-party Android alarm apps sometimes fail to ring?',
-			a: 'Aggressive battery optimization on Samsung, Xiaomi, OnePlus, Oppo, and Realme phones—or a disabled Alarms & Reminders permission on Android 12+—can delay background alarms. Setting the alarm app battery usage to Unrestricted and verifying Do Not Disturb exceptions fixes it.'
+			a: 'Battery optimization on Samsung, Xiaomi, OnePlus, Oppo, and Realme phones, or a disabled Alarms and reminders permission on Android 12 and newer, can delay background alarms. Setting the alarm app battery usage to Unrestricted and verifying Do Not Disturb exceptions fixes it.'
 		}
 	];
 
@@ -87,28 +88,28 @@
 			howToSchema({
 				name: 'How to set multiple repeating alarms on Android automatically',
 				description:
-					'Create an automatic sequence of repeating alarms every 5, 10, or 15 minutes on Android without adding each alarm manually.',
+					'Create a sequence of repeating alarms every 5, 10, or 15 minutes on Android without adding each alarm by hand.',
 				totalTime: 'PT1M',
 				steps: [
 					{
-						name: 'Install Repeat Alarm: Clock-It on Android',
-						text: 'Download Repeat Alarm: Clock-It from Google Play and allow Alarms & Reminders permission when prompted.'
+						name: 'Install Clock-It on Android',
+						text: 'Download Clock-It (Repeat Alarm Clock: Clock-It) from Google Play and allow the Alarms and reminders permission when prompted.'
 					},
 					{
 						name: 'Choose start time, end time, and repeat interval',
 						text: 'Set your wake-up or daytime window (for example, 6:00 AM to 7:00 AM) and pick an interval such as 1, 2, 5, 10, 15, or 30 minutes.'
 					},
 					{
-						name: 'Optional: add wake-up missions, sound, and label',
-						text: 'Choose a specific or random ringtone, optional force-loud volume, a custom label message, or a wake-up mission (Math, Phone Shake, Item Hunt, or Push-ups).'
+						name: 'Add optional wake-up missions, sound, and label',
+						text: 'Choose a specific or random ringtone, optional force-loud volume, a custom label message, or a math, phone shake, Item Hunt, or push-up wake-up mission.'
 					},
 					{
 						name: 'Confirm the ring-time list and manage with one toggle',
-						text: 'Review every generated ring time on the confirmation screen, then save. The whole sequence stays behind one clean toggle on the home screen.'
+						text: 'Review every generated ring time on the confirmation screen, then save. The whole sequence stays behind one toggle on the home screen.'
 					},
 					{
 						name: 'Verify Android battery settings',
-						text: 'Set App Info → Battery to Unrestricted so Android Doze mode never delays your morning sequence.'
+						text: 'Open App info, tap Battery, and choose Unrestricted so Android Doze mode never delays your morning sequence.'
 					}
 				]
 			}),
@@ -121,7 +122,7 @@
 					{
 						'@type': 'ListItem',
 						position: 3,
-						name: 'Set Multiple & Recurring Alarms on Android',
+						name: 'Set multiple and recurring alarms on Android',
 						item: CANONICAL
 					}
 				]
@@ -147,7 +148,7 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Monish Sharma" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
@@ -155,7 +156,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="Repeat Alarm: Clock-It — set multiple and recurring alarms on Android"
+		content="Clock-It guide to setting multiple and recurring alarms on Android"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
@@ -167,28 +168,29 @@
 <ArticleLayout
 	currentPath={PATH}
 	category="Guide · Android"
-	title="How to set multiple & recurring alarms on Android"
-	subtitle="Whether you want alarms every 5, 10, or 15 minutes, a Mon–Fri weekly schedule, or an alternate-day repeat, here are the 3 fastest Android methods—without tapping the time picker 20 times."
+	title="How to set multiple and recurring alarms on Android"
+	subtitle="Set alarms every 5, 10, or 15 minutes, a Monday to Friday weekly schedule, or an alternate-day repeat with three Android methods and no manual 20-alarm setup."
 	utmCampaign={UTM_CAMPAIGN}
 	updatedIso={LAST_UPDATED}
 	relatedHrefs={[
 		'/guides/hourly-reminder-alarm-android',
 		'/guides/alternate-day-and-recurring-alarm-android',
-		'/guides/pomodoro-and-study-interval-alarm-android',
+		'/guides/medication-reminder-alarm-android',
 		'/guides/android-alarm-not-ringing-fix'
 	]}
 >
-	<!-- Quick Answer Box (Featured Snippet & AI Overview target) -->
+	<!-- Direct answer -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
 		<p class="text-xs font-semibold uppercase tracking-wider text-primary">
-			Quick Answer · 30-second summary
+			Direct answer
 		</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			To set <strong>weekly recurring alarms</strong> on Android, select days of the week (Mon–Fri)
-			inside Google Clock or Samsung Clock. To automatically set <strong>multiple repeating alarms</strong>
-			every 5, 10, or 15 minutes across a window (like 6:00 AM → 7:00 AM) without adding each alarm by
-			hand, use <strong>Repeat Alarm: Clock-It</strong>: enter start time, end time, and repeat
-			interval once, and manage every alarm behind one toggle.
+			To set weekly recurring alarms on Android, select days of the week (Monday to Friday) inside
+			Google Clock or Samsung Clock. To set multiple repeating alarms every 5, 10, or 15 minutes
+			across a window (such as 6:00 AM to 7:00 AM) without adding each alarm by hand, open{' '}
+			<strong>Clock-It</strong> (listed on Google Play as Repeat Alarm Clock: Clock-It), enter a
+			start time, an end time, and a repeat interval once, and control every alarm behind one
+			toggle.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 			<PlayStoreButton
@@ -202,7 +204,7 @@
 					Compare methods ›
 				</a>
 				<a href="#method-2" class="text-primary transition hover:text-primary-hover">
-					Google &amp; Samsung Clock steps ›
+					Google and Samsung Clock steps ›
 				</a>
 				<a href="#calculator" class="text-primary transition hover:text-primary-hover">
 					Preview ring times ›
@@ -217,8 +219,8 @@
 			Which Android alarm method fits your schedule?
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			“Recurring alarm” means different things depending on whether you need repeating minutes,
-			weekdays, or every-other-day shifts. Pick the right path below:
+			"Recurring alarm" means different things depending on whether you need repeating minutes,
+			weekdays, or every-other-day shifts. Pick the path that matches your schedule:
 		</p>
 
 		<!-- Mobile stacked cards -->
@@ -269,30 +271,28 @@
 			Method 1 · Fastest for repeating intervals
 		</div>
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
-			Auto-generate an alarm sequence in Repeat Alarm: Clock-It
+			Auto-generate an alarm sequence in Clock-It
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			Instead of creating 12 or 20 individual alarms by hand, <strong>Repeat Alarm: Clock-It</strong>
-			(1K+ downloads on Google Play) generates the entire sequence from three values:{' '}
-			<strong>start time</strong>, <strong>end time</strong>, and <strong>repeat interval</strong>.
-			Core repeating alarm series are free to create and use, and you can pair any window with
-			optional{' '}
+			Instead of creating 12 or 20 individual alarms by hand, Clock-It (1K+ downloads on Google
+			Play) generates the entire sequence from three inputs: start time, end time, and repeat
+			interval. Core repeating alarm series are free, and you can pair any window with optional{' '}
 			<a
 				href="/guides/wake-up-mission-alarm-android"
 				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 			>
 				wake-up missions
 			</a>{' '}
-			(Math challenges, Phone Shake, Item Hunt camera finder, and Push-ups), random ringtones, and
+			(math challenges, phone shake, Item Hunt camera finder, and push-ups), random ringtones, and
 			force-loud volume.
 		</p>
 
 		<div class="grid gap-4 sm:grid-cols-3">
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<p class="text-xs font-bold text-primary">01 · Window</p>
-				<h3 class="mt-1 text-base font-bold text-foreground">Pick start &amp; end time</h3>
+				<h3 class="mt-1 text-base font-bold text-foreground">Pick start and end time</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Set 6:00 AM → 7:00 AM for morning wake-ups, or 8:00 AM → 8:00 PM for{' '}
+					Set 6:00 AM to 7:00 AM for morning wake-ups, or 8:00 AM to 8:00 PM for{' '}
 					<a
 						href="/guides/hourly-reminder-alarm-android"
 						class="font-medium text-primary hover:underline"
@@ -302,16 +302,16 @@
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/80 p-5">
-				<p class="text-xs font-bold text-primary">02 · Interval &amp; options</p>
-				<h3 class="mt-1 text-base font-bold text-foreground">Choose spacing &amp; missions</h3>
+				<p class="text-xs font-bold text-primary">02 · Interval and options</p>
+				<h3 class="mt-1 text-base font-bold text-foreground">Choose spacing and missions</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Pick 1, 2, 5, 10, 15, or 30+ minutes—plus optional random ringtones, label text, or a
+					Pick 1, 2, 5, 10, 15, or 30 minutes, plus optional random ringtones, label text, or a
 					wake-up mission so you cannot dismiss on autopilot.
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<p class="text-xs font-bold text-primary">03 · Confirm</p>
-				<h3 class="mt-1 text-base font-bold text-foreground">Review &amp; toggle as one</h3>
+				<h3 class="mt-1 text-base font-bold text-foreground">Review and toggle as one</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
 					Clock-It lists every scheduled ring time before saving and stores the whole block behind
 					one home-screen toggle.
@@ -323,7 +323,7 @@
 			<div class="apple-card flex flex-col justify-between rounded-[24px] bg-white px-5 pt-6 pb-5 sm:px-7 sm:pt-7">
 				<div>
 					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Configure once</p>
-					<h3 class="mt-1 text-lg font-bold text-foreground">Start, end &amp; interval</h3>
+					<h3 class="mt-1 text-lg font-bold text-foreground">Start, end, and interval</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
 						Choose your time window, interval spacing, alarm sound, and optional label in seconds.
 					</p>
@@ -346,7 +346,8 @@
 					<p class="text-xs font-semibold uppercase tracking-wider text-primary">Full schedule</p>
 					<h3 class="mt-1 text-lg font-bold text-foreground">Every ring time listed</h3>
 					<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-						Confirm the exact sequence before finishing—no guessing which times were scheduled.
+						Confirm the exact sequence before finishing so there is no guessing which times were
+						scheduled.
 					</p>
 				</div>
 				<div class="mt-6 flex justify-center">
@@ -373,70 +374,67 @@
 	<section id="method-2" class="scroll-mt-24 space-y-6">
 		<div class="rounded-[24px] border border-border bg-white p-6 sm:p-8">
 			<p class="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-				Method 2 · Built-in stock Clock &amp; voice commands
+				Method 2 · Built-in stock Clock and voice commands
 			</p>
 			<h2 class="mt-1.5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-				How to set recurring &amp; multiple alarms in Google Clock and Samsung Clock
+				How to set recurring and multiple alarms in Google Clock and Samsung Clock
 			</h2>
 			<p class="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
 				If you only need a standard weekday repeat or a handful of alarms without installing another
-				app, your phone's pre-installed Clock app handles weekly schedules well. Here are the exact
-				steps:
+				app, your phone's pre-installed Clock app handles weekly schedules well. Follow these steps:
 			</p>
 
 			<div class="mt-5 grid gap-4 sm:grid-cols-2">
 				<div class="rounded-2xl bg-surface/75 p-5">
-					<h3 class="text-base font-bold text-foreground">Google Clock (Pixel &amp; most Androids)</h3>
+					<h3 class="text-base font-bold text-foreground">Google Clock (Pixel and most Androids)</h3>
 					<ol class="mt-2.5 space-y-2 text-sm leading-relaxed text-muted-foreground">
 						<li>
-							<strong class="text-foreground">1. Weekly repeat:</strong> Open Clock → tap{' '}
-							<strong>+</strong> → pick a time → tap the day pills (<strong>M T W T F</strong>) so
-							the alarm recurs every week.
+							<strong class="text-foreground">1. Weekly repeat.</strong> Open Clock, tap +, pick a
+							time, and tap the day pills (M T W T F) so the alarm repeats every week.
 						</li>
 						<li>
-							<strong class="text-foreground">2. Adjust snooze spacing:</strong> Tap the{' '}
-							<strong>⋮ menu → Settings → Snooze length</strong> and choose 5 or 10 minutes.
+							<strong class="text-foreground">2. Adjust snooze spacing.</strong> Tap the three-dot
+							menu, open Settings, tap Snooze length, and choose 5 or 10 minutes.
 						</li>
 						<li>
-							<strong class="text-foreground">3. Voice shortcut:</strong> Say{' '}
-							<em>“Hey Google, set an alarm for 6:00 AM every weekday”</em> or set 2–3 backup times
-							back-to-back with Gemini / Google Assistant.
+							<strong class="text-foreground">3. Voice shortcut.</strong> Say "Hey Google, set an
+							alarm for 6:00 AM every weekday" or set 2 to 3 backup times with Gemini or Google
+							Assistant.
 						</li>
 					</ol>
 				</div>
 
 				<div class="rounded-2xl bg-surface/75 p-5">
-					<h3 class="text-base font-bold text-foreground">Samsung Clock (Galaxy / One UI)</h3>
+					<h3 class="text-base font-bold text-foreground">Samsung Clock (Galaxy and One UI)</h3>
 					<ol class="mt-2.5 space-y-2 text-sm leading-relaxed text-muted-foreground">
 						<li>
-							<strong class="text-foreground">1. Weekly repeat:</strong> Open Clock → tap{' '}
-							<strong>+</strong> → set the time → tap the weekdays you want highlighted in blue.
+							<strong class="text-foreground">1. Weekly repeat.</strong> Open Clock, tap +, set the
+							time, and tap the weekdays you want highlighted in blue.
 						</li>
 						<li>
-							<strong class="text-foreground">2. Custom snooze repeats:</strong> Tap{' '}
-							<strong>Snooze</strong> inside the alarm editor to pick both the interval (5, 10, 15,
-							or 30 min) and repeat count (3 times, 5 times, or Continuously).
+							<strong class="text-foreground">2. Custom snooze repeats.</strong> Tap Snooze inside
+							the alarm editor to pick the interval (5, 10, 15, or 30 minutes) and repeat count (3
+							times, 5 times, or Continuously).
 						</li>
 						<li>
-							<strong class="text-foreground">3. Save:</strong> Tap <strong>Save</strong>. Each
-							extra backup time still has to be created and toggled separately.
+							<strong class="text-foreground">3. Save.</strong> Tap Save. You still create and
+							toggle each extra backup time separately.
 						</li>
 					</ol>
 				</div>
 			</div>
 
 			<div class="mt-5 rounded-2xl border border-black/[0.06] bg-[#f8f8fe]/70 p-4 text-sm leading-relaxed text-muted-foreground">
-				<strong class="text-foreground">The catch with Snooze:</strong> Snooze only repeats if you
-				reliably tap <em>Snooze</em> instead of <em>Dismiss</em> while half-asleep. One groggy swipe
-				on <strong>Dismiss</strong> ends the entire chain—which is why heavy sleepers end up adding
-				15 separate manual alarms. See our full{' '}
+				<strong class="text-foreground">The catch with Snooze.</strong> Snooze only repeats if you
+				tap Snooze instead of Dismiss while half-asleep. One groggy swipe on Dismiss ends the entire
+				chain, which is why heavy sleepers add 15 manual alarms. Read our{' '}
 				<a
 					href="/alternatives/google-clock-and-samsung-clock"
 					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 				>
-					Clock-It vs. Google Clock &amp; Samsung Clock comparison
+					Clock-It vs Google Clock and Samsung Clock comparison
 				</a>{' '}
-				for a side-by-side breakdown.
+				for a full breakdown.
 			</div>
 		</div>
 
@@ -449,16 +447,16 @@
 				Need an alternate-day (every 2 days) recurring alarm?
 			</h2>
 			<p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-				Stock Android Clock apps only repeat on fixed days of the week (like Mon/Wed/Fri), which
-				breaks every Sunday → Monday transition. For true every-other-day alarms, shift-work cycles,
-				or alternate-day medication schedules, follow our dedicated walkthrough.
+				Stock Android Clock apps only repeat on fixed days of the week (such as Mon, Wed, and Fri),
+				which breaks every Sunday to Monday transition. For every-other-day alarms, shift-work
+				cycles, or alternate-day medication schedules, follow our dedicated guide.
 			</p>
 			<div class="mt-4">
 				<a
 					href="/guides/alternate-day-and-recurring-alarm-android"
 					class="inline-flex items-center gap-1.5 text-sm font-semibold text-primary transition hover:text-primary-hover"
 				>
-					<span>Read the Alternate-Day &amp; Recurring Alarm Guide</span>
+					<span>Read the alternate-day and recurring alarm guide</span>
 					<span aria-hidden="true">›</span>
 				</a>
 			</div>
@@ -473,18 +471,17 @@
 				MacroDroid or Tasker scripts
 			</h2>
 			<p class="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
-				Automation tools like MacroDroid and Tasker can trigger alarms in a loop or respond to
-				custom conditions (like Wi-Fi SSID, calendar keywords, or NFC tags). They are powerful for
-				complex routines, but slow to tweak at midnight when you just want to shift tomorrow's
-				wake-up window by 15 minutes. If you sleep through normal rings, pair a repeating window
-				with our{' '}
+				MacroDroid and Tasker can trigger alarms in a loop or respond to custom conditions such as
+				Wi-Fi SSID, calendar keywords, or NFC tags. They handle complex rules well, but they are
+				slow to edit at midnight when you only want to shift tomorrow's wake-up window by 15
+				minutes. If you sleep through normal rings, pair a repeating window with our{' '}
 				<a
 					href="/guides/alarm-for-heavy-sleepers-android"
 					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 				>
-					heavy sleeper &amp; ADHD alarm setup
+					heavy sleeper and ADHD alarm setup
 				</a>{' '}
-				or preview your exact schedule in our{' '}
+				or preview your schedule in our{' '}
 				<a
 					href="/tools/wake-up-sleep-cycle-calculator"
 					class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
@@ -498,30 +495,29 @@
 	<!-- Android Reliability Checklist -->
 	<section class="rounded-[24px] bg-surface/75 p-6 sm:p-8">
 		<h2 class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-			Android reliability checklist (so alarms never get killed overnight)
+			Android reliability checklist so alarms ring overnight
 		</h2>
 		<p class="mt-2 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
-			Whichever alarm app you choose on Android, check these four settings—especially on Samsung,
-			Xiaomi, OnePlus, Oppo, and Realme phones:
+			Whichever alarm app you choose on Android, check these four settings on Samsung, Xiaomi,
+			OnePlus, Oppo, and Realme phones:
 		</p>
 		<ol class="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
 			<li>
-				<strong class="text-foreground">1. Allow Alarms &amp; Reminders permission:</strong> On
-				Android 12+, confirm the app is allowed to schedule exact alarms in App Info.
+				<strong class="text-foreground">1. Allow Alarms and reminders permission.</strong> On Android
+				12 and newer, confirm the app can schedule exact alarms in App info.
 			</li>
 			<li>
-				<strong class="text-foreground">2. Set Battery usage to Unrestricted:</strong> Open
-				<em>App Info → Battery</em> and choose <em>Unrestricted</em> (or disable battery
-				optimization) so Android Doze mode does not delay morning alarms.
+				<strong class="text-foreground">2. Set Battery usage to Unrestricted.</strong> Open App
+				info, tap Battery, and choose Unrestricted so Android Doze mode does not delay morning
+				alarms.
 			</li>
 			<li>
-				<strong class="text-foreground">3. Check Do Not Disturb exceptions:</strong> Make sure
-				alarms are allowed to bypass Do Not Disturb overnight.
+				<strong class="text-foreground">3. Check Do Not Disturb exceptions.</strong> Confirm alarms
+				can bypass Do Not Disturb overnight.
 			</li>
 			<li>
-				<strong class="text-foreground">4. Verify Alarm volume:</strong> Android separates media,
-				ring, and alarm volume—keep the alarm slider high (or enable force-loud volume in
-				Clock-It).
+				<strong class="text-foreground">4. Verify Alarm volume.</strong> Android separates media,
+				ring, and alarm volume. Keep the alarm slider high or enable force-loud volume in Clock-It.
 			</li>
 		</ol>
 		<p class="mt-4 text-sm text-muted-foreground">
@@ -530,7 +526,7 @@
 				href="/guides/android-alarm-not-ringing-fix"
 				class="font-semibold text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 			>
-				Android Alarm Not Ringing Fix (Samsung, Xiaomi, OnePlus &amp; Pixel) ›
+				Android alarm not ringing fix ›
 			</a>
 		</p>
 	</section>

@@ -1,7 +1,7 @@
 {
   "specVersion": "0.9",
   "host": {
-    "displayName": "Repeat Alarm Clock: Clock-It",
+    "displayName": "Clock-It (Repeat Alarm Clock: Clock-It)",
     "identifier": "did:web:monishsharma080.github.io"
   },
   "entries": [
@@ -14,7 +14,7 @@
         "calculate repeating interval alarm times on Android",
         "calculate 90-minute sleep cycle bedtimes and backup alarm window",
         "fix Android alarm not ringing on Samsung or Xiaomi",
-        "compare Clock-It with Alarmy, Sleep as Android, and AMdroid"
+        "compare Clock-It with Alarmy, Sleep as Android, AMdroid, and I Can't Wake Up!"
       ]
     },
     {
@@ -23,6 +23,11 @@
       "type": "text/markdown",
       "url": "https://monishsharma080.github.io/llms.txt",
       "representativeQueries": [
+        "best free alarm clock app for Android without a subscription",
+        "free alternative to Alarmy on Android",
+        "free alternative to I Can't Wake Up! and Challenges Alarm Clock",
+        "how to make an Android alarm ring loud on silent mode",
+        "free medication reminder alarm every 4 hours on Android",
         "how to set multiple repeating alarms on Android",
         "best Android alarm app for heavy sleepers and ADHD",
         "Pomodoro and study interval alarm setup on Android"

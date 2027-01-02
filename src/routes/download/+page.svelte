@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { trackPlayStoreClick } from '$lib/analytics';
-	import { DOWNLOAD_REDIRECT_PATH, SITE_URL, playStoreUrl } from '$lib/seo';
+	import { DOWNLOAD_REDIRECT_PATH, SITE_NAME, SITE_URL, playStoreUrl } from '$lib/seo';
 
 	const CANONICAL = `${SITE_URL}${DOWNLOAD_REDIRECT_PATH}`;
-	const TITLE = 'Download Repeat Alarm: Clock-It on Google Play';
+	const TITLE = 'Download Clock-It on Google Play';
 	const DESCRIPTION =
-		'Schedule repeating interval alarms in seconds on Android—with optional math, shake, push-up & Item Hunt wake-up missions.';
+		'Schedule repeating interval alarms in seconds on Android with optional math, phone shake, push-up, and Item Hunt wake-up missions.';
 	const DEFAULT_TARGET_URL = playStoreUrl('download_redirect', 'direct_download', {
 		source: 'personal_website',
 		medium: 'redirect'
@@ -44,7 +44,7 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Repeat Alarm: Clock-It" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />

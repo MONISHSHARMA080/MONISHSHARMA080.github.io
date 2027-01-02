@@ -4,6 +4,7 @@
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
 	import {
 		LAST_UPDATED,
+		SITE_NAME,
 		SITE_URL,
 		articleSchema,
 		clockItSoftwareSchema,
@@ -13,81 +14,81 @@
 	const PATH = '/alternatives/alarmy';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_alarmy_alternative';
-	const TITLE = 'Alarmy Alternative for Android: Free Core + Lifetime Option';
+	const TITLE = 'Free Alarmy alternative for Android with intervals and missions (2027)';
 	const DESCRIPTION =
-		'Lighter Alarmy alternative for Android: free repeating intervals, math/shake/push-up missions, and a one-time lifetime unlock—no recurring-only Pro lock-in.';
+		'Looking for a free Alarmy alternative on Android? Compare Clock-It and Alarmy on repeating intervals, math, shake, and push-up missions, and lifetime pricing.';
 
 	const comparisonRows = [
 		{
 			feature: 'Platform',
 			clockIt: 'Android (1K+ downloads on Google Play)',
-			alarmy: 'Android & iOS'
+			alarmy: 'Android and iOS'
 		},
 		{
 			feature: 'Core wake-up approach',
 			clockIt:
-				'Repeating interval window (every 1–30+ min) from one setup + optional wake-up missions',
-			alarmy: 'Single alarm + wake-up missions (math, barcode, photo, squats, typing)'
+				'Repeating interval window (every 1 to 60 minutes) from one setup plus optional wake-up missions',
+			alarmy: 'Single alarm plus wake-up missions (math, barcode, photo, squats, typing)'
 		},
 		{
 			feature: 'Wake-up missions',
-			clockIt: 'Math challenges, Phone Shake, Item Hunt (camera object finding), and Push-ups',
-			alarmy: 'Math, barcode/QR scan, photo match, squats, typing, memory & step missions'
+			clockIt: 'Math challenges, phone shake, Item Hunt camera object scan, and push-ups',
+			alarmy: 'Math, barcode or QR scan, photo match, squats, typing, memory, and step missions'
 		},
 		{
-			feature: 'Pricing & monetization',
+			feature: 'Pricing and free tier',
 			clockIt:
-				'Free core repeating alarms (contains ads); optional Clock-It Premium via monthly, yearly, or one-time lifetime unlock',
-			alarmy: 'Freemium with ads; Pro unlocks via recurring subscription tiers'
+				'Core repeating alarms are free with ads. Optional Clock-It Premium offers monthly, yearly, or one-time lifetime unlock.',
+			alarmy: 'Freemium with ads. Alarmy Pro unlocks via recurring subscription tiers.'
 		},
 		{
 			feature: 'Setting multiple alarms',
-			clockIt: 'Pick start time, end time & interval once—auto-generates every ring time',
-			alarmy: 'Create backup alarms individually one by one'
+			clockIt: 'Pick start time, end time, and interval once to schedule every ring time.',
+			alarmy: 'Create backup alarms individually one by one.'
 		},
 		{
 			feature: 'Alarm list organization',
-			clockIt: 'One card & single toggle per time-window sequence',
-			alarmy: 'Separate entry for each individual alarm'
+			clockIt: 'One card and one toggle per time-window sequence.',
+			alarmy: 'Separate entry for each individual alarm.'
 		},
 		{
-			feature: 'Sound & volume options',
-			clockIt: 'Random or custom ringtones, optional force-loud volume, custom label message',
-			alarmy: 'Loud ringtones, wake-up check, and power-off protection (tier dependent)'
+			feature: 'Sound and volume options',
+			clockIt: 'Random or custom ringtones, optional force-loud volume, and custom label message.',
+			alarmy: 'Loud ringtones, wake-up check, and power-off protection depending on plan.'
 		},
 		{
-			feature: 'UI & footprint',
-			clockIt: 'Light Material 3 Expressive UI in light & dark modes—no sleep-tracking clutter',
-			alarmy: 'Feature-dense alarm, sleep analysis, and morning routine hub'
+			feature: 'Interface and footprint',
+			clockIt: 'Light Material 3 UI in light and dark modes with no sleep-tracking menus.',
+			alarmy: 'Feature-dense alarm, sleep analysis, and morning routine hub.'
 		},
 		{
 			feature: 'Best for',
 			clockIt:
-				'Heavy sleepers & ADHD routines wanting repeating intervals + missions + a one-time lifetime option',
-			alarmy: 'Users who specifically need barcode/QR scanning, overnight sleep tracking, or iOS'
+				'Heavy sleepers and ADHD routines wanting free repeating intervals, wake-up missions, and a one-time lifetime option.',
+			alarmy: 'Users who need barcode or QR scanning, overnight sleep tracking, or iOS.'
 		}
 	];
 
 	const faqs = [
 		{
-			q: 'Is Repeat Alarm: Clock-It free to use compared to Alarmy?',
-			a: 'Yes—core repeating interval alarms in Repeat Alarm: Clock-It are free to create and use (the free tier contains ads). If you want extra wake-up missions, custom sounds, weekly schedules, and ad-free power controls, optional Clock-It Premium is available via monthly, yearly, or a one-time lifetime unlock.'
+			q: 'Is Clock-It a free alternative to Alarmy on Android?',
+			a: 'Yes. Core repeating interval alarms in Clock-It (Repeat Alarm Clock: Clock-It) are free to create and use with ads. If you want extra wake-up missions, custom sounds, weekly schedules, and ad-free controls, optional Clock-It Premium is available as a monthly plan, a yearly plan, or a one-time lifetime unlock.'
 		},
 		{
-			q: 'What makes Repeat Alarm: Clock-It a strong Alarmy alternative on Android?',
-			a: 'Clock-It combines two heavy-sleeper defenses in one lighter Material 3 app: auto-generated repeating interval sequences (so you do not add 15 alarms manually) plus wake-up missions (Math, Phone Shake, Item Hunt, and Push-ups). Unlike Alarmy’s recurring-only Pro subscriptions, Clock-It Premium also offers a one-time lifetime unlock alongside monthly and yearly plans.'
+			q: 'What makes Clock-It a strong Alarmy alternative on Android?',
+			a: 'Clock-It combines two heavy-sleeper tools in one Material 3 app. It generates repeating interval sequences so you do not add 15 alarms manually, and it adds optional math, phone shake, Item Hunt, and push-up wake-up missions. Unlike Alarmy\'s recurring-only Pro subscriptions, Clock-It Premium includes a one-time lifetime unlock.'
 		},
 		{
 			q: 'Does Clock-It include wake-up missions like Alarmy?',
-			a: 'Yes. Clock-It includes Math challenges, Phone Shake missions, Item Hunt (finding a real-world object with your camera), and Push-up challenges. Core repeating alarm series are free to create and use, while optional Clock-It Premium unlocks additional wake-up missions, custom sounds, weekly repeat schedules, and power-user controls.'
+			a: 'Yes. Clock-It includes math challenges, phone shake missions, Item Hunt (finding a real-world object with your camera), and push-up challenges. Core repeating alarm series are free, and optional Clock-It Premium unlocks additional missions, custom sounds, and weekly schedules.'
 		},
 		{
 			q: 'Can I turn off all my morning alarms at once if I wake up early?',
-			a: 'Yes. Each repeating sequence appears as one card on the home screen with a single toggle, so you can disable the whole morning window in one tap instead of switching off 15 or 20 individual alarms.'
+			a: 'Yes. Each repeating sequence appears as one card on the home screen with one toggle, so you can disable the whole morning window in one tap instead of switching off 15 or 20 individual alarms.'
 		},
 		{
-			q: 'Is Repeat Alarm: Clock-It available on iPhone (iOS)?',
-			a: 'No. Repeat Alarm: Clock-It is built for Android only. If you use an iPhone, need cross-platform syncing, or rely specifically on barcode scanning and overnight sleep tracking, Alarmy is the better fit.'
+			q: 'Is Clock-It available on iPhone (iOS)?',
+			a: 'No. Clock-It runs on Android only. If you use an iPhone, need cross-platform sync, or rely on barcode scanning and overnight sleep tracking, Alarmy is the better fit.'
 		}
 	];
 
@@ -106,7 +107,7 @@
 				itemListElement: [
 					{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
 					{ '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE_URL}/guides` },
-					{ '@type': 'ListItem', position: 3, name: 'Alarmy Alternative', item: CANONICAL }
+					{ '@type': 'ListItem', position: 3, name: 'Free Alarmy alternative', item: CANONICAL }
 				]
 			},
 			clockItSoftwareSchema(),
@@ -131,7 +132,7 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Monish Sharma" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
@@ -139,7 +140,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="Repeat Alarm: Clock-It vs Alarmy comparison for Android heavy sleepers"
+		content="Clock-It vs Alarmy comparison for Android heavy sleepers"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
@@ -151,28 +152,26 @@
 <ArticleLayout
 	currentPath={PATH}
 	category="Comparison · Android"
-	title="An Alarmy alternative for Android with intervals + wake-up missions"
-	subtitle="Want both auto-generated repeating backup alarms and Math, Shake, Item Hunt, or Push-up missions—in a lighter Material 3 app with a one-time lifetime option? Here is how Clock-It compares with Alarmy."
+	title="A free Alarmy alternative for Android with intervals and wake-up missions"
+	subtitle="Want repeating backup alarms and math, shake, Item Hunt, or push-up missions without a recurring-only subscription? Compare Clock-It and Alarmy side by side."
 	utmCampaign={UTM_CAMPAIGN}
 	updatedIso={LAST_UPDATED}
 	relatedHrefs={[
+		'/alternatives/free-alarm-clock-apps-android',
 		'/guides/wake-up-mission-alarm-android',
 		'/guides/alarm-for-heavy-sleepers-android',
-		'/alternatives/sleep-as-android',
-		'/alternatives/repeat-alarm'
+		'/alternatives/i-cant-wake-up-and-challenges-alarm'
 	]}
 >
-	<!-- TL;DR Box -->
+	<!-- Direct Answer -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
-		<p class="text-xs font-semibold uppercase tracking-wider text-primary">TL;DR</p>
+		<p class="text-xs font-semibold uppercase tracking-wider text-primary">Direct answer</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			<strong>Alarmy</strong> is a full morning-routine and sleep hub built around single alarms
-			with wake-up missions and recurring Pro subscriptions. <strong>Repeat Alarm: Clock-It</strong>
-			gives Android users a lighter Material 3 alternative that combines{' '}
-			<strong>auto-generated repeating interval sequences</strong> (such as 6:00 AM → 6:45 AM every 2
-			minutes) <strong>and wake-up missions</strong> (Math, Phone Shake, Item Hunt, and Push-ups),
-			with free core scheduling and an optional monthly, yearly, or{' '}
-			<strong>one-time lifetime</strong> Premium unlock.
+			Alarmy is a morning-routine and sleep app built around single alarms, wake-up missions, and
+			recurring Pro subscriptions. <strong>Clock-It</strong> (listed on Google Play as Repeat Alarm
+			Clock: Clock-It) gives Android users a lighter Material 3 alternative. It combines free
+			repeating interval sequences (such as 6:00 AM to 6:45 AM every 2 minutes) with optional math,
+			phone shake, Item Hunt, and push-up wake-up missions, plus a one-time lifetime unlock option.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 			<PlayStoreButton
@@ -193,26 +192,26 @@
 	<!-- Why people look for an Alarmy alternative -->
 	<section class="space-y-4">
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
-			Why Android users look for an Alarmy alternative
+			Why Android users look for a free Alarmy alternative
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			Alarmy popularized mission-based wake-up alarms, and if you rely on barcode scanning or
-			overnight sleep tracking, it remains a capable app. Still, many Android users switch to a more
-			focused alarm utility for three practical reasons:
+			Alarmy popularized mission-based alarms, and it remains a strong option if you rely on barcode
+			scanning or overnight sleep tracking. Android users usually switch for these practical
+			reasons:
 		</p>
 		<div class="grid gap-4 sm:grid-cols-3">
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">Recurring-only Pro pricing</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Paying a recurring subscription every month just to keep an alarm clock unlocked adds up.
-					Clock-It offers a one-time lifetime option alongside monthly and yearly Premium.
+					Paying a monthly subscription just to keep an alarm clock unlocked adds up. Clock-It
+					offers a one-time lifetime unlock alongside monthly and yearly Premium plans.
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">Manual backup alarm clutter</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					If you still like backup alarms every 2 or 5 minutes, creating them individually gets messy.
-					Clock-It generates the whole{' '}
+					Adding backup alarms every 2 or 5 minutes by hand clutters your alarm list. Clock-It
+					generates the whole{' '}
 					<a
 						href="/guides/set-multiple-alarms-android"
 						class="font-medium text-primary hover:underline"
@@ -225,8 +224,8 @@
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">Lighter Material 3 focus</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Not everyone wants sleep scores, horoscopes, or morning news feeds inside their alarm app—
-					sometimes you want fast scheduling plus proven{' '}
+					Clock-It skips sleep scores, horoscopes, and morning news feeds. You get fast scheduling
+					and four{' '}
 					<a
 						href="/guides/wake-up-mission-alarm-android"
 						class="font-medium text-primary hover:underline"
@@ -398,30 +397,30 @@
 			When Alarmy is still the better choice
 		</h2>
 		<p class="mt-2.5 text-[15px] leading-relaxed text-muted-foreground">
-			Clock-It keeps its feature set focused on interval scheduling and four practical wake-up
-			missions. Stick with Alarmy if you specifically rely on:
+			Clock-It stays focused on interval scheduling and four wake-up missions. Stick with Alarmy if
+			you rely on:
 		</p>
 		<ul class="mt-4 space-y-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
 			<li class="flex gap-2.5">
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
-					<strong class="text-foreground">Barcode / QR scanning or exact-photo matching:</strong>
-					Clock-It offers Math, Phone Shake, Item Hunt (camera object finding), and Push-ups, but not
-					fixed barcode/QR scans.
+					<strong class="text-foreground">Barcode or QR scanning and exact-photo matching.</strong>
+					Clock-It offers math, phone shake, Item Hunt object finding, and push-ups, not fixed
+					barcode scans.
 				</span>
 			</li>
 			<li class="flex gap-2.5">
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
-					<strong class="text-foreground">Built-in overnight sleep tracking:</strong> Clock-It does not
-					record overnight sleep stages or snoring—it stays lightweight on battery.
+					<strong class="text-foreground">Built-in overnight sleep tracking.</strong> Clock-It does not
+					record overnight sleep stages or snoring, which keeps battery use low.
 				</span>
 			</li>
 			<li class="flex gap-2.5">
 				<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-foreground/40"></span>
 				<span>
-					<strong class="text-foreground">iPhone / iOS support:</strong> Clock-It is currently
-					Android-only, whereas Alarmy runs on both Android and iOS.
+					<strong class="text-foreground">iPhone support.</strong> Clock-It runs on Android only,
+					while Alarmy runs on Android and iOS.
 				</span>
 			</li>
 		</ul>

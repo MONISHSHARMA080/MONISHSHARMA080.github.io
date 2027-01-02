@@ -4,11 +4,13 @@ export const PLAY_STORE_BASE_URL =
 export const GITHUB_PROFILE_URL = 'https://github.com/MONISHSHARMA080';
 export const ZIG_REPO_URL = 'https://github.com/monishsharma080/zig-concurrency';
 export const AUTHOR_NAME = 'Monish Sharma';
+export const SITE_NAME = 'Clock-It';
 export const PUBLISHER_NAME = 'Clock-It by Monish Sharma';
+export const APP_SHORT_NAME = 'Clock-It';
 export const APP_NAME = 'Repeat Alarm Clock: Clock-It';
 export const DOWNLOAD_REDIRECT_PATH = '/download';
-export const LAST_UPDATED = '2026-12-29';
-export const LAST_UPDATED_LABEL = 'Dec 29, 2026';
+export const LAST_UPDATED = '2027-01-02';
+export const LAST_UPDATED_LABEL = 'Jan 2, 2027';
 
 export interface SeoPageMeta {
 	href: string;
@@ -21,28 +23,109 @@ export interface SeoPageMeta {
 
 export const SEO_PAGES: readonly SeoPageMeta[] = [
 	{
+		href: '/alternatives/free-alarm-clock-apps-android',
+		category: 'Comparison',
+		title: 'Best free alarm clock apps for Android without a subscription (2027)',
+		shortTitle: 'Best free Android alarm apps',
+		description:
+			'Compare what is free in Clock-It, Google Clock, Samsung Clock, Alarmy, Sleep as Android, AMdroid, and I Can\'t Wake Up! before you install.',
+		utmCampaign: 'seo_best_free_alarm_apps'
+	},
+	{
+		href: '/alternatives/alarmy',
+		category: 'Comparison',
+		title: 'Free Alarmy alternative for Android with intervals and missions',
+		shortTitle: 'Free Alarmy alternative',
+		description:
+			'Compare Clock-It and Alarmy on Android. Get free repeating intervals, math, shake, Item Hunt, and push-up missions, plus a one-time lifetime unlock.',
+		utmCampaign: 'seo_alarmy_alternative'
+	},
+	{
+		href: '/alternatives/i-cant-wake-up-and-challenges-alarm',
+		category: 'Comparison',
+		title: 'Free alternative to I Can\'t Wake Up! and Challenges Alarm Clock',
+		shortTitle: 'vs I Can\'t Wake Up! and Challenges',
+		description:
+			'Compare Clock-It with I Can\'t Wake Up! and Challenges Alarm Clock on wake-up tasks, Android reliability, Material 3 design, and subscription pricing.',
+		utmCampaign: 'seo_icwu_challenges_alternative'
+	},
+	{
+		href: '/alternatives/repeat-alarm',
+		category: 'Comparison',
+		title: 'Repeat Alarm alternative for Android',
+		shortTitle: 'Repeat Alarm alternative',
+		description:
+			'Schedule a start-to-end interval alarm sequence from one setup in Clock-It with Material 3 themes and optional wake-up missions.',
+		utmCampaign: 'seo_repeat_alarm_alternative'
+	},
+	{
+		href: '/alternatives/sleep-as-android',
+		category: 'Comparison',
+		title: 'Simpler Sleep as Android alternative',
+		shortTitle: 'Sleep as Android alternative',
+		description:
+			'Compare Clock-It and Sleep as Android for fast repeating interval alarms and wake-up missions without sleep-tracking menus.',
+		utmCampaign: 'seo_sleep_as_android_alternative'
+	},
+	{
+		href: '/alternatives/google-clock-and-samsung-clock',
+		category: 'Comparison',
+		title: 'Clock-It vs Google Clock and Samsung Clock',
+		shortTitle: 'vs Google and Samsung Clock',
+		description:
+			'See when built-in Google Clock or Samsung Clock is enough, and when repeating interval sequences and wake-up missions stop oversleeping.',
+		utmCampaign: 'seo_stock_clock_comparison'
+	},
+	{
+		href: '/alternatives/alarm-clock-xtreme-and-amdroid',
+		category: 'Comparison',
+		title: 'Clock-It vs Alarm Clock Xtreme and AMdroid on Android',
+		shortTitle: 'vs Xtreme and AMdroid',
+		description:
+			'Compare Clock-It, AMdroid, and Alarm Clock Xtreme on repeating interval windows, wake-up missions, setup speed, and pricing.',
+		utmCampaign: 'seo_xtreme_amdroid_alternative'
+	},
+	{
 		href: '/guides/set-multiple-alarms-android',
 		category: 'Guide',
-		title: 'How to Set Multiple & Recurring Alarms on Android',
-		shortTitle: 'Set Multiple & Recurring Alarms',
+		title: 'How to set multiple and recurring alarms on Android',
+		shortTitle: 'Set multiple and recurring alarms',
 		description:
-			'Set alarms every 5, 10, or 15 minutes—plus weekly and alternate-day setups—in Google Clock, Samsung Clock, and Clock-It.',
+			'Set alarms every 5, 10, or 15 minutes, plus weekly and alternate-day schedules, in Google Clock, Samsung Clock, and Clock-It.',
 		utmCampaign: 'seo_multiple_alarms_guide'
+	},
+	{
+		href: '/guides/loud-alarm-app-android-silent-mode',
+		category: 'Guide',
+		title: 'How to make an Android alarm ring loud on silent or vibrate',
+		shortTitle: 'Loud alarm on silent mode',
+		description:
+			'Make Android alarms ring at full volume over silent mode and Do Not Disturb, fix lowered sliders, and set up force-loud volume in Clock-It.',
+		utmCampaign: 'seo_loud_alarm_silent_mode'
+	},
+	{
+		href: '/guides/medication-reminder-alarm-android',
+		category: 'Guide',
+		title: 'Free medication reminder alarm setup on Android',
+		shortTitle: 'Medication reminder alarms',
+		description:
+			'Set repeating 1-hour, 2-hour, 3-hour, or 4-hour daytime medicine alarms on Android with custom dose labels and zero subscription fees.',
+		utmCampaign: 'seo_medication_reminder_alarm'
 	},
 	{
 		href: '/guides/alternate-day-and-recurring-alarm-android',
 		category: 'Guide',
-		title: 'How to Set an Alternate Day & Recurring Alarm on Android',
-		shortTitle: 'Alternate Day & Recurring Alarms',
+		title: 'How to set an alternate day and recurring alarm on Android',
+		shortTitle: 'Alternate day and recurring alarms',
 		description:
-			'Schedule every-other-day, weekly, or shift-work alarms on Android—covering stock Clock limits, Calendar workarounds, and Clock-It.',
+			'Schedule every-other-day, weekly, or shift-work alarms on Android with stock Clock limits, Calendar workarounds, and Clock-It.',
 		utmCampaign: 'seo_alternate_day_alarm_guide'
 	},
 	{
 		href: '/guides/wake-up-mission-alarm-android',
 		category: 'Guide',
-		title: 'Wake-Up Mission Alarms on Android: Math, Shake & Push-Ups',
-		shortTitle: 'Wake-Up Mission Alarms',
+		title: 'Wake-up mission alarms on Android: math, shake, and push-ups',
+		shortTitle: 'Wake-up mission alarms',
 		description:
 			'Stop dismissing alarms on autopilot with math challenges, phone shakes, Item Hunt camera tasks, and push-up missions on Android.',
 		utmCampaign: 'seo_wake_up_missions_guide'
@@ -50,17 +133,17 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 	{
 		href: '/guides/alarm-for-heavy-sleepers-android',
 		category: 'Guide',
-		title: 'Best Alarm Setup for Heavy Sleepers & ADHD on Android',
-		shortTitle: 'Heavy Sleepers & ADHD Setup',
+		title: 'Best alarm setup for heavy sleepers and ADHD on Android',
+		shortTitle: 'Heavy sleepers and ADHD setup',
 		description:
-			'Combine 1–5 min repeating intervals, wake-up missions, random ringtones, and force-loud volume so you never fall back asleep.',
+			'Combine 1 to 5 minute repeating intervals, wake-up missions, random ringtones, and force-loud volume so you do not fall back asleep.',
 		utmCampaign: 'seo_heavy_sleeper_guide'
 	},
 	{
 		href: '/guides/android-alarm-not-ringing-fix',
 		category: 'Guide',
-		title: 'Android Alarm Not Ringing? Exact Fix by Phone Brand',
-		shortTitle: 'Alarm Not Ringing Fix',
+		title: 'Android alarm not ringing? Exact fix by phone brand',
+		shortTitle: 'Alarm not ringing fix',
 		description:
 			'Fix silent or delayed Android alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel with exact battery and permission settings.',
 		utmCampaign: 'seo_alarm_not_ringing_fix'
@@ -68,82 +151,37 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 	{
 		href: '/guides/hourly-reminder-alarm-android',
 		category: 'Guide',
-		title: 'Hourly Reminder & Interval Alarm Setup for Android',
-		shortTitle: 'Hourly Reminder Alarm',
+		title: 'Hourly reminder and interval alarm setup for Android',
+		shortTitle: 'Hourly reminder alarm',
 		description:
-			'Set repeating daytime alarms for water, Pomodoro study blocks, eye drops, and medication—without ringing overnight.',
+			'Set repeating daytime alarms for water, Pomodoro study blocks, eye drops, and medication without ringing overnight.',
 		utmCampaign: 'seo_hourly_reminder_guide'
 	},
 	{
 		href: '/guides/pomodoro-and-study-interval-alarm-android',
 		category: 'Guide',
-		title: 'Pomodoro & Study Block Interval Alarm Setup for Android',
-		shortTitle: 'Pomodoro & Study Alarms',
+		title: 'Pomodoro and study block interval alarm setup for Android',
+		shortTitle: 'Pomodoro and study alarms',
 		description:
 			'Set automatic 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer.',
 		utmCampaign: 'seo_pomodoro_study_alarm_guide'
 	},
 	{
-		href: '/alternatives/alarmy',
-		category: 'Comparison',
-		title: 'Alarmy Alternative for Android (Intervals + Missions)',
-		shortTitle: 'Alarmy Alternative',
-		description:
-			'Compare Clock-It vs Alarmy—repeating interval windows, math/shake/push-up/Item Hunt missions, and an optional one-time lifetime unlock.',
-		utmCampaign: 'seo_alarmy_alternative'
-	},
-	{
-		href: '/alternatives/repeat-alarm',
-		category: 'Comparison',
-		title: 'Repeat Alarm Alternative for Android',
-		shortTitle: 'Repeat Alarm Alternative',
-		description:
-			'Schedule a full start-to-end interval alarm sequence from one setup with Material 3 themes and optional wake-up missions.',
-		utmCampaign: 'seo_repeat_alarm_alternative'
-	},
-	{
-		href: '/alternatives/sleep-as-android',
-		category: 'Comparison',
-		title: 'Simpler Sleep as Android Alternative',
-		shortTitle: 'Sleep as Android Alternative',
-		description:
-			'Compare Clock-It vs Sleep as Android—5-second repeating interval alarms and wake-up missions without heavy sleep-tracking menus.',
-		utmCampaign: 'seo_sleep_as_android_alternative'
-	},
-	{
-		href: '/alternatives/google-clock-and-samsung-clock',
-		category: 'Comparison',
-		title: 'Clock-It vs Google Clock & Samsung Clock',
-		shortTitle: 'vs Google & Samsung Clock',
-		description:
-			'See when stock Google Clock or Samsung Clock is enough—and when repeating interval sequences and wake-up missions save your mornings.',
-		utmCampaign: 'seo_stock_clock_comparison'
-	},
-	{
-		href: '/alternatives/alarm-clock-xtreme-and-amdroid',
-		category: 'Comparison',
-		title: 'Clock-It vs Alarm Clock Xtreme & AMdroid (Android)',
-		shortTitle: 'vs Xtreme & AMdroid',
-		description:
-			'Compare Clock-It vs AMdroid and Alarm Clock Xtreme—repeating interval windows, wake-up missions, setup speed, and pricing.',
-		utmCampaign: 'seo_xtreme_amdroid_alternative'
-	},
-	{
 		href: '/tools/interval-alarm-calculator',
 		category: 'Tool',
-		title: 'Repeat Alarm Interval Calculator',
-		shortTitle: 'Interval Alarm Calculator',
+		title: 'Repeat alarm interval calculator',
+		shortTitle: 'Interval alarm calculator',
 		description:
-			'Pick a start time, end time, and repeat interval to preview every exact ring time, copy your schedule, or share a link.',
+			'Pick a start time, end time, and repeat interval to preview every ring time, copy your schedule, or share a link.',
 		utmCampaign: 'seo_interval_calculator'
 	},
 	{
 		href: '/tools/wake-up-sleep-cycle-calculator',
 		category: 'Tool',
-		title: 'Sleep Cycle & Wake-Up Alarm Window Calculator',
-		shortTitle: 'Sleep Cycle Calculator',
+		title: 'Sleep cycle and wake-up alarm calculator',
+		shortTitle: 'Sleep cycle calculator',
 		description:
-			'Calculate 90-minute sleep cycles for your bedtime or wake-up time—and generate a matching repeating backup alarm window.',
+			'Calculate 90-minute sleep cycles for your bedtime or wake-up time and generate a matching repeating backup alarm window.',
 		utmCampaign: 'seo_sleep_cycle_calculator'
 	}
 ] as const;
@@ -267,17 +305,20 @@ export function howToSchema(params: {
 }
 
 /**
- * Reusable SoftwareApplication schema node for Repeat Alarm: Clock-It.
+ * Reusable SoftwareApplication schema node for Clock-It.
  */
 export function clockItSoftwareSchema(): Record<string, unknown> {
 	return {
 		'@type': 'SoftwareApplication',
 		name: APP_NAME,
-		alternateName: ['Repeat Alarm: Clock-It', 'Multiple Alarm Clock'],
+		alternateName: ['Clock-It', 'Repeat Alarm: Clock-It', 'Repeat Alarm Clock: Clock-It', 'Multiple Alarm Clock'],
 		operatingSystem: 'Android',
 		applicationCategory: 'UtilitiesApplication',
+		isAccessibleForFree: true,
+		keywords:
+			'Clock-It, repeat alarm clock Android, free interval alarm app, Alarmy free alternative, heavy sleeper alarm Android, wake-up mission alarm',
 		description:
-			'Create a full sequence of repeating interval alarms from one setup. Pick a start time, end time, and repeat interval (1, 2, 5, 10, 15, or 30 minutes), with optional wake-up missions (math, shake, Item Hunt, push-ups), weekly scheduling, custom labels, and force-loud volume.',
+			'Clock-It creates a full sequence of repeating interval alarms from one setup on Android. Pick a start time, end time, and repeat interval of 1, 2, 5, 10, 15, or 30 minutes, with optional math, phone shake, Item Hunt, and push-up wake-up missions, weekly scheduling, custom labels, and force-loud volume.',
 		url: SITE_URL,
 		downloadUrl: PLAY_STORE_BASE_URL,
 		installUrl: PLAY_STORE_BASE_URL,
@@ -289,19 +330,19 @@ export function clockItSoftwareSchema(): Record<string, unknown> {
 			`${SITE_URL}/screenshots/ringing-dark.webp`
 		],
 		featureList: [
-			'Start-to-end interval alarm generator (1, 2, 5, 10, 15, 30+ min)',
-			'Wake-up missions: Math challenges, Phone Shake, Item Hunt, Push-ups',
+			'Start-to-end interval alarm generator (1, 2, 5, 10, 15, 30, or 60 minutes)',
+			'Wake-up missions: math challenges, phone shake, Item Hunt camera scan, and push-ups',
 			'Weekly day-of-week scheduling',
 			'Optional force-loud volume and custom or random ringtones',
-			'Custom label/message per alarm series',
-			'Material 3 expressive light & dark themes'
+			'Custom label message per alarm series',
+			'Material 3 light and dark themes'
 		],
 		offers: {
 			'@type': 'Offer',
 			price: '0',
 			priceCurrency: 'USD',
 			description:
-				'Core repeating alarm series are free; optional Clock-It Premium available as monthly, yearly, or one-time lifetime unlock.'
+				'Core repeating alarm series are free. Optional Clock-It Premium is available as a monthly plan, yearly plan, or one-time lifetime unlock.'
 		},
 		author: authorSchema()
 	};

@@ -6,219 +6,220 @@
   import FaqAccordion from '$lib/components/FaqAccordion.svelte';
   import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
   import { trackPlayStoreClick } from '$lib/analytics';
-  import {
-    GITHUB_PROFILE_URL,
-    PLAY_STORE_BASE_URL,
-    SEO_PAGES,
-    SITE_URL,
-    ZIG_REPO_URL,
-    clockItSoftwareSchema,
-    jsonLdScript,
-    playStoreUrl
-  } from '$lib/seo';
+	import {
+		GITHUB_PROFILE_URL,
+		PLAY_STORE_BASE_URL,
+		SEO_PAGES,
+		SITE_NAME,
+		SITE_URL,
+		ZIG_REPO_URL,
+		clockItSoftwareSchema,
+		jsonLdScript,
+		playStoreUrl
+	} from '$lib/seo';
 
-  const FEATURED_HREFS = [
-    '/guides/set-multiple-alarms-android',
-    '/guides/alternate-day-and-recurring-alarm-android',
-    '/tools/interval-alarm-calculator',
-    '/tools/wake-up-sleep-cycle-calculator'
-  ] as const;
+	const FEATURED_HREFS = [
+		'/alternatives/free-alarm-clock-apps-android',
+		'/guides/set-multiple-alarms-android',
+		'/guides/loud-alarm-app-android-silent-mode',
+		'/tools/interval-alarm-calculator'
+	] as const;
 
-  const featuredGuides = FEATURED_HREFS.map((href) =>
-    SEO_PAGES.find((page) => page.href === href)
-  ).filter((page): page is (typeof SEO_PAGES)[number] => Boolean(page));
+	const featuredGuides = FEATURED_HREFS.map((href) =>
+		SEO_PAGES.find((page) => page.href === href)
+	).filter((page): page is (typeof SEO_PAGES)[number] => Boolean(page));
 
-  const missions = [
-    { name: 'Math', detail: 'Solve quick equations to dismiss' },
-    { name: 'Phone Shake', detail: 'Shake awake before silence' },
-    { name: 'Item Hunt', detail: 'Snap an everyday object' },
-    { name: 'Push-ups', detail: 'Proximity-counted reps' }
-  ] as const;
+	const missions = [
+		{ name: 'Math', detail: 'Solve quick equations to dismiss' },
+		{ name: 'Phone Shake', detail: 'Shake awake before silence' },
+		{ name: 'Item Hunt', detail: 'Snap an everyday object' },
+		{ name: 'Push-ups', detail: 'Proximity-counted reps' }
+	] as const;
 
-  const routines = [
-    {
-      title: 'Heavy sleepers & ADHD',
-      desc: 'Alarms every 1–5 min plus wake-up missions leave zero quiet gap to drift back to sleep.'
-    },
-    {
-      title: 'Pomodoro & study blocks',
-      desc: 'Timed 20 or 25 minute study sprints and breaks across a 3-hour block.'
-    },
-    {
-      title: 'Medicine & hydration',
-      desc: 'Reliable repeating reminders every hour or every 4 hours, with weekly day-of-week repeats.'
-    },
-    {
-      title: 'Flights & early shifts',
-      desc: 'Ring every 10 minutes in the final hour before you walk out the door.'
-    }
-  ];
+	const routines = [
+		{
+			title: 'Heavy sleepers and ADHD',
+			desc: 'Alarms every 1 to 5 minutes plus wake-up missions leave no quiet gap to fall back asleep.'
+		},
+		{
+			title: 'Pomodoro and study blocks',
+			desc: 'Timed 20-minute or 25-minute study sprints and breaks across a 3-hour block.'
+		},
+		{
+			title: 'Medicine and hydration',
+			desc: 'Repeating reminders every 1 to 4 hours, with weekly day-of-week repeats.'
+		},
+		{
+			title: 'Flights and early shifts',
+			desc: 'Ring every 10 minutes in the final hour before you walk out the door.'
+		}
+	];
 
-  const faqs = [
-    {
-      q: 'How do I set multiple repeating alarms on Android without creating them one by one?',
-      a: 'Open Repeat Alarm: Clock-It, pick a start time and end time (for example, 6:00 AM to 7:00 AM), choose your repeat interval (every 1, 2, 5, 10, 15, or 30+ minutes), and optionally select weekly days of the week. Clock-It schedules every alarm in that window automatically.'
-    },
-    {
-      q: 'What wake-up missions are included for heavy sleepers and people with ADHD?',
-      a: 'Clock-It combines repeating interval alarms with optional wake-up missions—Math challenges, Phone Shake, Item Hunt camera tasks, and Push-ups—alongside force-loud volume and random ringtones so you cannot dismiss an alarm on autopilot and fall back asleep.'
-    },
-    {
-      q: 'Is Repeat Alarm: Clock-It free, or does it require a subscription?',
-      a: 'Core repeating alarm sequences are free to use on Android. Optional Clock-It Premium unlocks advanced features and is available as a monthly plan, yearly plan, or a one-time lifetime unlock—so you are never forced into a recurring subscription.'
-    },
-    {
-      q: 'Can I use it for Pomodoro study sessions, medication, or hourly water reminders?',
-      a: 'Yes. Set a 20- or 25-minute interval for study sprints, hourly intervals from 8 AM to 8 PM for water or posture breaks, or multi-hour intervals for medication doses, with custom labels and weekly schedules for each sequence.'
-    }
-  ];
+	const faqs = [
+		{
+			q: 'How do I set multiple repeating alarms on Android without creating them one by one?',
+			a: 'Open Clock-It (Repeat Alarm Clock: Clock-It), pick a start time and end time (for example, 6:00 AM to 7:00 AM), choose your repeat interval of 1, 2, 5, 10, 15, or 30 minutes, and optionally select days of the week. Clock-It schedules every alarm in that window automatically.'
+		},
+		{
+			q: 'What wake-up missions are included for heavy sleepers and people with ADHD?',
+			a: 'Clock-It combines repeating interval alarms with optional math challenges, phone shake, Item Hunt camera tasks, and push-up missions. It also includes optional force-loud volume and random ringtones so you cannot dismiss an alarm on autopilot and fall back asleep.'
+		},
+		{
+			q: 'Is Clock-It free, or does it require a subscription?',
+			a: 'Core repeating alarm sequences are free to use on Android. Optional Clock-It Premium adds extra wake-up missions, custom sounds, and weekly schedules via a monthly plan, a yearly plan, or a one-time lifetime unlock.'
+		},
+		{
+			q: 'Can I use Clock-It for Pomodoro study sessions, medication, or hourly water reminders?',
+			a: 'Yes. Set a 20-minute or 25-minute interval for study sprints, hourly intervals from 8:00 AM to 8:00 PM for water or posture breaks, or 2-hour to 4-hour intervals for medication doses, with custom labels for each sequence.'
+		}
+	];
 
-  const jsonLd = jsonLdScript({
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebSite',
-        name: 'Repeat Alarm: Clock-It',
-        alternateName: 'Monish Sharma',
-        url: `${SITE_URL}/`
-      },
-      clockItSoftwareSchema(),
-      {
-        '@type': 'Person',
-        name: 'Monish Sharma',
-        url: SITE_URL,
-        description:
-          'Software developer building minimal Android utilities like Repeat Alarm: Clock-It and low-level systems software in Zig.',
-        sameAs: [GITHUB_PROFILE_URL, PLAY_STORE_BASE_URL]
-      },
-      {
-        '@type': 'FAQPage',
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: item.a
-          }
-        }))
-      }
-    ]
-  });
+	const jsonLd = jsonLdScript({
+		'@context': 'https://schema.org',
+		'@graph': [
+			{
+				'@type': 'WebSite',
+				name: SITE_NAME,
+				alternateName: ['Repeat Alarm Clock: Clock-It', 'Monish Sharma'],
+				url: `${SITE_URL}/`
+			},
+			clockItSoftwareSchema(),
+			{
+				'@type': 'Person',
+				name: 'Monish Sharma',
+				url: SITE_URL,
+				description:
+					'Software developer building Android utilities including Clock-It and low-level systems software in Zig.',
+				sameAs: [GITHUB_PROFILE_URL, PLAY_STORE_BASE_URL]
+			},
+			{
+				'@type': 'FAQPage',
+				mainEntity: faqs.map((item) => ({
+					'@type': 'Question',
+					name: item.q,
+					acceptedAnswer: {
+						'@type': 'Answer',
+						text: item.a
+					}
+				}))
+			}
+		]
+	});
 </script>
 
 <svelte:head>
-  <title>Repeat Alarm Clock: Clock-It — Android Interval &amp; Mission Alarm</title>
-  <meta
-    name="description"
-    content="Set start, end &amp; interval to schedule repeating Android alarms in seconds. Built for heavy sleepers &amp; ADHD with math, shake, push-up &amp; Item Hunt missions."
-  />
-  <link rel="canonical" href={`${SITE_URL}/`} />
-  <link rel="alternate" type="text/markdown" href={`${SITE_URL}/index.md`} />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content={`${SITE_URL}/`} />
-  <meta property="og:site_name" content="Repeat Alarm: Clock-It" />
-  <meta property="og:title" content="Repeat Alarm: Clock-It — One setup, every alarm in between" />
-  <meta
-    property="og:description"
-    content="Android interval alarm clock with wake-up missions (Math, Shake, Item Hunt, Push-ups) and weekly scheduling—built by Monish Sharma."
-  />
-  <meta property="og:image" content={`${SITE_URL}/og-card.png`} />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta
-    property="og:image:alt"
-    content="Repeat Alarm: Clock-It Android interval alarm and wake-up mission app preview"
-  />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Repeat Alarm: Clock-It — Android Interval &amp; Mission Alarm" />
-  <meta
-    name="twitter:description"
-    content="Pick a start time, end time, and interval—plus optional math, shake, push-up &amp; Item Hunt missions. Clock-It schedules every alarm in seconds."
-  />
-  <meta name="twitter:image" content={`${SITE_URL}/og-card.png`} />
-  {@html jsonLd}
+	<title>Clock-It (Repeat Alarm Clock): Free Android interval and mission alarm</title>
+	<meta
+		name="description"
+		content="Set a start time, end time, and interval to schedule repeating Android alarms in seconds. Clock-It is built for heavy sleepers and ADHD with math, shake, push-up, and Item Hunt missions."
+	/>
+	<link rel="canonical" href={`${SITE_URL}/`} />
+	<link rel="alternate" type="text/markdown" href={`${SITE_URL}/index.md`} />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content={`${SITE_URL}/`} />
+	<meta property="og:site_name" content={SITE_NAME} />
+	<meta property="og:title" content="Clock-It: One setup, every alarm in between" />
+	<meta
+		property="og:description"
+		content="Android interval alarm clock with math, phone shake, Item Hunt, and push-up wake-up missions and weekly scheduling, built by Monish Sharma."
+	/>
+	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta
+		property="og:image:alt"
+		content="Clock-It Android interval alarm and wake-up mission app preview"
+	/>
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content="Clock-It: Free Android interval and mission alarm" />
+	<meta
+		name="twitter:description"
+		content="Pick a start time, end time, and interval, plus optional math, shake, push-up, and Item Hunt missions. Clock-It schedules every alarm in seconds."
+	/>
+	<meta name="twitter:image" content={`${SITE_URL}/og-card.png`} />
+	{@html jsonLd}
 </svelte:head>
 
 <div class="min-h-screen overflow-x-clip bg-background text-foreground selection:bg-[#c2d2ff] selection:text-[#182246]">
-  <SiteHeader activePath="/" utmCampaign="clock_it_landing" />
+	<SiteHeader activePath="/" utmCampaign="clock_it_landing" />
 
-  <main id="top">
-    <!-- Hero: Apple Mac mini minimalism + focus & clear action button -->
-    <section
-      id="clock-it"
-      class="relative scroll-mt-20 overflow-hidden pb-16 pt-10 sm:pb-28 sm:pt-16 lg:pt-20"
-    >
-      <div class="mx-auto max-w-6xl px-5 sm:px-8">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
-          <!-- Left: Crisp Typography & Single Clear Action Button -->
-          <div class="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-            <div
-              class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] bg-surface/80 py-1.5 pl-2 pr-3.5 text-xs font-medium text-foreground/80 sm:mb-6"
-            >
-              <img
-                src="/clock-it-icon.png"
-                alt="Repeat Alarm: Clock-It icon"
-                class="h-5 w-5 rounded-[5px] ring-1 ring-black/10"
-                width="20"
-                height="20"
-              />
-              <span>Repeat Alarm: Clock-It</span>
-              <span class="text-black/20">·</span>
-              <span class="text-muted-foreground">Android</span>
-            </div>
+	<main id="top">
+		<!-- Hero: Apple Mac mini minimalism + focus & clear action button -->
+		<section
+			id="clock-it"
+			class="relative scroll-mt-20 overflow-hidden pb-16 pt-10 sm:pb-28 sm:pt-16 lg:pt-20"
+		>
+			<div class="mx-auto max-w-6xl px-5 sm:px-8">
+				<div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-12">
+					<!-- Left: Crisp Typography & Single Clear Action Button -->
+					<div class="flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+						<div
+							class="mb-5 inline-flex items-center gap-2.5 rounded-full border border-black/[0.08] bg-surface/80 py-1.5 pl-2 pr-3.5 text-xs font-medium text-foreground/80 sm:mb-6"
+						>
+							<img
+								src="/clock-it-icon.png"
+								alt="Clock-It icon"
+								class="h-5 w-5 rounded-[5px] ring-1 ring-black/10"
+								width="20"
+								height="20"
+							/>
+							<span>Clock-It (Repeat Alarm Clock)</span>
+							<span class="text-black/20">·</span>
+							<span class="text-muted-foreground">Android</span>
+						</div>
 
-            <h1
-              class="max-w-xl text-[38px] font-bold tracking-[-0.04em] text-foreground sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.06] text-balance"
-            >
-              One setup.<br />Every alarm in between.
-            </h1>
+						<h1
+							class="max-w-xl text-[38px] font-bold tracking-[-0.04em] text-foreground sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.06] text-balance"
+						>
+							One setup.<br />Every alarm in between.
+						</h1>
 
-            <p
-              class="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl text-pretty"
-            >
-              Pick a start time, an end time, and an interval—then add optional wake-up missions or
-              weekly days. Clock-It schedules the entire repeating sequence in seconds so heavy
-              sleepers wake up without setting 30 alarms by hand.
-            </p>
+						<p
+							class="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-xl text-pretty"
+						>
+							Pick a start time, an end time, and a repeat interval, then add optional wake-up
+							missions or weekly days. Clock-It schedules the entire repeating sequence in seconds
+							so heavy sleepers wake up without setting 30 alarms by hand.
+						</p>
 
-            <!-- Clear Primary Action Button + Apple-style secondary text link -->
-            <div class="mt-8 flex w-full flex-col items-center gap-4 sm:mt-9 sm:w-auto sm:flex-row sm:gap-6">
-              <PlayStoreButton
-                campaign="clock_it_landing"
-                content="hero_cta"
-                fullWidthMobile={true}
-                className="max-w-[280px] sm:max-w-none"
-              />
+						<!-- Clear Primary Action Button + Apple-style secondary text link -->
+						<div class="mt-8 flex w-full flex-col items-center gap-4 sm:mt-9 sm:w-auto sm:flex-row sm:gap-6">
+							<PlayStoreButton
+								campaign="clock_it_landing"
+								content="hero_cta"
+								fullWidthMobile={true}
+								className="max-w-[280px] sm:max-w-none"
+							/>
 
-              <a
-                href="#how-it-works"
-                class="group inline-flex items-center gap-1 text-[15px] font-medium text-primary transition hover:text-primary-hover"
-              >
-                <span>See how it works</span>
-                <span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">›</span>
-              </a>
-            </div>
+							<a
+								href="#how-it-works"
+								class="group inline-flex items-center gap-1 text-[15px] font-medium text-primary transition hover:text-primary-hover"
+							>
+								<span>See how it works</span>
+								<span class="inline-block transition-transform group-hover:translate-x-0.5" aria-hidden="true">›</span>
+							</a>
+						</div>
 
-            <!-- Quiet trust specs -->
-            <div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground lg:justify-start">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                1K+ downloads
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                Wake-up missions
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                Free core · Optional Premium
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
-                Material 3 Expressive
-              </span>
-            </div>
-          </div>
+						<!-- Quiet trust specs -->
+						<div class="mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-muted-foreground lg:justify-start">
+							<span class="inline-flex items-center gap-1.5">
+								<span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+								1K+ downloads
+							</span>
+							<span class="inline-flex items-center gap-1.5">
+								<span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+								Wake-up missions
+							</span>
+							<span class="inline-flex items-center gap-1.5">
+								<span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+								Free core · Optional Premium
+							</span>
+							<span class="inline-flex items-center gap-1.5">
+								<span class="h-1.5 w-1.5 rounded-full bg-[#2553e8]"></span>
+								Search "Clock-It" on Google Play
+							</span>
+						</div>
+					</div>
 
           <!-- Right: Interactive Clock-It Android Phone -->
           <div class="lg:col-span-5">
@@ -240,7 +241,7 @@
       </div>
     </section>
 
-    <!-- Section 3: Apple Mac mini–style Minimal Bento Grid -->
+    <!-- Section 3: Minimal Bento Grid -->
     <section id="features" class="scroll-mt-20 bg-surface/65 py-16 sm:py-28">
       <div class="mx-auto max-w-6xl px-5 sm:px-8">
         <div class="mx-auto mb-12 max-w-2xl text-center sm:mb-14">
@@ -251,8 +252,8 @@
             Simple, loud, and built to wake you up.
           </h2>
           <p class="mt-4 text-base text-muted-foreground sm:text-lg">
-            Repeating intervals, weekly scheduling, and optional wake-up missions—in a clean
-            Material 3 Expressive interface.
+            Repeating intervals, weekly scheduling, and optional wake-up missions inside a clean
+            Material 3 interface.
           </p>
         </div>
 
@@ -267,8 +268,8 @@
                 A real alarm you can't swipe away and forget.
               </h3>
               <p class="mt-2.5 max-w-md text-[15px] leading-relaxed text-muted-foreground">
-                Full-screen ringing with optional force-loud volume and random ringtones—in both
-                light and dark themes—until you are actually awake.
+                Full-screen ringing with optional force-loud volume and random ringtones in both
+                light and dark themes until you are awake.
               </p>
             </div>
 
@@ -277,7 +278,7 @@
               <div class="w-[44%] max-w-[176px]">
                 <img
                   src="/screenshots/ringing-light.webp"
-                  alt="Repeat Alarm: Clock-It loud ringing screen in light mode"
+                  alt="Clock-It loud ringing screen in light mode"
                   width="760"
                   height="1606"
                   loading="lazy"
@@ -288,7 +289,7 @@
               <div class="w-[44%] max-w-[176px]">
                 <img
                   src="/screenshots/ringing-dark.webp"
-                  alt="Repeat Alarm: Clock-It loud ringing screen in dark mode"
+                  alt="Clock-It loud ringing screen in dark mode"
                   width="760"
                   height="1606"
                   loading="lazy"
@@ -318,7 +319,7 @@
               <div class="w-[176px] sm:w-[196px]">
                 <img
                   src="/screenshots/onboarding-better.webp"
-                  alt="Repeat Alarm: Clock-It Better way screen showing a single interval alarm toggle"
+                  alt="Clock-It Better way screen showing a single interval alarm toggle"
                   width="760"
                   height="1606"
                   loading="lazy"
@@ -365,10 +366,10 @@
 
             <div class="my-6">
               <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">
-                4 missions + interval backup.
+                Four missions plus interval backup.
               </h3>
               <p class="mt-2.5 text-sm leading-relaxed text-white/70">
-                Pair repeating alarms with active dismissal tasks so half-asleep swipes can't ruin
+                Pair repeating alarms with active dismissal tasks so half-asleep swipes cannot ruin
                 your morning.
               </p>
 
@@ -415,7 +416,7 @@
               Also building
             </p>
             <h2 class="text-3xl font-bold tracking-[-0.035em] text-foreground sm:text-4xl">
-              Systems engineering &amp; experiments.
+              Systems engineering and experiments.
             </h2>
           </div>
           <a
@@ -429,7 +430,7 @@
           </a>
         </div>
 
-        <!-- M:N Scheduler in Zig Card (minimal Apple/editorial finish) -->
+        <!-- M:N Scheduler in Zig Card -->
         <div class="apple-card rounded-[28px] bg-surface p-6 sm:p-10">
           <div class="grid items-center gap-8 lg:grid-cols-12">
             <div class="lg:col-span-8">
@@ -445,9 +446,9 @@
                 Go-style concurrency, built from scratch.
               </p>
               <p class="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-                An M:N threading runtime where M green threads are multiplexed across N OS threads.
-                Explores cooperative scheduling, work-stealing queues, and channel-based
-                communication—bringing ergonomic concurrency primitives to Zig.
+                An M:N threading runtime that multiplexes M green threads across N OS threads. It
+                implements cooperative scheduling, work-stealing queues, and channel communication in
+                Zig.
               </p>
 
               <div class="mt-6 flex flex-wrap gap-2">
@@ -489,7 +490,7 @@
       </div>
     </section>
 
-    <!-- Section 5: Minimal FAQ (great for visitors + Google search rich snippets) -->
+    <!-- Section 5: Minimal FAQ -->
     <section id="faq" class="scroll-mt-20 border-t border-border/80 py-16 sm:py-24">
       <div class="mx-auto max-w-3xl px-5 sm:px-8">
         <div class="mb-10 text-center">
@@ -509,10 +510,10 @@
         <div class="mb-10 flex flex-col justify-between gap-3 sm:mb-12 sm:flex-row sm:items-end">
           <div>
             <p class="mb-2.5 text-sm font-semibold tracking-tight text-primary">
-              Guides &amp; free tools
+              Guides and free tools
             </p>
             <h2 class="text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl">
-              Plan your wake-up window &amp; compare alternatives.
+              Plan your wake-up window and compare alternatives.
             </h2>
           </div>
           <a
@@ -558,9 +559,8 @@
           Hi, I'm Monish.
         </h2>
         <p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-xl">
-          Interested in building cool, useful software—from low-level concurrency runtimes in Zig to
-          minimal Android apps that solve real everyday annoyances. I built Clock-It because setting
-          30 morning alarms manually is ridiculous.
+          I build concurrency runtimes in Zig and focused Android apps that solve everyday
+          annoyances. I built Clock-It because setting 30 morning alarms by hand is tedious.
         </p>
 
         <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -587,7 +587,7 @@
       </div>
     </section>
 
-    <!-- Section 7: Final Minimal Apple-style Closing CTA -->
+    <!-- Section 7: Closing CTA -->
     <section class="pb-20 pt-4 sm:pb-24 sm:pt-6">
       <div class="mx-auto max-w-5xl px-5 sm:px-8">
         <div
@@ -595,7 +595,7 @@
         >
           <img
             src="/clock-it-icon.png"
-            alt="Repeat Alarm: Clock-It"
+            alt="Clock-It"
             class="mb-6 h-16 w-16 rounded-[16px] shadow-[0_16px_36px_-12px_rgba(17,17,20,0.3)] ring-1 ring-black/10 sm:h-20 sm:w-20 sm:rounded-[20px]"
             width="80"
             height="80"
@@ -604,14 +604,18 @@
             Set once. Wake up on time.
           </h2>
           <p class="mt-4 max-w-md text-base text-muted-foreground sm:text-lg">
-            Download Repeat Alarm: Clock-It on Android—start free with repeating interval alarms,
-            weekly schedules, and optional wake-up missions.
+            Download Clock-It on Android. Start free with repeating interval alarms, weekly
+            schedules, and optional wake-up missions.
           </p>
           <PlayStoreButton
             campaign="clock_it_landing"
             content="closing_cta"
             className="mt-8"
           />
+          <p class="mt-4 text-xs text-muted-foreground">
+            Search <strong class="font-semibold text-foreground">Clock-It</strong> (Repeat Alarm
+            Clock: Clock-It) on Google Play.
+          </p>
         </div>
       </div>
     </section>

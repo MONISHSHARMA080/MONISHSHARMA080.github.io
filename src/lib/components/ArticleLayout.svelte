@@ -178,13 +178,13 @@
 			</div>
 
 			<!-- Closing CTA Card -->
-			<section class="mt-14 sm:mt-16" aria-label="Download Repeat Alarm: Clock-It">
+			<section class="mt-14 sm:mt-16" aria-label="Download Clock-It on Google Play">
 				<div
 					class="flex flex-col items-center rounded-[28px] bg-surface px-5 py-9 text-center sm:rounded-[32px] sm:px-10 sm:py-14"
 				>
 					<img
 						src="/clock-it-icon.png"
-						alt="Repeat Alarm: Clock-It"
+						alt="Clock-It icon"
 						class="mb-5 h-14 w-14 rounded-[14px] shadow-[0_14px_30px_-10px_rgba(17,17,20,0.28)] ring-1 ring-black/10 sm:h-16 sm:w-16 sm:rounded-[16px]"
 						width="64"
 						height="64"
@@ -193,9 +193,9 @@
 						One setup. Every alarm in between.
 					</h2>
 					<p class="mt-3 max-w-lg text-sm leading-relaxed text-muted-foreground sm:text-base">
-						Schedule repeating interval sequences in seconds on Android—with optional wake-up
-						missions (Math, Shake, Item Hunt, Push-ups) and clean Material 3 light &amp; dark
-						themes.
+						Schedule repeating interval alarms in seconds on Android with Clock-It. Core repeating
+						series are free, with optional math, phone shake, Item Hunt, and push-up wake-up
+						missions.
 					</p>
 					<div class="mt-7 flex w-full flex-col items-center justify-center gap-4 sm:w-auto sm:flex-row">
 						<PlayStoreButton
@@ -211,6 +211,10 @@
 							<span aria-hidden="true">›</span>
 						</a>
 					</div>
+					<p class="mt-4 text-xs text-muted-foreground">
+						Search <strong class="font-semibold text-foreground">Clock-It</strong> (Repeat Alarm
+						Clock: Clock-It) on Google Play.
+					</p>
 				</div>
 			</section>
 

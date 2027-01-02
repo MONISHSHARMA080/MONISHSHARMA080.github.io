@@ -5,6 +5,7 @@
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
 	import {
 		LAST_UPDATED,
+		SITE_NAME,
 		SITE_URL,
 		articleSchema,
 		clockItSoftwareSchema,
@@ -15,53 +16,53 @@
 	const PATH = '/guides/pomodoro-and-study-interval-alarm-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_pomodoro_study_alarm_guide';
-	const TITLE = 'Pomodoro & Study Block Interval Alarm Setup for Android';
+	const TITLE = 'Pomodoro and study block interval alarm setup for Android';
 	const DESCRIPTION =
-		'Set automatic 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android—without resetting a timer every round.';
+		'Set automatic 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer every round.';
 
 	const studyTemplates = [
 		{
 			name: 'Classic 25-minute Pomodoro sprints',
-			setup: '9:00 AM → 12:00 PM · every 25 min (8 alarms)',
-			message: 'Pomodoro check-in: 5 min break',
-			why: 'Keeps a 3-hour study block moving on rails without picking up your phone and getting pulled into notifications.'
+			setup: '9:00 AM to 12:00 PM, every 25 minutes (8 alarms)',
+			message: 'Pomodoro check-in: 5 minute break',
+			why: 'Keeps a 3-hour study block moving without picking up your phone and getting pulled into notifications.'
 		},
 		{
-			name: '50/10 university lecture & deep-work blocks',
-			setup: '2:00 PM → 6:00 PM · every 60 min (5 alarms)',
-			message: '50 min done — stretch & reset',
-			why: 'Ideal for coding, writing, or problem sets where 25 minutes feels too short and breaks flow.'
+			name: '50/10 university lecture and deep-work blocks',
+			setup: '2:00 PM to 6:00 PM, every 60 minutes (5 alarms)',
+			message: '50 minutes done, stretch and reset',
+			why: 'Works well for coding, writing, or problem sets where 25 minutes breaks focus too early.'
 		},
 		{
 			name: '20-minute exam revision rotation',
-			setup: '6:00 PM → 9:00 PM · every 20 min (10 alarms)',
-			message: 'Switch topic / active recall',
-			why: 'Prevents spending two hours stuck on a single chapter by nudging you to rotate flashcards or past-paper sections.'
+			setup: '6:00 PM to 9:00 PM, every 20 minutes (10 alarms)',
+			message: 'Switch topic or active recall',
+			why: 'Prevents spending two hours stuck on one chapter by prompting you to rotate flashcards or past-paper sections.'
 		},
 		{
-			name: 'ADHD task-initiation & time-blindness anchors',
-			setup: '10:00 AM → 1:00 PM · every 15 min (13 alarms)',
+			name: 'ADHD task-initiation and time-blindness anchors',
+			setup: '10:00 AM to 1:00 PM, every 15 minutes (13 alarms)',
 			message: 'Still on target task?',
-			why: 'Short, audible checkpoints catch hyperfocus drift or procrastination early before an entire afternoon disappears.'
+			why: 'Short audible checkpoints catch hyperfocus drift or procrastination before an afternoon slips away.'
 		}
 	];
 
 	const faqs = [
 		{
 			q: 'Why use an interval alarm instead of a regular Pomodoro timer app on Android?',
-			a: 'Standard Pomodoro timer apps expect you to unlock your phone and manually start the next session—which often turns a 5-minute break into 25 minutes of scrolling. A bounded interval alarm in Repeat Alarm Clock: Clock-It schedules every sprint check-in across your entire 2- or 3-hour study block automatically.'
+			a: 'Standard Pomodoro timer apps expect you to unlock your phone and start the next session by hand, which often turns a 5-minute break into 25 minutes of scrolling. A bounded interval alarm in Clock-It schedules every sprint check-in across your entire 2-hour or 3-hour study block automatically.'
 		},
 		{
 			q: 'How do I set an alarm every 25 minutes for 3 hours on Android?',
-			a: 'Open Repeat Alarm Clock: Clock-It, set your start time (for example, 9:00 AM), end time (12:00 PM), and repeat interval (25 minutes), then add a label like "Pomodoro break". Clock-It generates all 8 alarms under a single toggle switch.'
+			a: 'Open Clock-It (Repeat Alarm Clock: Clock-It), set your start time (for example, 9:00 AM), end time (12:00 PM), and repeat interval (25 minutes), then add a label like "Pomodoro break". Clock-It generates all 8 alarms under one toggle switch.'
 		},
 		{
 			q: 'Will my study interval alarms keep ringing at night after I finish?',
-			a: 'No. Because every sequence in Clock-It has an explicit end time, your study alarms stop automatically once your study block ends—so you never get woken up overnight.'
+			a: 'No. Because every sequence in Clock-It has an explicit end time, your study alarms stop automatically once your study block ends.'
 		},
 		{
 			q: 'Can I reuse my weekday study schedule without setting it up every day?',
-			a: 'Yes. You can toggle an existing study block card back on with one tap, or use weekly day-of-week scheduling in Clock-It Premium (available monthly, yearly, or as a one-time lifetime unlock) to repeat your study blocks automatically on Mon–Fri.'
+			a: 'Yes. Toggle an existing study block card back on with one tap, or use weekly day-of-week scheduling in Clock-It Premium (monthly, yearly, or a one-time lifetime unlock) to repeat your study blocks on Monday through Friday.'
 		}
 	];
 
@@ -72,30 +73,30 @@
 				headline: TITLE,
 				description: DESCRIPTION,
 				canonical: CANONICAL,
-				datePublished: LAST_UPDATED,
+				datePublished: '2026-12-29',
 				dateModified: LAST_UPDATED
 			}),
 			howToSchema({
 				name: 'How to set up a Pomodoro and study interval alarm block on Android',
 				description:
-					'Schedule a full 2- to 4-hour Pomodoro or exam revision block on Android with one bounded interval alarm sequence.',
+					'Schedule a full 2-hour to 4-hour Pomodoro or exam revision block on Android with one bounded interval alarm sequence.',
 				totalTime: 'PT1M',
 				steps: [
 					{
 						name: 'Pick your study block start and end times',
-						text: 'Open Repeat Alarm Clock: Clock-It and set your study window—such as 9:00 AM to 12:00 PM—so alarms automatically stop when your session ends.'
+						text: 'Open Clock-It and set your study window, such as 9:00 AM to 12:00 PM, so alarms stop automatically when your session ends.'
 					},
 					{
 						name: 'Choose your sprint interval',
-						text: 'Select 25 minutes for classic Pomodoro sprints, 20 minutes for fast exam topic rotation, or 50–60 minutes for deep-work blocks.'
+						text: 'Select 25 minutes for Pomodoro sprints, 20 minutes for exam topic rotation, or 50 to 60 minutes for deep-work blocks.'
 					},
 					{
 						name: 'Add a clear custom label message',
-						text: 'Enter a short prompt such as "5 min break — stand up & drink water" so you immediately know what to do when the alarm rings.'
+						text: 'Enter a short prompt such as "5 minute break, stand up and drink water" so you know what to do when the alarm rings.'
 					},
 					{
 						name: 'Save and keep your phone face-down',
-						text: 'Review the generated ring times and tap Save. Your full study block now runs behind one toggle with zero manual timer resets.'
+						text: 'Review the generated ring times and tap Save. Your study block now runs behind one toggle with no manual timer resets.'
 					}
 				]
 			}),
@@ -108,7 +109,7 @@
 					{
 						'@type': 'ListItem',
 						position: 3,
-						name: 'Pomodoro & Study Interval Alarm',
+						name: 'Pomodoro and study interval alarm',
 						item: CANONICAL
 					}
 				]
@@ -134,7 +135,7 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Repeat Alarm Clock: Clock-It" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
@@ -142,7 +143,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="Pomodoro and study block interval alarm setup on Android with Repeat Alarm Clock: Clock-It"
+		content="Pomodoro and study block interval alarm setup on Android with Clock-It"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
@@ -153,9 +154,9 @@
 
 <ArticleLayout
 	currentPath={PATH}
-	category="Guide · Study & Focus"
-	title="Pomodoro &amp; study block interval alarms on Android"
-	subtitle="Stop unlocking your phone every 25 minutes to restart a timer. Schedule an entire 2- or 3-hour study block in one setup—and keep your phone face-down while you focus."
+	category="Guide · Study and focus"
+	title="Pomodoro and study block interval alarms on Android"
+	subtitle="Stop unlocking your phone every 25 minutes to restart a timer. Schedule an entire 2-hour or 3-hour study block in one setup and keep your phone face-down while you focus."
 	utmCampaign={UTM_CAMPAIGN}
 	updatedIso={LAST_UPDATED}
 	relatedHrefs={[
@@ -165,15 +166,15 @@
 		'/tools/interval-alarm-calculator'
 	]}
 >
-	<!-- Quick answer -->
+	<!-- Direct answer -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
-		<p class="text-xs font-semibold uppercase tracking-wider text-primary">Quick setup</p>
+		<p class="text-xs font-semibold uppercase tracking-wider text-primary">Direct answer</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			To run a hands-free Pomodoro or exam revision block on Android, set a{' '}
-			<strong>start time</strong> (e.g., 9:00 AM), an <strong>end time</strong> (e.g., 12:00 PM),
-			and a <strong>repeat interval</strong> (20, 25, or 50 minutes) in{' '}
-			<strong>Repeat Alarm Clock: Clock-It</strong>. Every checkpoint in your study block is
-			scheduled under one toggle and stops automatically when your block ends.
+			To run a hands-free Pomodoro or exam revision block on Android, set a start time (such as
+			9:00 AM), an end time (such as 12:00 PM), and a repeat interval (20, 25, or 50 minutes) in{' '}
+			<strong>Clock-It</strong> (listed on Google Play as Repeat Alarm Clock: Clock-It). Every
+			checkpoint in your study block sits under one toggle and stops automatically when your block
+			ends.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
 			<PlayStoreButton
@@ -194,11 +195,11 @@
 	<!-- Proven study block templates -->
 	<section class="space-y-4">
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
-			4 ready-to-use study &amp; deep-work alarm templates
+			Four ready-to-use study and deep-work alarm templates
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			Pick the spacing that matches your subject—tighter intervals for active recall and ADHD
-			anchoring, or longer intervals for coding and essay writing.
+			Pick the spacing that matches your subject. Use shorter intervals for active recall and ADHD
+			anchoring, or longer intervals for coding and writing.
 		</p>
 		<div class="grid gap-4 sm:grid-cols-2">
 			{#each studyTemplates as item}
@@ -222,7 +223,7 @@
 			Preview your Pomodoro or exam study schedule
 		</h2>
 		<p class="text-[15px] leading-relaxed text-muted-foreground sm:text-base">
-			Adjust your start time, end time, and sprint length below to see every exact ring time before
+			Adjust your start time, end time, and sprint length below to see every ring time before
 			creating the sequence on Android.
 		</p>
 		<IntervalCalculator utmCampaign={UTM_CAMPAIGN} compact={true} />
@@ -237,28 +238,28 @@
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">No "just checking one notification"</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Because the next sprint alarm is already scheduled, you never have to unlock your phone to
-					press Start again.
+					Because the next sprint alarm is already scheduled, you never unlock your phone to press
+					Start again.
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">Hard stop at bedtime</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					An explicit end time ensures your daytime study or{' '}
+					An explicit end time stops your daytime study or{' '}
 					<a
 						href="/guides/hourly-reminder-alarm-android"
 						class="font-medium text-primary hover:underline"
 					>
 						hourly hydration alarms
 					</a>{' '}
-					never ring overnight.
+					before bedtime.
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/80 p-5">
 				<h3 class="text-base font-bold text-foreground">Works through Android Doze</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Real Android exact alarms ring reliably when your screen is off—unlike lightweight timer
-					notifications. See our{' '}
+					Android exact alarms ring on time when your screen is off, unlike lightweight timer
+					notifications. Read our{' '}
 					<a
 						href="/guides/android-alarm-not-ringing-fix"
 						class="font-medium text-primary hover:underline"

@@ -2,14 +2,14 @@
 	import SiteHeader from '$lib/components/SiteHeader.svelte';
 	import SiteFooter from '$lib/components/SiteFooter.svelte';
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
-	import { LAST_UPDATED, SEO_PAGES, SITE_URL, jsonLdScript } from '$lib/seo';
+	import { LAST_UPDATED, SEO_PAGES, SITE_NAME, SITE_URL, jsonLdScript } from '$lib/seo';
 
 	const PATH = '/guides';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_guides_hub';
-	const TITLE = 'Guides, Comparisons & Tools — Repeat Alarm: Clock-It';
+	const TITLE = 'Guides, comparisons, and tools for Clock-It on Android';
 	const DESCRIPTION =
-		'Practical Android alarm guides, honest comparisons with Alarmy, Google Clock, and Sleep as Android, plus free interval and sleep-cycle calculators.';
+		'Practical Android alarm guides, comparisons with Alarmy, Google Clock, Sleep as Android, and I Can\'t Wake Up!, plus free interval and sleep-cycle calculators.';
 
 	const comparisons = SEO_PAGES.filter((p) => p.category === 'Comparison');
 	const guides = SEO_PAGES.filter((p) => p.category === 'Guide');
@@ -48,7 +48,7 @@
 	<link rel="alternate" type="text/markdown" href={`${SITE_URL}${PATH}.md`} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Repeat Alarm: Clock-It" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />

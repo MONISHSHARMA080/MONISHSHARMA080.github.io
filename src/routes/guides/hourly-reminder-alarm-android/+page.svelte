@@ -5,6 +5,7 @@
 	import PlayStoreButton from '$lib/components/PlayStoreButton.svelte';
 	import {
 		LAST_UPDATED,
+		SITE_NAME,
 		SITE_URL,
 		articleSchema,
 		clockItSoftwareSchema,
@@ -15,53 +16,53 @@
 	const PATH = '/guides/hourly-reminder-alarm-android';
 	const CANONICAL = `${SITE_URL}${PATH}`;
 	const UTM_CAMPAIGN = 'seo_hourly_reminder_guide';
-	const TITLE = 'Hourly Reminder & Interval Alarm Setup for Android';
+	const TITLE = 'Hourly reminder and interval alarm setup for Android';
 	const DESCRIPTION =
-		'Set an Android alarm every hour, 25 min, or 4 hours for water, Pomodoro study, eye drops, or meds—only during daytime hours, without waking you at night.';
+		'Set an Android alarm every hour, 25 minutes, or 4 hours for water, Pomodoro study, eye drops, or meds during daytime hours without waking you at night.';
 
 	const templates = [
 		{
-			name: 'Hourly hydration & posture cues',
-			setup: '8:00 AM → 8:00 PM · every 60 min (13 alarms)',
-			message: 'Drink water & stretch',
-			why: 'Rings on the hour during work and stops automatically in the evening so your sleep is never interrupted.'
+			name: 'Hourly hydration and posture cues',
+			setup: '8:00 AM to 8:00 PM, every 60 minutes (13 alarms)',
+			message: 'Drink water and stretch',
+			why: 'Rings on the hour during work and stops in the evening so your sleep is never interrupted.'
 		},
 		{
-			name: 'Pomodoro study & deep-work sprints',
-			setup: '9:00 AM → 12:00 PM · every 25 min (8 alarms)',
+			name: 'Pomodoro study and deep-work sprints',
+			setup: '9:00 AM to 12:00 PM, every 25 minutes (8 alarms)',
 			message: 'Sprint check-in',
-			why: 'Runs an entire 3-hour study block automatically—no need to open your phone and restart a timer every round.'
+			why: 'Runs an entire 3-hour study block automatically with no need to unlock your phone and restart a timer every round.'
 		},
 		{
-			name: 'Timed medication doses & eye drops',
-			setup: '8:00 AM → 8:00 PM · every 240 min (4 alarms)',
+			name: 'Timed medication doses and eye drops',
+			setup: '8:00 AM to 8:00 PM, every 240 minutes (4 alarms)',
 			message: 'Take scheduled dose',
-			why: 'Locks in exact 4-hour spacing with an unmistakable alarm ring instead of a quiet banner you miss.'
+			why: 'Locks in exact 4-hour spacing with a full-screen alarm ring instead of a quiet banner you miss.'
 		},
 		{
 			name: 'ADHD time-blindness anchors',
-			setup: '9:00 AM → 5:00 PM · every 30 min (17 alarms)',
+			setup: '9:00 AM to 5:00 PM, every 30 minutes (17 alarms)',
 			message: 'Check current task',
-			why: 'Gentle half-hour time checkpoints make passing time tangible without filling your Clock app with 17 toggles.'
+			why: 'Half-hour checkpoints make passing time audible without filling your Clock app with 17 toggles.'
 		}
 	];
 
 	const faqs = [
 		{
 			q: 'How do I set an alarm to go off every hour on Android without ringing at night?',
-			a: 'Use a bounded interval alarm in Repeat Alarm: Clock-It. Set your start time to 8:00 AM, your end time to 8:00 PM, and your interval to 60 minutes. Clock-It rings every hour during that daytime window and automatically stops after 8:00 PM.'
+			a: 'Use a bounded interval alarm in Clock-It (Repeat Alarm Clock: Clock-It). Set your start time to 8:00 AM, your end time to 8:00 PM, and your interval to 60 minutes. Clock-It rings every hour during that daytime window and stops after 8:00 PM.'
 		},
 		{
 			q: 'Why use an interval alarm app instead of standard Android reminder notifications?',
-			a: 'Regular reminder notifications make a brief chime and quietly sit in your notification shade—easy to miss during deep work or with ADHD. An interval alarm plays a real full-screen alarm ring with your custom label message until you stop it.'
+			a: 'Regular reminder notifications make a brief chime and sit in your notification shade, where they are easy to miss during work or with ADHD. An interval alarm plays a full-screen alarm ring with your custom label message until you stop it.'
 		},
 		{
 			q: 'Can I turn off my hourly alarms quickly on weekends or days off?',
 			a: 'Yes. Clock-It groups the entire hourly sequence into one card on the home screen with a single toggle switch, so turning off all 13 hourly alarms takes one tap.'
 		},
 		{
-			q: 'Is Repeat Alarm: Clock-It free to use for daily hourly reminders?',
-			a: 'Core repeating alarm series are free to create and use on Android. Optional Clock-It Premium (available monthly, yearly, or as a one-time lifetime unlock) adds weekly repeat schedules, custom alarm sounds, extra wake-up missions, and power-user controls.'
+			q: 'Is Clock-It free to use for daily hourly reminders?',
+			a: 'Core repeating alarm series are free to create and use on Android. Optional Clock-It Premium (monthly, yearly, or a one-time lifetime unlock) adds weekly repeat schedules, custom alarm sounds, and extra wake-up missions.'
 		}
 	];
 
@@ -82,16 +83,16 @@
 				totalTime: 'PT1M',
 				steps: [
 					{
-						name: 'Open Repeat Alarm: Clock-It and create a new series',
-						text: 'Tap the create button to configure a single bounded alarm window instead of adding 12+ separate alarms.'
+						name: 'Open Clock-It and create a new series',
+						text: 'Tap the create button to configure a single bounded alarm window instead of adding 12 separate alarms.'
 					},
 					{
 						name: 'Set your daytime start and end times',
-						text: 'Pick your active hours—such as 8:00 AM to 8:00 PM—so alarms automatically stop before bedtime.'
+						text: 'Pick your active hours, such as 8:00 AM to 8:00 PM, so alarms stop before bedtime.'
 					},
 					{
 						name: 'Choose your repeat interval and label message',
-						text: 'Select 60 minutes for hourly hydration, 25 minutes for Pomodoro study sprints, or 240 minutes for 4-hour medication spacing, and add a clear on-screen label.'
+						text: 'Select 60 minutes for hourly hydration, 25 minutes for Pomodoro study sprints, or 240 minutes for 4-hour medication spacing, and add an on-screen label.'
 					},
 					{
 						name: 'Confirm and toggle the whole day in one tap',
@@ -108,7 +109,7 @@
 					{
 						'@type': 'ListItem',
 						position: 3,
-						name: 'Hourly Reminder Alarm on Android',
+						name: 'Hourly reminder alarm on Android',
 						item: CANONICAL
 					}
 				]
@@ -134,7 +135,7 @@
 	<link rel="canonical" href={CANONICAL} />
 	<meta property="og:type" content="article" />
 	<meta property="og:url" content={CANONICAL} />
-	<meta property="og:site_name" content="Monish Sharma" />
+	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />
 	<meta property="og:description" content={DESCRIPTION} />
 	<meta property="og:image" content={`${SITE_URL}/og-card.png`} />
@@ -142,7 +143,7 @@
 	<meta property="og:image:height" content="630" />
 	<meta
 		property="og:image:alt"
-		content="Hourly reminder and interval alarm setup on Android with Repeat Alarm: Clock-It"
+		content="Hourly reminder and interval alarm setup on Android with Clock-It"
 	/>
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={TITLE} />
@@ -153,33 +154,32 @@
 
 <ArticleLayout
 	currentPath={PATH}
-	category="Guide · Daily Routines"
-	title="How to set an hourly reminder alarm on Android (without ringing overnight)"
-	subtitle="Whether you want hourly water reminders, 25-minute study sprints, eye drops, ADHD time anchors, or spaced medication alerts, bounded interval alarms beat silent notifications."
+	category="Guide · Daily routines"
+	title="How to set an hourly reminder alarm on Android without ringing overnight"
+	subtitle="Bounded interval alarms beat silent notifications for hourly water reminders, 25-minute study sprints, eye drops, ADHD time anchors, and spaced medication alerts."
 	utmCampaign={UTM_CAMPAIGN}
 	updatedIso={LAST_UPDATED}
 	relatedHrefs={[
+		'/guides/medication-reminder-alarm-android',
+		'/guides/pomodoro-and-study-interval-alarm-android',
 		'/guides/set-multiple-alarms-android',
-		'/guides/alternate-day-and-recurring-alarm-android',
-		'/tools/interval-alarm-calculator',
-		'/guides/alarm-for-heavy-sleepers-android'
+		'/tools/interval-alarm-calculator'
 	]}
 >
-	<!-- TL;DR -->
+	<!-- Direct answer -->
 	<section class="rounded-[24px] border border-[#c2d2ff] bg-[#f8f8fe] p-6 sm:p-8">
-		<p class="text-xs font-semibold uppercase tracking-wider text-primary">Why bounded intervals work</p>
+		<p class="text-xs font-semibold uppercase tracking-wider text-primary">Direct answer</p>
 		<p class="mt-2 text-base leading-relaxed text-foreground sm:text-lg">
-			Stock Android Clock makes you create 13 separate alarms by hand to ring every hour from 8 AM
-			to 8 PM—and standard notification reminders get swiped away unread. With{' '}
-			<strong>Repeat Alarm: Clock-It</strong>, you pick a <strong>start time</strong>,{' '}
-			<strong>end time</strong>, <strong>interval</strong>, and <strong>label message</strong> once,
-			and manage the whole day with a single toggle. Need to schedule every-other-day routines too?
-			Check our{' '}
+			Stock Android Clock makes you create 13 separate alarms by hand to ring every hour from 8:00
+			AM to 8:00 PM, and standard reminder notifications get swiped away unread. In{' '}
+			<strong>Clock-It</strong> (listed on Google Play as Repeat Alarm Clock: Clock-It), pick a
+			start time, an end time, a repeat interval, and a label message once, then manage the whole
+			day with one toggle. For spaced medicine schedules, see our{' '}
 			<a
-				href="/guides/alternate-day-and-recurring-alarm-android"
+				href="/guides/medication-reminder-alarm-android"
 				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 			>
-				alternate-day &amp; recurring alarm guide
+				medication reminder alarm guide
 			</a>.
 		</p>
 		<div class="mt-5 flex flex-col items-center gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
@@ -201,7 +201,7 @@
 	<!-- Ready-to-use daytime templates -->
 	<section id="templates" class="scroll-mt-24 space-y-4">
 		<h2 class="text-2xl font-bold tracking-[-0.025em] text-foreground sm:text-3xl">
-			4 ready-to-use repeating schedules
+			Four ready-to-use repeating schedules
 		</h2>
 		<div class="grid gap-4 sm:grid-cols-2">
 			{#each templates as item}
@@ -212,7 +212,7 @@
 						<p class="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.why}</p>
 					</div>
 					<p class="mt-4 inline-flex w-fit items-center rounded-full bg-surface px-3 py-1 text-xs font-medium text-foreground/80">
-						Label: “{item.message}”
+						Label: "{item.message}"
 					</p>
 				</div>
 			{/each}
@@ -225,33 +225,33 @@
 	<!-- Why alarms beat silent notifications -->
 	<section class="rounded-[24px] border border-border bg-white p-6 sm:p-8">
 		<h2 class="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-			Interval alarms vs. calendar or to-do notifications
+			Interval alarms vs calendar or to-do notifications
 		</h2>
 		<div class="mt-4 grid gap-4 sm:grid-cols-2">
 			<div class="rounded-2xl bg-[#f8f8fe] p-5 ring-1 ring-[#c2d2ff]/70">
 				<h3 class="text-base font-bold text-foreground">Repeating alarms (Clock-It)</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
 					Bypasses silent notification clutter with a real alarm ring, displays your custom action
-					message on screen, and collapses 10–20 daily reminders behind one home-screen toggle.
+					message on screen, and puts 10 to 20 daily reminders behind one home-screen toggle.
 				</p>
 			</div>
 			<div class="rounded-2xl bg-surface/75 p-5">
 				<h3 class="text-base font-bold text-foreground">Standard reminder banners</h3>
 				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Best for low-urgency calendar events, but easy to overlook when your phone is face-down,
-					in Do Not Disturb, or buried in a busy notification tray.
+					Fine for low-urgency calendar events, but easy to miss when your phone is face-down, in Do
+					Not Disturb, or buried in a busy notification tray.
 				</p>
 			</div>
 		</div>
 		<p class="mt-4 text-sm leading-relaxed text-muted-foreground">
-			Want to compare stock Clock vs. interval apps for morning wake-ups too? Read our{' '}
+			Need every-other-day schedules too? Read our{' '}
 			<a
-				href="/guides/set-multiple-alarms-android"
+				href="/guides/alternate-day-and-recurring-alarm-android"
 				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"
 			>
-				guide to setting multiple &amp; recurring alarms on Android
+				alternate-day and recurring alarm guide
 			</a>{' '}
-			or test custom daytime windows in the standalone{' '}
+			or test custom daytime windows in the{' '}
 			<a
 				href="/tools/interval-alarm-calculator"
 				class="font-medium text-primary underline decoration-primary/30 underline-offset-2 hover:text-primary-hover"

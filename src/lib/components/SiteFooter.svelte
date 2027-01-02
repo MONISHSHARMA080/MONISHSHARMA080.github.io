@@ -9,31 +9,38 @@
 	let { utmCampaign = 'clock_it_landing' }: Props = $props();
 
 	const topGuides = [
-		{ label: 'Set Multiple & Recurring Alarms', href: '/guides/set-multiple-alarms-android' },
+		{ label: 'Set multiple and recurring alarms', href: '/guides/set-multiple-alarms-android' },
+		{ label: 'Loud alarm on silent mode', href: '/guides/loud-alarm-app-android-silent-mode' },
+		{ label: 'Medication reminder alarms', href: '/guides/medication-reminder-alarm-android' },
 		{
-			label: 'Alternate Day & Recurring Alarms',
+			label: 'Alternate day and recurring alarms',
 			href: '/guides/alternate-day-and-recurring-alarm-android'
 		},
-		{ label: 'Wake-Up Mission Alarms', href: '/guides/wake-up-mission-alarm-android' },
-		{ label: 'Alarm Not Ringing Fix', href: '/guides/android-alarm-not-ringing-fix' },
-		{ label: 'Heavy Sleepers & ADHD Setup', href: '/guides/alarm-for-heavy-sleepers-android' },
-		{ label: 'Hourly Reminder Alarm', href: '/guides/hourly-reminder-alarm-android' },
-		{ label: 'Pomodoro & Study Alarms', href: '/guides/pomodoro-and-study-interval-alarm-android' }
+		{ label: 'Wake-up mission alarms', href: '/guides/wake-up-mission-alarm-android' },
+		{ label: 'Alarm not ringing fix', href: '/guides/android-alarm-not-ringing-fix' },
+		{ label: 'Heavy sleepers and ADHD setup', href: '/guides/alarm-for-heavy-sleepers-android' },
+		{ label: 'Hourly reminder alarm', href: '/guides/hourly-reminder-alarm-android' },
+		{ label: 'Pomodoro and study alarms', href: '/guides/pomodoro-and-study-interval-alarm-android' }
 	] as const;
 
 	const comparisons = [
-		{ label: 'Alarmy Alternative', href: '/alternatives/alarmy' },
-		{ label: 'vs Google & Samsung Clock', href: '/alternatives/google-clock-and-samsung-clock' },
-		{ label: 'Repeat Alarm Alternative', href: '/alternatives/repeat-alarm' },
-		{ label: 'Sleep as Android Alternative', href: '/alternatives/sleep-as-android' },
-		{ label: 'vs Xtreme & AMdroid', href: '/alternatives/alarm-clock-xtreme-and-amdroid' },
-		{ label: 'All Guides & Comparisons', href: '/guides' }
+		{ label: 'Best free Android alarm apps', href: '/alternatives/free-alarm-clock-apps-android' },
+		{ label: 'Free Alarmy alternative', href: '/alternatives/alarmy' },
+		{
+			label: 'vs I Can\'t Wake Up! and Challenges',
+			href: '/alternatives/i-cant-wake-up-and-challenges-alarm'
+		},
+		{ label: 'vs Google and Samsung Clock', href: '/alternatives/google-clock-and-samsung-clock' },
+		{ label: 'Repeat Alarm alternative', href: '/alternatives/repeat-alarm' },
+		{ label: 'Sleep as Android alternative', href: '/alternatives/sleep-as-android' },
+		{ label: 'vs Xtreme and AMdroid', href: '/alternatives/alarm-clock-xtreme-and-amdroid' },
+		{ label: 'All guides and comparisons', href: '/guides' }
 	] as const;
 
 	const freeTools = [
-		{ label: 'Interval Alarm Calculator', href: '/tools/interval-alarm-calculator' },
-		{ label: 'Sleep Cycle Calculator', href: '/tools/wake-up-sleep-cycle-calculator' },
-		{ label: 'Privacy Policy', href: '/multipleAlarmPrivacyPolicy' }
+		{ label: 'Interval alarm calculator', href: '/tools/interval-alarm-calculator' },
+		{ label: 'Sleep cycle calculator', href: '/tools/wake-up-sleep-cycle-calculator' },
+		{ label: 'Privacy policy', href: '/multipleAlarmPrivacyPolicy' }
 	] as const;
 </script>
 
