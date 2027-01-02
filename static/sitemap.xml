@@ -1,10 +1,34 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://monishsharma080.github.io/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
   </url>
   <url>
     <loc>https://monishsharma080.github.io/guides</loc>
@@ -23,6 +47,30 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
   </url>
   <url>
     <loc>https://monishsharma080.github.io/alternatives/i-cant-wake-up-and-challenges-alarm</loc>
@@ -119,5 +167,485 @@
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/es-mx</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/es-mx/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/es</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/es/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/de</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/de/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/fr</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/fr/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/it</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/it/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/pt</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/pt/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/nl</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/nl/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/pl</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/" />
+  </url>
+  <url>
+    <loc>https://monishsharma080.github.io/pl/alarmy</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://monishsharma080.github.io/alternatives/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-MX" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-419" href="https://monishsharma080.github.io/es-mx/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://monishsharma080.github.io/es/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-AT" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://monishsharma080.github.io/de/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-BE" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="fr-CH" href="https://monishsharma080.github.io/fr/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="it-IT" href="https://monishsharma080.github.io/it/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://monishsharma080.github.io/pt/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-NL" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="nl-BE" href="https://monishsharma080.github.io/nl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="pl-PL" href="https://monishsharma080.github.io/pl/alarmy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://monishsharma080.github.io/alternatives/alarmy" />
   </url>
 </urlset>

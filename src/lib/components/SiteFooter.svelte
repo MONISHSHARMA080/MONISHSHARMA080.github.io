@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { trackPlayStoreClick } from '$lib/analytics';
+	import { LOCALE_LIST } from '$lib/i18n';
 	import { APP_NAME, AUTHOR_NAME, GITHUB_PROFILE_URL, playStoreUrl } from '$lib/seo';
 
 	interface Props {
@@ -130,8 +131,27 @@
 			</div>
 		</div>
 
+		<!-- Crawlable Languages row -->
+		<div class="mt-10 border-t border-border/70 pt-6">
+			<p class="text-[11px] font-semibold uppercase tracking-wider text-foreground">Languages</p>
+			<div class="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+				<a href="/" hreflang="en" class="inline-block py-1 transition hover:text-foreground">
+					English
+				</a>
+				{#each LOCALE_LIST as locale}
+					<a
+						href={`/${locale.slug}`}
+						hreflang={locale.htmlLang}
+						class="inline-block py-1 transition hover:text-foreground"
+					>
+						{locale.label}
+					</a>
+				{/each}
+			</div>
+		</div>
+
 		<div
-			class="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row"
+			class="mt-6 flex flex-col items-center justify-between gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground sm:flex-row"
 		>
 			<p>© {new Date().getFullYear()} {AUTHOR_NAME}</p>
 			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">

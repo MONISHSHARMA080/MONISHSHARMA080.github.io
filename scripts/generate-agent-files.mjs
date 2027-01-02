@@ -29,7 +29,23 @@ const INDEXABLE_ROUTES = [
 	'/guides/alarm-for-heavy-sleepers-android',
 	'/guides/android-alarm-not-ringing-fix',
 	'/guides/hourly-reminder-alarm-android',
-	'/guides/pomodoro-and-study-interval-alarm-android'
+	'/guides/pomodoro-and-study-interval-alarm-android',
+	'/es-mx',
+	'/es-mx/alarmy',
+	'/es',
+	'/es/alarmy',
+	'/de',
+	'/de/alarmy',
+	'/fr',
+	'/fr/alarmy',
+	'/it',
+	'/it/alarmy',
+	'/pt',
+	'/pt/alarmy',
+	'/nl',
+	'/nl/alarmy',
+	'/pl',
+	'/pl/alarmy'
 ];
 
 const AGENT_SKILLS = [

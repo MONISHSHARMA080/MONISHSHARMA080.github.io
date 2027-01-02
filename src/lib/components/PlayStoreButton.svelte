@@ -6,6 +6,7 @@
 		campaign?: string;
 		content: string;
 		label?: string;
+		hl?: string;
 		size?: 'sm' | 'md' | 'lg';
 		fullWidthMobile?: boolean;
 		className?: string;
@@ -15,6 +16,7 @@
 		campaign = 'clock_it_landing',
 		content,
 		label = 'Download on Google Play',
+		hl,
 		size = 'lg',
 		fullWidthMobile = false,
 		className = ''
@@ -28,7 +30,7 @@
 </script>
 
 <a
-	href={playStoreUrl(content, campaign)}
+	href={playStoreUrl(content, campaign, hl ? { hl } : {})}
 	target="_blank"
 	rel="noopener noreferrer"
 	onclick={() => trackPlayStoreClick(campaign, content)}

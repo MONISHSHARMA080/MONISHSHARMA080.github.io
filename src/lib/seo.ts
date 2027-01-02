@@ -189,6 +189,7 @@ export const SEO_PAGES: readonly SeoPageMeta[] = [
 export interface PlayStoreUrlOptions {
 	source?: string;
 	medium?: string;
+	hl?: string;
 }
 
 /**
@@ -206,7 +207,8 @@ export function playStoreUrl(
 		utm_campaign: campaign,
 		utm_content: content
 	}).toString();
-	return `${PLAY_STORE_BASE_URL}&referrer=${encodeURIComponent(utmParams)}`;
+	const hlPart = options.hl ? `&hl=${encodeURIComponent(options.hl)}` : '';
+	return `${PLAY_STORE_BASE_URL}${hlPart}&referrer=${encodeURIComponent(utmParams)}`;
 }
 
 /**

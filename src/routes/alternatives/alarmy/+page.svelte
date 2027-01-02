@@ -10,6 +10,9 @@
 		clockItSoftwareSchema,
 		jsonLdScript
 	} from '$lib/seo';
+	import { alarmyHreflangAlternates } from '$lib/i18n';
+
+	const hreflangAlternates = alarmyHreflangAlternates();
 
 	const PATH = '/alternatives/alarmy';
 	const CANONICAL = `${SITE_URL}${PATH}`;
@@ -130,7 +133,11 @@
 	<title>{TITLE}</title>
 	<meta name="description" content={DESCRIPTION} />
 	<link rel="canonical" href={CANONICAL} />
+	{#each hreflangAlternates as alt}
+		<link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+	{/each}
 	<meta property="og:type" content="article" />
+	<meta property="og:locale" content="en_US" />
 	<meta property="og:url" content={CANONICAL} />
 	<meta property="og:site_name" content={SITE_NAME} />
 	<meta property="og:title" content={TITLE} />

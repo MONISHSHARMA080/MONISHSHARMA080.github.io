@@ -43,3 +43,22 @@ Base URL: https://monishsharma080.github.io/
 - [Android alarm not ringing? Exact fix by phone brand](https://monishsharma080.github.io/guides/android-alarm-not-ringing-fix.md): Brand-specific troubleshooting checklist for silent or delayed alarms on Samsung, Xiaomi, OnePlus, Oppo, and Pixel.
 - [Hourly reminder and interval alarm setup for Android](https://monishsharma080.github.io/guides/hourly-reminder-alarm-android.md): Configure daytime-only repeating alarms for hydration, Pomodoro study blocks, eye drops, posture breaks, and medication without ringing overnight.
 - [Pomodoro and study block interval alarm setup for Android](https://monishsharma080.github.io/guides/pomodoro-and-study-interval-alarm-android.md): Schedule hands-free 25-minute Pomodoro, 50-minute deep-work, or 20-minute exam revision interval alarms on Android without resetting a timer every round.
+
+## Localized Pages (Europe and Mexico)
+
+- [Español (México): Clock-It alarma repetitiva para Android](https://monishsharma080.github.io/es-mx.md): Native Mexican Spanish landing page covering repeating interval alarms, wake-up missions, and Android battery tips.
+- [Español (México): Alternativa gratis a Alarmy para Android](https://monishsharma080.github.io/es-mx/alarmy.md): Mexican Spanish side-by-side comparison of Clock-It and Alarmy.
+- [Español (España): Clock-It despertador por intervalos para Android](https://monishsharma080.github.io/es.md): Native European Spanish landing page for Clock-It on Android.
+- [Español (España): Alternativa gratuita a Alarmy para Android](https://monishsharma080.github.io/es/alarmy.md): European Spanish side-by-side comparison of Clock-It and Alarmy.
+- [Deutsch: Clock-It Intervall-Wecker für Android](https://monishsharma080.github.io/de.md): Native German landing page for Germany, Austria, and Switzerland.
+- [Deutsch: Kostenlose Alarmy-Alternative für Android](https://monishsharma080.github.io/de/alarmy.md): German side-by-side comparison of Clock-It and Alarmy.
+- [Français: Clock-It réveil par intervalles sur Android](https://monishsharma080.github.io/fr.md): Native French landing page for France, Belgium, and Switzerland.
+- [Français: Alternative gratuite à Alarmy sur Android](https://monishsharma080.github.io/fr/alarmy.md): French side-by-side comparison of Clock-It and Alarmy.
+- [Italiano: Clock-It sveglia a intervalli per Android](https://monishsharma080.github.io/it.md): Native Italian landing page for Clock-It on Android.
+- [Italiano: Alternativa gratuita ad Alarmy per Android](https://monishsharma080.github.io/it/alarmy.md): Italian side-by-side comparison of Clock-It and Alarmy.
+- [Português: Clock-It despertador por intervalos para Android](https://monishsharma080.github.io/pt.md): Native Portuguese landing page for Portugal and Brazil.
+- [Português: Alternativa gratuita ao Alarmy para Android](https://monishsharma080.github.io/pt/alarmy.md): Portuguese side-by-side comparison of Clock-It and Alarmy.
+- [Nederlands: Clock-It intervalwekker voor Android](https://monishsharma080.github.io/nl.md): Native Dutch landing page for the Netherlands and Belgium.
+- [Nederlands: Gratis Alarmy-alternatief voor Android](https://monishsharma080.github.io/nl/alarmy.md): Dutch side-by-side comparison of Clock-It and Alarmy.
+- [Polski: Clock-It budzik interwałowy na Androida](https://monishsharma080.github.io/pl.md): Native Polish landing page for Clock-It on Android.
+- [Polski: Darmowa alternatywa dla Alarmy na Androida](https://monishsharma080.github.io/pl/alarmy.md): Polish side-by-side comparison of Clock-It and Alarmy.
