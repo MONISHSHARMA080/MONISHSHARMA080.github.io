@@ -129,6 +129,7 @@
 			<p>© {new Date().getFullYear()} {AUTHOR_NAME}</p>
 			<div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-1">
 				<a href="/guides" class="inline-block py-1.5 transition hover:text-foreground">Guides</a>
+				<a href="/llms.txt" class="inline-block py-1.5 transition hover:text-foreground">llms.txt</a>
 				<a
 					href="/multipleAlarmPrivacyPolicy"
 					class="inline-block py-1.5 transition hover:text-foreground"

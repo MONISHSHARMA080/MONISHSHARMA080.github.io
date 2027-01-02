@@ -45,6 +45,7 @@
 	<title>{TITLE}</title>
 	<meta name="description" content={DESCRIPTION} />
 	<link rel="canonical" href={CANONICAL} />
+	<link rel="alternate" type="text/markdown" href={`${SITE_URL}${PATH}.md`} />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content={CANONICAL} />
 	<meta property="og:site_name" content="Repeat Alarm: Clock-It" />
